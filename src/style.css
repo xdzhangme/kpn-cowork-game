@@ -1753,6 +1753,122 @@ dialog.sc-dialog::backdrop {
   accent-color: var(--kpn-green-700);
 }
 
+/* favourites heart (scenario header, library cards) */
+.fav-btn {
+  padding: 0 10px;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.fav-btn.is-on {
+  background: #ffe5ea;
+  color: #d61f3c;
+}
+
+.sc-title-row .fav-btn {
+  margin-left: auto;
+}
+
+/* rating row in Act 4 */
+.sc-rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-rating-label {
+  font-weight: 700;
+}
+
+.fb-rating {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.fb-dot {
+  color: #c9c9c9;
+}
+
+.fb-dot.is-on {
+  color: #f2b705;
+}
+
+/* side panel download buttons */
+.gp-download {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+/* feedback dialog */
+dialog.fb-dialog {
+  width: min(480px, 92vw);
+}
+
+.fb-case {
+  margin: 0 0 6px;
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  color: var(--kpn-green-800);
+}
+
+.fb-question {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.fb-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.fb-star {
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--ink);
+  background: var(--wall);
+  color: #c9c9c9;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fb-star.is-on {
+  color: #f2b705;
+  background: #fff7d6;
+}
+
+.fb-star:focus-visible {
+  outline: 3px solid var(--kpn-blue, #0066ee);
+  outline-offset: 2px;
+}
+
+.fb-star-label {
+  min-height: 1.4em;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.fb-comment-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.fb-comment {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  font: inherit;
+  resize: vertical;
+}
+
 /* intro explainer */
 .sc-intro-title {
   margin: 0 0 8px;

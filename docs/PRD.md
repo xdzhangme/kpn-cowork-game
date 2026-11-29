@@ -79,6 +79,8 @@ Fields per case (KPN library export, see `docs/USE-CASE-SCHEMA.md`):
 | Use case state | `new` -> `completed` (on reaching Act 4); optional `tried at work` flag |
 | Reward | Visual item bound to a use case; locked -> unlocked, rendered in the office |
 | Progress | Completed use case ids and tried flags stored in `localStorage` |
+| Favourite | Heart toggle per use case (scenario header, library card); stored as a list of ids in `localStorage`; exportable as Markdown or JSON from the library toolbar and the side panel |
+| Feedback | One rating per use case: 1-5 stars (required), optional comment, date, language; asked once when a case is finished, changeable from Act 4 or the library card; exportable as CSV |
 
 No win/lose condition. Progress indicator: number of use cases completed and rewards unlocked.
 
@@ -90,6 +92,7 @@ No win/lose condition. Progress indicator: number of use cases completed and rew
 - Completion on reaching the Outcome act and reward unlock, persisted in `localStorage`
 - Library tab with all use cases, shared JSON data, "Play scenario" deep link
 - EN/NL language toggle
+- Favourites and five-star feedback in both the game and the library, with browser-side downloads (favourites `.md`/`.json`, feedback `.csv`); no backend
 - Header and Disclaimer; Library, How to start and Responsible AI panes in the approved KPN landing-page design (`src/library-ui.js`, `src/doc-card.js`, `src/start-pane.js`, `src/governance-pane.js`)
 - Static deployment (no backend)
 

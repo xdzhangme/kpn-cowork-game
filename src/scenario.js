@@ -4,6 +4,8 @@
 import { config } from './config.js';
 import { getLang, onLangChange, pick, t } from './i18n.js';
 import { completeUseCase, isCompleted } from './progress.js';
+import { feedbackPending, getFeedback, heartButton } from './favfeedback.js';
+import { openFeedbackDialog, starsNode } from './feedback-dialog.js';
 import { OPEN_USE_CASE } from './rules.js';
 import { polish, shortCopy, text } from './usecases.js';
 import { playerPortrait, sceneCanvas } from './scenario-scene.js';
@@ -511,9 +513,23 @@ export function initScenarioPlayer({ useCases, coworkUrl = config.coworkUrl, tar
       writeTried(cb.checked ? [...ids, uc.id] : ids);
     });
     tried.append(cb, el('span', '', t('sc.tried')));
-    actions.append(tried);
+    actions.append(tried, ratingRow(uc));
     view.append(actions);
+    current.reachedEnd = true;
     return view;
+  }
+
+  // "Your rating ★★★★☆  [Change rating]" — opens the shared feedback dialog on top of the scenario.
+  function ratingRow(uc) {
+    const row = el('div', 'sc-rating');
+    const paint = () => {
+      const f = getFeedback(uc.id);
+      const stars = f?.stars ?? 0;
+      row.replaceChildren(el('span', 'sc-rating-label', t('fb.yourRating')), starsNode(stars),
+        button(t(stars ? 'fb.change' : 'fb.rate'), 'sc-rate-btn', () => openFeedbackDialog(uc, { onDone: paint })));
+    };
+    paint();
+    return row;
   }
 
   function actIntro(screenIdx) {
@@ -555,7 +571,7 @@ export function initScenarioPlayer({ useCases, coworkUrl = config.coworkUrl, tar
     }
     const uc = current.uc;
     const titleRow = el('div', 'sc-title-row');
-    titleRow.append(el('span', 'sc-case-id', uc.id), el('h2', 'sc-title', pick(uc.title)));
+    titleRow.append(el('span', 'sc-case-id', uc.id), el('h2', 'sc-title', pick(uc.title)), heartButton(uc.id));
     const chips = el('div', 'sc-chips');
     chips.append(el('span', 'uc-chip', t(`dept.${uc.meta.department}`)));
     (uc.capabilities ?? []).forEach((c) => chips.append(el('span', 'uc-chip uc-chip--alt', c)));
@@ -624,8 +640,11 @@ export function initScenarioPlayer({ useCases, coworkUrl = config.coworkUrl, tar
 
   dlg.addEventListener('close', () => {
     clearTimers();
+    const finished = current?.kind === 'case' && current.reachedEnd ? current.uc : null;
     current = null;
     body.replaceChildren();
+    // Ask for feedback once per case, right after the player leaves a finished scenario.
+    if (finished && feedbackPending(finished.id)) openFeedbackDialog(finished);
   });
   dlg.addEventListener('click', (e) => {
     if (e.target === dlg) dlg.close();

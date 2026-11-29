@@ -39,7 +39,7 @@ npm run validate    # use-case JSON (en + nl parity), scenario overrides and sho
 npm run check:map   # every use-case object is reachable on the map
 ```
 
-Progress (completed case ids, "tried at work" flags), language and sound settings are stored in the browser's `localStorage`.
+Progress (completed case ids, "tried at work" flags), language and sound settings are stored in the browser's `localStorage`. Favourites (`favourites`, a list of case ids) and feedback (`feedback`, per case: stars 1-5, optional comment, date, language) are stored there too by `src/favfeedback.js`; they survive "Reset progress". Players can toggle a heart on any case in the game or the library and download all favourites as Markdown or JSON; finishing a case opens a one-time five-star feedback dialog (`src/feedback-dialog.js`), ratings can be changed from Act 4 or a library card, and all feedback can be downloaded as CSV (`id,title,department,stars,comment,date,lang`). There is no backend: exports are generated in the browser.
 
 ## NPC tip sources
 

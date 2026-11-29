@@ -3,6 +3,8 @@
 // Credits are never shown. Everything is driven by the KPN JSON; nothing is invented here.
 import { config } from './config.js';
 import { copyWithFeedback, el, svg, tr, withMarks } from './doc-i18n.js';
+import { getFeedback, heartButton } from './favfeedback.js';
+import { openFeedbackDialog, starsNode } from './feedback-dialog.js';
 
 const HERO_ICONS = {
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
@@ -47,7 +49,7 @@ function buildPromptPre(c, cls = 'prompt orig') {
   return pre;
 }
 
-function buildHeader(c, { completed }) {
+function buildHeader(c, { completed, uc, onRated }) {
   const dept = c.department || tr('lib.general');
   const roles = c.applicability?.allRoles ? tr('lib.allRoles') : (c.roles ?? []).join(', ');
   const header = el('header', {},
@@ -70,7 +72,26 @@ function buildHeader(c, { completed }) {
     ),
   );
   if (completed) header.querySelector('.hero').append(el('span', { class: 'case-lang-mark done-mark', text: tr('lib.completed') }));
+  header.insertBefore(buildTools(c, { uc, onRated }), header.querySelector('.strip'));
   return header;
+}
+
+// Heart + "Your rating ★★★★☆ [Rate]" in the card header. Clicks must not toggle the card.
+function buildTools(c, { uc, onRated }) {
+  const tools = el('div', { class: 'card-tools' });
+  tools.addEventListener('click', (e) => e.stopPropagation());
+  const heart = heartButton(c.id, 'fav-btn card-fav');
+  const rating = el('span', { class: 'card-rating' });
+  const paint = () => {
+    const stars = getFeedback(c.id)?.stars ?? 0;
+    const rate = el('button', { type: 'button', class: 'link-btn card-rate', text: tr(stars ? 'card.changeRating' : 'card.rate') });
+    rate.addEventListener('click', () => openFeedbackDialog(uc ?? { id: c.id, title: { en: c.title } }, { onDone: (r) => { paint(); if (r === 'submitted') onRated?.(); } }));
+    rating.replaceChildren(el('span', { class: 'card-rating-label', text: stars ? tr('card.yourRating') : tr('card.notRated') }),
+      ...(stars ? [starsNode(stars, 'fb-rating card-stars')] : []), rate);
+  };
+  paint();
+  tools.append(heart, rating);
+  return tools;
 }
 
 function buildPromptSection(c, actions) {
@@ -317,7 +338,7 @@ function buildWhySection(c) {
   return section;
 }
 
-// Returns the `article.card` node. `actions`: { onPlay(id), hasObject, completed }.
+// Returns the `article.card` node. `actions`: { onPlay(id), hasObject, completed, uc, onRated }.
 export function buildCard(c, actions = {}) {
   const runApi = buildRunDialog(c);
   const header = buildHeader(c, actions);

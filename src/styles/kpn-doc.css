@@ -47,6 +47,28 @@
 #lib-results .why-cw .why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
 #lib-results .why-cw .why-list li { display: flex; gap: .6rem; align-items: flex-start; }
 
+/* Favourites + feedback (round 8) */
+.kpn-doc .lib-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-top: .75rem; }
+.kpn-doc .lib-tools .tool-count { font-weight: 700; color: var(--ink); }
+.kpn-doc .lib-tools .tool-sep { width: 1px; height: 1.4rem; background: var(--line); margin: 0 .3rem; }
+.kpn-doc .lib-tools .tool-btn[disabled] { opacity: .5; cursor: not-allowed; }
+.kpn-doc .fav-heart { color: #d61f3c; }
+.kpn-doc .fav-filter { margin-bottom: .5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+.kpn-doc .fav-filter .fav-option { font-weight: 700; }
+.kpn-doc .chip.chip-fav { background: #ffe5ea; color: #8a1024; }
+.kpn-doc .co-fav { background: #fff; color: #131313; border-color: #d61f3c; border-width: 3px; }
+.kpn-doc .co-fav .co-ico { font-size: 1.6rem; line-height: 1; }
+.kpn-doc .co-grp-fav .co-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#lib-results .card-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .55rem 1.25rem; background: #fff; border-bottom: 1px solid var(--line); }
+#lib-results .card-fav { appearance: none; border: 2px solid var(--line); border-radius: 999px; background: #fff; color: #131313; width: 2.2rem; height: 2.2rem; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+#lib-results .card-fav.is-on { background: #ffe5ea; border-color: #d61f3c; color: #d61f3c; }
+#lib-results .card-fav:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#lib-results .card-rating { display: inline-flex; align-items: center; gap: .5rem; font-size: .95rem; color: var(--muted); }
+#lib-results .card-stars { font-size: 1.1rem; line-height: 1; letter-spacing: 1px; }
+#lib-results .card-stars .fb-dot { color: #c9c9c9; }
+#lib-results .card-stars .fb-dot.is-on { color: #f2b705; }
+#lib-results .card-rate { background: none; border: 0; padding: 0; font: inherit; color: var(--blue); text-decoration: underline; cursor: pointer; }
+
 /* How to start */
 .kpn-doc .gs-hero-text { min-width: 0; }
 .kpn-doc .gs-hero-run { min-width: 0; }

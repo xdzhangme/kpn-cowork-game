@@ -3,6 +3,7 @@
 // expandable card per KPN case (see doc-card.js). Re-renders on language or progress change.
 import { getLang, onLangChange } from './i18n.js';
 import { isCompleted, onProgressChange } from './progress.js';
+import { downloadFavouritesJson, downloadFavouritesMd, downloadFeedbackCsv, favouriteCount, isFavourite, onFavouritesChange, onFeedbackChange, ratedCount } from './favfeedback.js';
 import { text } from './usecases.js';
 import { buildCard } from './doc-card.js';
 import { el, tr } from './doc-i18n.js';
@@ -36,7 +37,7 @@ function facetValues(c) {
 }
 
 export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenInGame }) {
-  const state = { q: '', sel: Object.fromEntries(GROUPS.map((g) => [g, new Set()])) };
+  const state = { q: '', fav: false, sel: Object.fromEntries(GROUPS.map((g) => [g, new Set()])) };
   let cards = [];
   let labels = {};
   let openId = null;
@@ -94,6 +95,7 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
   };
   const matches = (card, except = null) =>
     (!state.q || card.searchable.includes(state.q)) &&
+    (!state.fav || isFavourite(card.id)) &&
     GROUPS.every((g) => g === except || groupMatch(card, g, state.sel[g]));
   const countFor = (group, id) => cards.filter((k) => matches(k, group) && (k.values[group].includes(id) || (group === 'role' && id !== 'unclassified' && k.values[group].includes('general')))).length;
   const availableRoles = () => {
@@ -115,9 +117,11 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
   const railTitle = el('h3', { class: 'vh' });
   const railToggle = el('button', { type: 'button', id: 'rail-toggle', class: 'btn secondary rail-toggle', 'aria-expanded': 'false', 'aria-controls': 'rail-body' });
   const primary = el('div', { id: 'lib-primary' });
+  const favBox = el('div', { id: 'lib-fav-filter', class: 'fav-filter' });
+  const tools = el('div', { id: 'lib-tools', class: 'lib-tools', role: 'group' });
   const more = el('div', { id: 'lib-more', class: 'more-panel', hidden: true });
   const moreToggle = el('button', { type: 'button', id: 'more-toggle', class: 'btn secondary small', 'aria-expanded': 'false', 'aria-controls': 'lib-more' });
-  const railBody = el('div', { id: 'rail-body', class: 'rail-body is-collapsed' }, el('div', { class: 'facets' }, primary, more), moreToggle);
+  const railBody = el('div', { id: 'rail-body', class: 'rail-body is-collapsed' }, el('div', { class: 'facets' }, favBox, primary, more), moreToggle);
   const count = el('p', { id: 'lib-count', 'aria-live': 'polite' });
   const notice = el('p', { id: 'lib-notice', class: 'small', 'aria-live': 'polite', hidden: true });
   const chips = el('div', { id: 'lib-chips', class: 'chips', 'aria-label': tr('lib.filters') });
@@ -133,7 +137,7 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
     el('div', { class: 'lib-status' }, count, notice, chips),
     empty, results);
   root.append(el('section', { id: 'library-top', 'aria-labelledby': 'lib-title' },
-    el('div', { class: 'lib-head' }, title, intro),
+    el('div', { class: 'lib-head' }, title, intro, tools),
     el('div', { class: 'lib-searchpanel' },
       el('div', { class: 'lib-search' }, searchLabel, search),
       el('p', { class: 'try-row' }, tryLabel, ' ', tryChips),
@@ -165,21 +169,48 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
     return box;
   };
   const renderFacets = () => {
+    const favInput = el('input', { type: 'checkbox', id: 'lib-fav-only' });
+    favInput.checked = state.fav;
+    favInput.addEventListener('change', () => { state.fav = favInput.checked; browseAll = false; update(); });
+    favBox.replaceChildren(el('label', { class: 'ms-option fav-option', for: 'lib-fav-only' }, favInput,
+      el('span', { class: 'fav-heart', 'aria-hidden': 'true', text: '♥' }), el('span', { text: tr('lib.favOnly') }),
+      el('span', { class: 'n', 'aria-hidden': 'true', text: String(favouriteCount()) })));
     primary.replaceChildren(...PRIMARY.map(buildGroup));
     more.replaceChildren(...GROUPS.filter((g) => !PRIMARY.includes(g)).map(buildGroup));
+  };
+  // Export toolbar: favourites (.md / .json) and all feedback (.csv), disabled while empty.
+  const renderTools = () => {
+    const favN = favouriteCount();
+    const fbN = ratedCount();
+    const mk = (label, title, n, onClick) => {
+      const b = el('button', { type: 'button', class: 'btn secondary small tool-btn', text: label });
+      b.disabled = !n;
+      b.title = n ? '' : title;
+      b.addEventListener('click', onClick);
+      return b;
+    };
+    tools.setAttribute('aria-label', tr('lib.tools'));
+    tools.replaceChildren(
+      el('span', { class: 'tool-count', html: `<span class="fav-heart" aria-hidden="true">♥</span> ${tr(favN === 1 ? 'lib.favCountOne' : 'lib.favCount', { n: favN })}` }),
+      mk(tr('lib.downloadFav'), tr('lib.favEmpty'), favN, () => downloadFavouritesMd(useCases)),
+      mk(tr('lib.downloadFavJson'), tr('lib.favEmpty'), favN, () => downloadFavouritesJson(useCases)),
+      el('span', { class: 'tool-sep', 'aria-hidden': 'true' }),
+      el('span', { class: 'tool-count', text: tr(fbN === 1 ? 'lib.feedbackCountOne' : 'lib.feedbackCount', { n: fbN }) }),
+      mk(tr('lib.downloadFeedback'), tr('lib.feedbackEmpty'), fbN, () => downloadFeedbackCsv(useCases)));
   };
   const renderChips = () => {
     const active = GROUPS.flatMap((g) => [...state.sel[g]].map((id) => ({ g, id })));
     chips.replaceChildren();
+    if (state.fav) active.unshift({ g: 'fav', id: 'fav' });
     if (state.q) active.unshift({ g: 'q', id: state.q });
     active.forEach(({ g, id }) => {
-      const label = g === 'q' ? `“${id}”` : labelFor(g, id);
+      const label = g === 'q' ? `“${id}”` : g === 'fav' ? tr('lib.favourites') : labelFor(g, id);
       const rm = el('button', { type: 'button', 'aria-label': tr('lib.removeFilter', { label }), text: '×' });
       rm.addEventListener('click', () => {
-        if (g === 'q') { state.q = ''; search.value = ''; } else state.sel[g].delete(id);
+        if (g === 'q') { state.q = ''; search.value = ''; } else if (g === 'fav') state.fav = false; else state.sel[g].delete(id);
         update();
       });
-      chips.append(el('span', { class: 'chip' }, label, rm));
+      chips.append(el('span', { class: g === 'fav' ? 'chip chip-fav' : 'chip' }, label, rm));
     });
     if (active.length > 1) {
       const clear = el('button', { type: 'button', class: 'link-btn', 'data-clear-all': true, text: tr('lib.clearAll') });
@@ -208,12 +239,14 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
   const update = () => {
     reconcileRoles();
     renderFacets();
+    renderTools();
     renderChips();
     renderResults();
     renderLanding();
   };
   function reset() {
     state.q = '';
+    state.fav = false;
     search.value = '';
     GROUPS.forEach((g) => state.sel[g].clear());
     browseAll = false;
@@ -221,7 +254,7 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
   }
 
   // ---- department landing (shown while nothing is searched or filtered) ----
-  const isFiltered = () => Boolean(state.q) || GROUPS.some((g) => state.sel[g].size > 0);
+  const isFiltered = () => Boolean(state.q) || state.fav || GROUPS.some((g) => state.sel[g].size > 0);
   const deptCount = (id) => cards.filter((k) => k.values.department.includes(id)).length;
   const tile = (id, fill) => {
     const name = labelFor('department', id);
@@ -250,17 +283,24 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
     const depts = ids.filter((id) => id !== 'general');
     const browse = el('button', { type: 'button', class: 'co-browse btn secondary', text: tr('lib.browseAll') });
     browse.addEventListener('click', () => { browseAll = true; update(); });
+    const favN = favouriteCount();
+    const favTile = el('button', { type: 'button', class: 'co-tile co-fav', 'aria-label': tr('lib.favTileLabel', { n: favN }) },
+      el('span', { class: 'co-ico fav-heart', 'aria-hidden': 'true', text: '♥' }), el('span', { class: 'co-name', text: tr('lib.favourites') }),
+      el('span', { class: 'co-count', text: favN === 1 ? tr('lib.caseOne') : tr('lib.caseMany', { n: favN }) }),
+      el('span', { class: 'co-arrow', 'aria-hidden': 'true', text: '→' }));
+    favTile.addEventListener('click', () => { state.fav = true; browseAll = false; update(); main.querySelector('.lib-status').scrollIntoView({ block: 'start' }); });
     landing.replaceChildren(
       el('div', { class: 'co-head' }, el('h2', { id: 'co-title', text: tr('lib.landingTitle') }), el('p', { text: tr('lib.landingLead') })),
       group(tr('lib.businessAreas'), depts.map((id, i) => tile(id, TILE_FILLS[i % TILE_FILLS.length])), 'co-themes'),
       ...(ids.includes('general') ? [group(tr('lib.general'), [tile('general')], 'co-grp-general')] : []),
+      ...(favN ? [group(tr('lib.favourites'), [favTile], 'co-grp-fav')] : []),
       browse);
     // Bar above the results: back to the landing, plus the single selected department.
     const back = el('button', { type: 'button', class: 'co-back', text: `← ${tr('lib.back')}` });
     back.addEventListener('click', () => { reset(); landing.querySelector('#co-title')?.scrollIntoView({ block: 'start' }); });
     bar.replaceChildren(back);
     const sel = [...state.sel.department];
-    if (sel.length === 1 && !state.q && GROUPS.every((g) => g === 'department' || !state.sel[g].size)) {
+    if (sel.length === 1 && !state.q && !state.fav && GROUPS.every((g) => g === 'department' || !state.sel[g].size)) {
       const cur = el('span', { class: 'co-current', text: labelFor('department', sel[0]) });
       const i = depts.indexOf(sel[0]);
       if (i >= 0) { const fill = TILE_FILLS[i % TILE_FILLS.length]; cur.style.background = fill[0]; cur.style.color = fill[1]; }
@@ -281,7 +321,7 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
   const buildCards = () => {
     results.replaceChildren();
     cards.forEach((k) => {
-      const built = buildCard(k.c, { onPlay: onOpenInGame, hasObject: hasObject(k.id), completed: isCompleted(k.id) });
+      const built = buildCard(k.c, { onPlay: onOpenInGame, hasObject: hasObject(k.id), completed: isCompleted(k.id), uc: k.uc });
       k.node = built.node;
       k.shell = built.shell;
       built.summary.addEventListener('click', (e) => {
@@ -365,5 +405,8 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
   renderAll();
   onLangChange(renderAll);
   onProgressChange(() => { buildCards(); renderResults(); });
+  // Cards repaint their own hearts; counts, the fav filter and the toolbar need a refresh.
+  onFavouritesChange(update);
+  onFeedbackChange(() => { buildCards(); renderResults(); renderTools(); });
   return { openCase, reset };
 }

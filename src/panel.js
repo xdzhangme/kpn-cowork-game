@@ -1,11 +1,20 @@
 import { onLangChange, pick, t } from './i18n.js';
 import { completedIds, onProgressChange, progressCounts } from './progress.js';
+import { downloadFavouritesMd, downloadFeedbackCsv, favouriteCount, onFavouritesChange, onFeedbackChange, ratedCount } from './favfeedback.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function downloadButton(label, onClick, disabled) {
+  const b = el('button', 'px-btn gp-download', label);
+  b.type = 'button';
+  b.disabled = disabled;
+  b.addEventListener('click', onClick);
+  return b;
 }
 
 // "plant-fern" -> "Plant fern"
@@ -48,12 +57,22 @@ export function initCardPanel(container, useCases, { introSeen = () => true } = 
     }
     body.append(el('h4', 'uc-label', t('panel.next')));
     body.append(next ? el('p', 'gp-next', `${next.id} · ${pick(next.title)}`) : el('p', 'placeholder', t('panel.next.none')));
+    const favN = favouriteCount();
+    body.append(el('h4', 'uc-label', t('fav.title')),
+      el('p', 'gp-progress', `${favN} ${t(favN === 1 ? 'fav.countOne' : 'fav.count')}`),
+      favN ? downloadButton(t('fav.download'), () => downloadFavouritesMd(cases)) : el('p', 'placeholder', t('fav.none')));
+    const fbN = ratedCount();
+    body.append(el('h4', 'uc-label', t('fb.panelTitle')),
+      el('p', 'gp-progress', `${fbN} ${t(fbN === 1 ? 'fb.ratedOne' : 'fb.rated')}`),
+      fbN ? downloadButton(t('fb.download'), () => downloadFeedbackCsv(cases)) : el('p', 'placeholder', t('fb.none')));
     view.append(head, body);
     container.replaceChildren(view);
   }
 
   onLangChange(render);
   onProgressChange(render);
+  onFavouritesChange(render);
+  onFeedbackChange(render);
   render();
   return { refresh: render };
 }
