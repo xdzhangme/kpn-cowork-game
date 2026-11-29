@@ -6,12 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:single": "vite build --mode single && node scripts/check-single.mjs",
     "preview": "vite preview",
     "validate": "node scripts/validate-use-cases.mjs",
     "build:map": "node scripts/build-map.mjs",
     "check:map": "node scripts/check-reachability.mjs"
   },
   "devDependencies": {
-    "vite": "^6.0.0"
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.3.4"
   }
 }

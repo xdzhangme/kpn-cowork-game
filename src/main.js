@@ -29,7 +29,13 @@ import npcData from './data/npcs.json';
 document.title = `${config.companyName} Cowork game`;
 const logo = document.getElementById('logo');
 if (config.logo) {
-  if (!logo.getAttribute('src').endsWith(config.logo)) logo.src = `${import.meta.env.BASE_URL}${config.logo}`;
+  if (__SINGLE_FILE__) {
+    // Single-file build: the logo cannot be fetched from file://, so embed it as a data URI.
+    const svg = (await import('../public/kpn-logo.svg?raw')).default;
+    logo.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  } else if (!logo.getAttribute('src').endsWith(config.logo)) {
+    logo.src = `${import.meta.env.BASE_URL}${config.logo}`;
+  }
   logo.alt = config.companyName;
   document.getElementById('badge').hidden = true;
   document.getElementById('company').hidden = true;

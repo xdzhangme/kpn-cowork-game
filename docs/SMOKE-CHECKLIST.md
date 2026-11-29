@@ -73,5 +73,10 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 - [ ] Cancel keeps all progress.
 - [ ] "Yes, reset" clears completed cases and rewards; the counter returns to 0. Favourites and feedback are kept.
 
+## Single-file build
+- [ ] `npm run build:single` passes its self-contained check and writes `dist-single/index.html`.
+- [ ] Double-clicking that file (file://, no server) shows the KPN logo and the game; the Library landing opens; a scenario plays to Act 4 and the feedback dialog appears; Download favourites produces a file.
+- [ ] Browser devtools show no requests other than the file itself.
+
 ## Final
 - [ ] Console still has no errors after all steps above.

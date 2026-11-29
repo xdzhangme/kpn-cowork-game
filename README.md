@@ -15,6 +15,10 @@ npm run build    # production build into dist/
 npm run preview  # serve the built site locally
 ```
 
+### Single-file offline build
+
+`npm run build:single` writes one self-contained `dist-single/index.html` that opens by double-click from `file://`, with no server: JS, CSS, the pixel fonts and the KPN logo are inlined, and the data the normal build fetches at runtime (the 50 KPN use cases in both languages and `theme.json`) is bundled in. `scripts/check-single.mjs` fails the build if any external reference or `fetch()` remains. Favourites, feedback and progress still persist in the browser's localStorage, scoped to the file location. The file is about 1.7 MB and is not committed; share it as an attachment when a hosted link is not an option.
+
 ## Editing content
 
 All content is static data; no code changes are needed.

@@ -61,7 +61,15 @@ async function fetchJson(path) {
 }
 
 // Fetches both language files in parallel. A missing NL file falls back to English content.
+// The single-file build (npm run build:single) bundles both files instead of fetching them.
 export async function loadUseCases() {
+  if (__SINGLE_FILE__) {
+    const [en, nl] = await Promise.all([
+      import('../public/data/kpn-use-cases-en.json'),
+      import('../public/data/kpn-use-cases-nl.json'),
+    ]);
+    return adaptUseCases(en.default, nl.default);
+  }
   const en = await fetchJson(LANG_FILES.en);
   let nl = [];
   try {
