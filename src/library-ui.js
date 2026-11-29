@@ -3,7 +3,8 @@
 // expandable card per KPN case (see doc-card.js). Re-renders on language or progress change.
 import { getLang, onLangChange } from './i18n.js';
 import { isCompleted, onProgressChange } from './progress.js';
-import { downloadFavouritesJson, downloadFavouritesMd, downloadFeedbackCsv, favouriteCount, isFavourite, onFavouritesChange, onFeedbackChange, ratedCount } from './favfeedback.js';
+import { favouriteCount, isFavourite, onFavouritesChange, onFeedbackChange, ratedCount } from './favfeedback.js';
+import { buildBookView } from './book-view.js';
 import { text } from './usecases.js';
 import { buildCard } from './doc-card.js';
 import { el, tr } from './doc-i18n.js';
@@ -131,9 +132,10 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
   const empty = el('div', { id: 'lib-empty', hidden: true }, emptyTitle, emptyHelp, emptyReset);
   const results = el('div', { id: 'lib-results' });
   const landing = el('section', { id: 'co-landing', 'aria-labelledby': 'co-title' });
+  const book = el('section', { id: 'lib-book', 'aria-labelledby': 'lib-book-title', hidden: true });
   const bar = el('div', { id: 'co-bar' });
   const main = el('div', { class: 'lib-main' },
-    bar, landing,
+    bar, landing, book,
     el('div', { class: 'lib-status' }, count, notice, chips),
     empty, results);
   root.append(el('section', { id: 'library-top', 'aria-labelledby': 'lib-title' },
@@ -178,26 +180,65 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
     primary.replaceChildren(...PRIMARY.map(buildGroup));
     more.replaceChildren(...GROUPS.filter((g) => !PRIMARY.includes(g)).map(buildGroup));
   };
-  // Export toolbar: favourites (.md / .json) and all feedback (.csv), disabled while empty.
+  // Header toolbar: favourite / rating counts and the "My book" entry.
   const renderTools = () => {
     const favN = favouriteCount();
     const fbN = ratedCount();
-    const mk = (label, title, n, onClick) => {
-      const b = el('button', { type: 'button', class: 'btn secondary small tool-btn', text: label });
-      b.disabled = !n;
-      b.title = n ? '' : title;
-      b.addEventListener('click', onClick);
-      return b;
-    };
+    const openBtn = el('button', { type: 'button', id: 'lib-book-open', class: 'btn small tool-btn', text: tr('book.open') });
+    openBtn.setAttribute('aria-pressed', String(bookMode));
+    openBtn.addEventListener('click', () => openBook('all'));
     tools.setAttribute('aria-label', tr('lib.tools'));
     tools.replaceChildren(
       el('span', { class: 'tool-count', html: `<span class="fav-heart" aria-hidden="true">♥</span> ${tr(favN === 1 ? 'lib.favCountOne' : 'lib.favCount', { n: favN })}` }),
-      mk(tr('lib.downloadFav'), tr('lib.favEmpty'), favN, () => downloadFavouritesMd(useCases)),
-      mk(tr('lib.downloadFavJson'), tr('lib.favEmpty'), favN, () => downloadFavouritesJson(useCases)),
       el('span', { class: 'tool-sep', 'aria-hidden': 'true' }),
       el('span', { class: 'tool-count', text: tr(fbN === 1 ? 'lib.feedbackCountOne' : 'lib.feedbackCount', { n: fbN }) }),
-      mk(tr('lib.downloadFeedback'), tr('lib.feedbackEmpty'), fbN, () => downloadFeedbackCsv(useCases)));
+      openBtn);
   };
+
+  // ---- My book: browsable favourites + ratings with the share action bar ----
+  let bookMode = false;
+  let bookFilter = 'all';
+  let bookView = null;
+  const bookConfirm = (message) => new Promise((resolve) => {
+    const dlg = el('dialog', { class: 'book-confirm' },
+      el('h3', { id: 'book-confirm-title', text: tr('book.clearTitle') }), el('p', { text: message }));
+    dlg.setAttribute('aria-labelledby', 'book-confirm-title');
+    const no = el('button', { type: 'button', class: 'btn secondary', text: tr('book.cancel') });
+    const yes = el('button', { type: 'button', class: 'btn', text: tr('book.clearOk') });
+    let answer = false;
+    yes.addEventListener('click', () => { answer = true; dlg.close(); });
+    no.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('close', () => { dlg.remove(); resolve(answer); });
+    dlg.append(el('div', { class: 'book-confirm-actions' }, no, yes));
+    document.body.append(dlg);
+    dlg.showModal();
+  });
+  const renderBook = () => {
+    main.classList.toggle('book-on', bookMode);
+    book.hidden = !bookMode;
+    if (!bookMode) return;
+    bookView = buildBookView({
+      useCases, L: tr, theme: 'doc', filter: bookFilter,
+      onFilter: (f) => { bookFilter = f; },
+      confirm: bookConfirm,
+      onPlay: (e) => onOpenInGame(e.id),
+    });
+    book.replaceChildren(
+      el('div', { class: 'co-head' }, el('h2', { id: 'lib-book-title', text: tr('book.title') }), el('p', { text: tr('book.lead') })),
+      bookView.node);
+  };
+  function openBook(filter = 'all') {
+    // My book replaces the results, so any active search/filter is cleared first.
+    state.q = '';
+    state.fav = false;
+    search.value = '';
+    GROUPS.forEach((g) => state.sel[g].clear());
+    browseAll = false;
+    bookFilter = filter;
+    bookMode = true;
+    update();
+    main.querySelector('#lib-book-title')?.scrollIntoView({ block: 'start' });
+  }
   const renderChips = () => {
     const active = GROUPS.flatMap((g) => [...state.sel[g]].map((id) => ({ g, id })));
     chips.replaceChildren();
@@ -237,12 +278,15 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
     if (removed.length) notice.textContent = tr('lib.roleCleared', { labels: removed.map((id) => labelFor('role', id)).join(', ') });
   };
   const update = () => {
+    // Any search or filter leaves the My book view.
+    if (bookMode && isFiltered()) bookMode = false;
     reconcileRoles();
     renderFacets();
     renderTools();
     renderChips();
     renderResults();
     renderLanding();
+    renderBook();
   };
   function reset() {
     state.q = '';
@@ -250,6 +294,7 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
     search.value = '';
     GROUPS.forEach((g) => state.sel[g].clear());
     browseAll = false;
+    bookMode = false;
     update();
   }
 
@@ -277,30 +322,38 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
   };
   const group = (heading, tiles, cls) => el('div', { class: `co-group ${cls}` }, el('h3', { text: heading }), el('div', { class: 'co-grid' }, ...tiles));
   const renderLanding = () => {
-    const tiles = !isFiltered() && !browseAll;
+    const tiles = !isFiltered() && !browseAll && !bookMode;
     main.classList.toggle('co-tiles-on', tiles);
     const ids = optionIds('department');
     const depts = ids.filter((id) => id !== 'general');
     const browse = el('button', { type: 'button', class: 'co-browse btn secondary', text: tr('lib.browseAll') });
     browse.addEventListener('click', () => { browseAll = true; update(); });
     const favN = favouriteCount();
+    const fbN = ratedCount();
     const favTile = el('button', { type: 'button', class: 'co-tile co-fav', 'aria-label': tr('lib.favTileLabel', { n: favN }) },
       el('span', { class: 'co-ico fav-heart', 'aria-hidden': 'true', text: '♥' }), el('span', { class: 'co-name', text: tr('lib.favourites') }),
       el('span', { class: 'co-count', text: favN === 1 ? tr('lib.caseOne') : tr('lib.caseMany', { n: favN }) }),
       el('span', { class: 'co-arrow', 'aria-hidden': 'true', text: '→' }));
     favTile.addEventListener('click', () => { state.fav = true; browseAll = false; update(); main.querySelector('.lib-status').scrollIntoView({ block: 'start' }); });
+    const bookTile = el('button', { type: 'button', class: 'co-tile co-book', 'aria-label': tr('book.tileLabel', { fav: favN, rated: fbN }) },
+      el('span', { class: 'co-ico', 'aria-hidden': 'true', text: '📖' }), el('span', { class: 'co-name', text: tr('book.title') }),
+      el('span', { class: 'co-count', text: tr('book.tileCount', { fav: favN, rated: fbN }) }),
+      el('span', { class: 'co-arrow', 'aria-hidden': 'true', text: '→' }));
+    bookTile.addEventListener('click', () => openBook('all'));
     landing.replaceChildren(
       el('div', { class: 'co-head' }, el('h2', { id: 'co-title', text: tr('lib.landingTitle') }), el('p', { text: tr('lib.landingLead') })),
       group(tr('lib.businessAreas'), depts.map((id, i) => tile(id, TILE_FILLS[i % TILE_FILLS.length])), 'co-themes'),
       ...(ids.includes('general') ? [group(tr('lib.general'), [tile('general')], 'co-grp-general')] : []),
-      ...(favN ? [group(tr('lib.favourites'), [favTile], 'co-grp-fav')] : []),
+      group(tr('book.title'), favN ? [favTile, bookTile] : [bookTile], 'co-grp-fav'),
       browse);
     // Bar above the results: back to the landing, plus the single selected department.
     const back = el('button', { type: 'button', class: 'co-back', text: `← ${tr('lib.back')}` });
     back.addEventListener('click', () => { reset(); landing.querySelector('#co-title')?.scrollIntoView({ block: 'start' }); });
     bar.replaceChildren(back);
     const sel = [...state.sel.department];
-    if (sel.length === 1 && !state.q && !state.fav && GROUPS.every((g) => g === 'department' || !state.sel[g].size)) {
+    if (bookMode) {
+      bar.append(el('span', { class: 'co-current co-current-book', text: tr('book.title') }));
+    } else if (sel.length === 1 && !state.q && !state.fav && GROUPS.every((g) => g === 'department' || !state.sel[g].size)) {
       const cur = el('span', { class: 'co-current', text: labelFor('department', sel[0]) });
       const i = depts.indexOf(sel[0]);
       if (i >= 0) { const fill = TILE_FILLS[i % TILE_FILLS.length]; cur.style.background = fill[0]; cur.style.color = fill[1]; }
@@ -405,8 +458,8 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
   renderAll();
   onLangChange(renderAll);
   onProgressChange(() => { buildCards(); renderResults(); });
-  // Cards repaint their own hearts; counts, the fav filter and the toolbar need a refresh.
+  // Cards repaint their own hearts; counts, the fav filter, the toolbar and My book need a refresh.
   onFavouritesChange(update);
-  onFeedbackChange(() => { buildCards(); renderResults(); renderTools(); });
-  return { openCase, reset };
+  onFeedbackChange(() => { buildCards(); renderResults(); renderTools(); renderLanding(); renderBook(); });
+  return { openCase, reset, openBook };
 }

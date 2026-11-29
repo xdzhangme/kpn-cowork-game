@@ -37,12 +37,21 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 - [ ] Check at least CON-01, GEN-01 and FIN-01 (hand-polished: named files, several messages, a specific deliverable), one unpolished case (template-generated content, e.g. LCE-02) and NOI-05 (two approval pauses).
 
 ## Favourites and feedback
-- [ ] The heart in the scenario header toggles a favourite (filled red when on) and stays on across all four acts; the Tasks panel shows "1 favourite case" and a "Download favourites (.md)" button; the download contains that case's id, title, department, role, tools, situation, full Cowork prompt and done-when lines.
+- [ ] The heart in the scenario header toggles a favourite (filled red when on) and stays on across all four acts; the Tasks panel shows "1 favourite case" with "Browse favourites" and "Open My book" buttons.
 - [ ] Finish a case (Finish on Act 4): the "How was this case?" pixel dialog opens once. Submit is disabled until a star is chosen; arrow keys / digits 1-5 pick stars; the comment is optional. "Skip for now", Esc, the x button and the backdrop all dismiss it without a rating.
-- [ ] Submit 4 stars with a comment: Act 4 of the same case now shows the four stars with a "Change rating" button, the Tasks panel shows "1 case rated" with "Download all feedback (.csv)", and finishing the case again does not reopen the dialog.
+- [ ] Submit 4 stars with a comment: Act 4 of the same case now shows the four stars with a "Change rating" button, the Tasks panel shows "1 case rated" with "Browse ratings", and finishing the case again does not reopen the dialog.
 - [ ] Library: hearts on every card, a "Favourites only" option at the top of the rail with a count, a Favourites tile on the department grid when there is at least one favourite, and a removable Favourites chip while the filter is on. Unticking the heart on a card removes it from the filtered list; clearing the filter returns to the grid.
-- [ ] Library toolbar (top right): "1 favourite", Download favourites (.md) and Download as JSON, then "1 rated" and Download all feedback (.csv); each button is disabled with a hint while there is nothing to export. The CSV has the header `id,title,department,stars,comment,date,lang` and one row per rated case.
-- [ ] Rated cards show your stars with "Change rating"; unrated cards show "Not rated yet" with "Rate". Rate opens the same dialog pre-filled; a new rating repaints the card at once. In Dutch the labels read "Alleen favorieten", "Favorieten downloaden (.md)", "Beoordelen".
+- [ ] Rated cards show your stars with "Change rating"; unrated cards show "Not rated yet" with "Rate". Rate opens the same dialog pre-filled; a new rating repaints the card at once. In Dutch the labels read "Alleen favorieten", "Beoordelen".
+
+## My book and the share bar
+- [ ] Game: the bottom bar has a "My book" button (also reachable from the Tasks panel buttons). The pixel overlay shows a summary line ("2 favourites · 1 rated · average 4/5"), All / Favourites / Rated filter tabs with counts, and one card per favourited or rated case: id, department, title, your stars with date, your comment in a quote box, and Play / Rate (again) / Unfavourite buttons. Play closes the book and opens that scenario.
+- [ ] Below the cards, a dashed rule then four pill buttons: red "Create share image", "Export CSV", "Copy summary" and, on a second row, "Clear book". All four are disabled while the book is empty.
+- [ ] Create share image downloads `cowork-my-book-<date>.png` (1200x630, KPN green header, favourites list left, ratings with average right) and shows the toast "Image saved and copied" (or "Image saved" when the clipboard is unavailable).
+- [ ] Export CSV downloads `cowork-my-book-<date>.csv` with header `id,title,department,favourite,stars,comment,date,lang` and one row per favourited or rated case (favourite = yes/no, stars empty when unrated).
+- [ ] Copy summary puts a plain-text list (favourites, then ratings with stars and comments) on the clipboard and shows "Copied!"; when the clipboard is unavailable it downloads a `.txt` instead.
+- [ ] Clear book asks for confirmation; Cancel keeps everything, "Yes, clear" empties favourites and feedback, the book shows its empty state and the pills are disabled.
+- [ ] Library: the department landing has a "My book" tile with counts; the toolbar (top right) shows "N favourites · N rated" and an "Open My book" button. The My book section replaces the results with the same cards (kpn-doc style), filters and share bar; typing in search or picking a filter leaves it, Reset / All departments returns to the landing.
+- [ ] Dutch: "Mijn boek", "Deelafbeelding maken", "CSV exporteren", "Samenvatting kopiëren", "Boek wissen".
 
 ## Library
 - [ ] The Use Case Library opens on the "Choose a department" grid: eight department tiles (green / black / yellow fills, "5 use cases" each) under Business areas and one white General tile ("10 use cases"). Clicking Consumer shows its 5 cards with a Consumer chip and an "All departments" back link; removing the chip (or Reset) returns to the grid. Typing in search or ticking any filter also leaves the grid; "Show all use cases" lists all 50.
@@ -75,7 +84,7 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 
 ## Single-file build
 - [ ] `npm run build:single` passes its self-contained check and writes `dist-single/index.html`.
-- [ ] Double-clicking that file (file://, no server) shows the KPN logo and the game; the Library landing opens; a scenario plays to Act 4 and the feedback dialog appears; Download favourites produces a file.
+- [ ] Double-clicking that file (file://, no server) shows the KPN logo and the game; the Library landing opens; a scenario plays to Act 4 and the feedback dialog appears; My book opens and Create share image / Export CSV produce files.
 - [ ] Browser devtools show no requests other than the file itself.
 
 ## Final

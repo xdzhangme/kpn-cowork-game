@@ -1,5 +1,7 @@
 // Bottom pixel button bar (Today's tasks, Map, How to play, Menu) and the dialogs they open.
 import { getLang, LANGS, onLangChange, pick, setLang, t } from './i18n.js';
+import { buildBookView } from './book-view.js';
+import { onFavouritesChange, onFeedbackChange } from './favfeedback.js';
 import { blocked } from './player.js';
 import { completedIds, onProgressChange, progressCounts, resetProgress } from './progress.js';
 import { roomDept } from './rooms.js';
@@ -12,6 +14,8 @@ const TUTORIAL_KEY = 'tutorial-seen';
 const TUTORIAL_STEPS = 6;
 // Dispatch this on window (e.g. from the header Guide button) to open the How to play guide.
 export const OPEN_GUIDE = 'open-guide';
+// Dispatch this on window (detail.filter optional: all | fav | rated) to open the My book overlay.
+export const OPEN_MY_BOOK = 'open-my-book';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -318,10 +322,53 @@ export function initButtons({ container, map, useCases, player, mapView }) {
     body.append(foot);
   }
 
-  const builders = { tasks: tasksBody, map: mapBody, tutorial: tutorialBody, menu: menuBody, reset: resetBody };
-  const titles = { tasks: 'bar.tasks', map: 'bar.map', tutorial: 'bar.tutorial', menu: 'bar.menu', reset: 'reset.title' };
+  // ---- My book (favourites + ratings) ----
+  let bookFilter = 'all';
+  let bookView = null;
+  const bookCases = useCases.filter((u) => u.meta.department !== 'intro');
+  // Pixel-style confirm used by the "Clear book" pill; resolves true when the player confirms.
+  function bookConfirm(message) {
+    return new Promise((resolve) => {
+      const { dlg, body } = dialogs.bookclear;
+      body.replaceChildren(el('p', '', message));
+      const foot = el('div', 'px-dialog-foot');
+      let answered = false;
+      const finish = (ok) => { if (!answered) { answered = true; resolve(ok); } dlg.open && dlg.close(); };
+      foot.append(button(t('reset.cancel'), '', () => finish(false)), button(t('book.clearOk'), 'px-btn--primary', () => finish(true)));
+      body.append(foot);
+      dlg.querySelectorAll('[data-i18n]').forEach((n) => (n.textContent = t(n.dataset.i18n)));
+      dlg.addEventListener('close', () => finish(false), { once: true });
+      dlg.showModal();
+    });
+  }
+  function bookBody(body) {
+    bookView = buildBookView({
+      useCases: bookCases,
+      L: t,
+      theme: 'px',
+      filter: bookFilter,
+      onFilter: (f) => { bookFilter = f; },
+      confirm: bookConfirm,
+      onPlay: (e) => window.dispatchEvent(new CustomEvent(OPEN_USE_CASE, { detail: { useCaseId: e.id, source: 'book' } })),
+    });
+    body.append(bookView.node);
+  }
+  const bookRefresh = () => dialogs.mybook?.dlg.open && bookView?.refresh();
+  onFavouritesChange(bookRefresh);
+  onFeedbackChange(bookRefresh);
+  window.addEventListener(OPEN_MY_BOOK, (e) => {
+    const f = e.detail?.filter;
+    if (f) bookFilter = f;
+    document.querySelectorAll('dialog[open]').forEach((d) => d !== dialogs.mybook?.dlg && d.close());
+    open('mybook');
+  });
+
+  const builders = { tasks: tasksBody, map: mapBody, tutorial: tutorialBody, mybook: bookBody, menu: menuBody, reset: resetBody, bookclear: () => {} };
+  const titles = { tasks: 'bar.tasks', map: 'bar.map', tutorial: 'bar.tutorial', mybook: 'bar.mybook', menu: 'bar.menu', reset: 'reset.title', bookclear: 'book.clearTitle' };
   Object.entries(titles).forEach(([id, key]) => makeDialog(id, key));
   dialogs.map.dlg.classList.add('px-dialog--map');
+  dialogs.mybook.dlg.classList.add('px-dialog--book');
+  dialogs.bookclear.dlg.classList.add('px-dialog--confirm');
 
   function refresh(id) {
     const d = dialogs[id];
@@ -346,6 +393,7 @@ export function initButtons({ container, map, useCases, player, mapView }) {
   const items = [
     ['tasks', 'bar.tasks', () => open('tasks')],
     ['map', 'bar.map', () => open('map')],
+    ['mybook', 'bar.mybook', () => open('mybook')],
     ['tutorial', 'bar.tutorial', openGuide],
     ['menu', 'bar.menu', () => open('menu')],
   ];

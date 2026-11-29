@@ -203,3 +203,72 @@ const stamp = () => new Date().toISOString().slice(0, 10);
 export const downloadFavouritesMd = (useCases) => downloadText(`cowork-favourites-${stamp()}.md`, favouritesMarkdown(useCases), 'text/markdown');
 export const downloadFavouritesJson = (useCases) => downloadText(`cowork-favourites-${stamp()}.json`, favouritesJson(useCases), 'application/json');
 export const downloadFeedbackCsv = (useCases) => downloadText(`cowork-feedback-${stamp()}.csv`, feedbackCsv(useCases), 'text/csv');
+
+// ---- "My book": favourites and ratings as one browsable list ----
+
+// Removes every favourite and rating (after the caller confirmed).
+export function clearBook() {
+  write(FAV_KEY, []);
+  write(FEEDBACK_KEY, {});
+  emit(FAV_CHANGE, { useCaseId: null, favourite: false, cleared: true });
+  emit(FEEDBACK_CHANGE, { useCaseId: null, feedback: null, cleared: true });
+}
+
+export const bookCount = () => new Set([...favs(), ...feedbackList().map((f) => f.id)]).size;
+
+/**
+ * One entry per case that is favourited or rated:
+ * { id, uc, title, department, roles, tools, favourite, stars, comment, date, lang }.
+ * Favourites come first in the order they were added, then other rated cases, newest first.
+ */
+export function bookEntries(useCases, filter = 'all') {
+  const map = byId(useCases);
+  const ratings = fb();
+  const ids = [...favs()];
+  feedbackList().slice().reverse().forEach((f) => { if (!ids.includes(f.id)) ids.push(f.id); });
+  const entries = ids.map((id) => {
+    const uc = map.get(id);
+    if (!uc) return null;
+    const d = text(uc);
+    const f = ratings[id]?.stars > 0 ? ratings[id] : null;
+    return {
+      id, uc, title: d.title, department: deptName(uc), roles: d.roles ?? [], tools: uc.capabilities ?? [],
+      favourite: favs().includes(id), stars: f?.stars ?? 0, comment: f?.comment ?? '', date: f?.date ?? '', lang: f?.lang ?? '',
+    };
+  }).filter(Boolean);
+  if (filter === 'fav') return entries.filter((e) => e.favourite);
+  if (filter === 'rated') return entries.filter((e) => e.stars > 0);
+  return entries;
+}
+
+// Average of all submitted ratings, 0 when none.
+export function ratingSummary() {
+  const list = feedbackList();
+  const avg = list.length ? list.reduce((s, f) => s + f.stars, 0) / list.length : 0;
+  return { count: list.length, avg: Math.round(avg * 10) / 10 };
+}
+
+// One CSV with favourites and feedback together. BOM so Excel reads UTF-8.
+export function bookCsv(useCases) {
+  const rows = [['id', 'title', 'department', 'favourite', 'stars', 'comment', 'date', 'lang']];
+  bookEntries(useCases).forEach((e) => rows.push([e.id, e.title, e.department, e.favourite ? 'yes' : 'no', e.stars || '', e.comment, e.date, e.lang]));
+  return `\uFEFF${rows.map((r) => r.map(csvCell).join(',')).join('\r\n')}\r\n`;
+}
+export const downloadBookCsv = (useCases) => downloadText(`cowork-my-book-${stamp()}.csv`, bookCsv(useCases), 'text/csv');
+
+// Plain-text summary for the clipboard: header, favourites, ratings with stars and comments.
+export function bookSummary(useCases) {
+  const entries = bookEntries(useCases);
+  const favsList = entries.filter((e) => e.favourite);
+  const rated = entries.filter((e) => e.stars > 0);
+  const { count, avg } = ratingSummary();
+  const starText = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+  const lines = [t('book.shareTitle'), `${stamp()} · ${favsList.length} ${t(favsList.length === 1 ? 'fav.countOne' : 'fav.count')} · ${count} ${t(count === 1 ? 'fb.ratedOne' : 'fb.rated')}${count ? ` · ${t('book.avg')} ${avg}/5` : ''}`, ''];
+  lines.push(`${t('fav.title')}:`);
+  if (favsList.length) favsList.forEach((e) => lines.push(`- ${e.id} · ${e.title} (${e.department})`));
+  else lines.push(`- ${t('book.noneShort')}`);
+  lines.push('', `${t('fb.panelTitle')}:`);
+  if (rated.length) rated.forEach((e) => lines.push(`- ${starText(e.stars)} ${e.id} · ${e.title}${e.comment ? ` — "${e.comment}"` : ''}`));
+  else lines.push(`- ${t('book.noneShort')}`);
+  return lines.join('\n');
+}

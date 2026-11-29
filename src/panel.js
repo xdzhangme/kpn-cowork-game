@@ -1,6 +1,7 @@
 import { onLangChange, pick, t } from './i18n.js';
 import { completedIds, onProgressChange, progressCounts } from './progress.js';
-import { downloadFavouritesMd, downloadFeedbackCsv, favouriteCount, onFavouritesChange, onFeedbackChange, ratedCount } from './favfeedback.js';
+import { favouriteCount, onFavouritesChange, onFeedbackChange, ratedCount } from './favfeedback.js';
+import { OPEN_MY_BOOK } from './buttons.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -9,11 +10,11 @@ function el(tag, className, text) {
   return node;
 }
 
-function downloadButton(label, onClick, disabled) {
-  const b = el('button', 'px-btn gp-download', label);
+function bookButton(label, filter) {
+  const b = el('button', 'px-btn gp-download gp-book', label);
   b.type = 'button';
-  b.disabled = disabled;
-  b.addEventListener('click', onClick);
+  b.dataset.filter = filter;
+  b.addEventListener('click', () => window.dispatchEvent(new CustomEvent(OPEN_MY_BOOK, { detail: { filter } })));
   return b;
 }
 
@@ -60,11 +61,12 @@ export function initCardPanel(container, useCases, { introSeen = () => true } = 
     const favN = favouriteCount();
     body.append(el('h4', 'uc-label', t('fav.title')),
       el('p', 'gp-progress', `${favN} ${t(favN === 1 ? 'fav.countOne' : 'fav.count')}`),
-      favN ? downloadButton(t('fav.download'), () => downloadFavouritesMd(cases)) : el('p', 'placeholder', t('fav.none')));
+      favN ? bookButton(t('book.openFav'), 'fav') : el('p', 'placeholder', t('fav.none')));
     const fbN = ratedCount();
     body.append(el('h4', 'uc-label', t('fb.panelTitle')),
       el('p', 'gp-progress', `${fbN} ${t(fbN === 1 ? 'fb.ratedOne' : 'fb.rated')}`),
-      fbN ? downloadButton(t('fb.download'), () => downloadFeedbackCsv(cases)) : el('p', 'placeholder', t('fb.none')));
+      fbN ? bookButton(t('book.openRated'), 'rated') : el('p', 'placeholder', t('fb.none')));
+    body.append(bookButton(t('book.open'), 'all'));
     view.append(head, body);
     container.replaceChildren(view);
   }
