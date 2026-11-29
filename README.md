@@ -20,7 +20,8 @@ npm run preview  # serve the built site locally
 All content is static data; no code changes are needed.
 
 - **Use cases:** the KPN source data lives in `public/data/kpn-use-cases-en.json` and `public/data/kpn-use-cases-nl.json` (50 cases each, same ids in the same order). The schema is described in `docs/USE-CASE-SCHEMA.md`. The `credits` field is never displayed. Replace both files with a newer export to update the content.
-- **Hand-polished scenarios:** `src/data/scenario-overrides.json` adds richer situation messages, file lists and deliverable previews for selected cases (currently CON-01, GEN-01 and FIN-01). Anything not overridden is generated from the use-case fields. Dutch falls back to English per field.
+- **Hand-polished scenarios:** `src/data/scenario-overrides.json` adds a colleague message, file lists with status tags and deliverable previews for selected cases (currently CON-01, GEN-01 and FIN-01). Anything not overridden is generated from the use-case fields. Dutch falls back to English per field.
+- **Short scenario copy:** `src/data/scenario-short-en.json` and `src/data/scenario-short-nl.json` hold the plain-language lines the scenario player shows for every case (Act 1 scene line, the player's speech bubble, pain chips and goal; Act 4 done-when and why bullets). Lines are capped at 120 characters with no bracketed placeholders. The Dutch file is machine-drafted and should be reviewed by a native speaker. The Act 1 pixel scene itself is drawn by `src/scenario-scene.js` from the room tiles, the file count and words such as deadline or missing.
 - **Chat vs Cowork explainer:** `src/content/intro.json` (the screens shown in the intro room).
 - **Use Case Library, How to start and Responsible AI tabs:** these three panes follow the approved KPN use-case landing page design (same tokens, Segoe UI typography, card layout and section structure). The library cards are built from the KPN JSON by `src/doc-card.js` (prompt, See it run, Fit it into your work, How it works, Why Cowork with the Chat/Cowork toggle) and the pane shell (search, Try chips, department/role rail, more filters, active-filter chips, count) by `src/library-ui.js`. How to start is `src/start-pane.js`, Responsible AI is `src/governance-pane.js`; all EN/NL strings for the three panes live in `src/content/doc-strings.json`. Their CSS is the reference page's `card-styles` and `shell-styles` blocks, re-scoped under `.kpn-doc` so the pixel game keeps its own tokens (`src/styles/ref-cards.css`, `src/styles/ref-shell.css`), plus the KPN brand overrides in `src/styles/kpn-doc.css`. The reference page's "company landing" (the Choose-a-department tile grid shown when the Library opens with no search or filter) is adopted in src/library-ui.js; its separate opening screen with an embedded multi-megabyte preview is not.
 - **Disclaimer dialog:** edit `src/content/pages.json` (one block per language).
@@ -34,7 +35,7 @@ All content is static data; no code changes are needed.
 Check your edits with:
 
 ```sh
-npm run validate    # use-case JSON (en + nl parity) and scenario overrides
+npm run validate    # use-case JSON (en + nl parity), scenario overrides and short copy
 npm run check:map   # every use-case object is reachable on the map
 ```
 

@@ -1,8 +1,13 @@
 // Loads the KPN use case library (public/data/kpn-use-cases-{en,nl}.json) at runtime and adapts
 // each case into the shape the game uses. The KPN JSON files are the source of truth and are never
-// edited; `scenario-overrides.json` adds optional hand-polished scenario content per case id.
+// edited; `scenario-overrides.json` adds optional hand-polished scenario content per case id and
+// `scenario-short-{en,nl}.json` carry the plain-language short copy the scenario player shows.
 import { getLang } from './i18n.js';
 import overrides from './data/scenario-overrides.json';
+import shortEn from './data/scenario-short-en.json';
+import shortNl from './data/scenario-short-nl.json';
+
+const SHORT = { en: shortEn, nl: shortNl };
 
 export const LANG_FILES = { en: 'data/kpn-use-cases-en.json', nl: 'data/kpn-use-cases-nl.json' };
 
@@ -44,6 +49,10 @@ export const text = (uc) => uc[getLang()] ?? uc.en;
 
 // Hand-polished scenario content for the current language, or English, or null.
 export const polish = (uc) => uc.overrides?.[getLang()] ?? uc.overrides?.en ?? null;
+
+// Plain-language short copy ({goal, scene, you, tags, done, why}) for the current language,
+// falling back to English. Always returns an object so callers can read fields safely.
+export const shortCopy = (uc) => SHORT[getLang()]?.[uc.id] ?? SHORT.en[uc.id] ?? {};
 
 async function fetchJson(path) {
   const res = await fetch(`${import.meta.env.BASE_URL}${path}`, { cache: 'no-cache' });

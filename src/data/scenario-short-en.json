@@ -1,0 +1,403 @@
+{
+  "$comment": "Plain-language short copy for the scenario player (English). Hand-written from the KPN source JSON, which is never edited. goal: what you get (one line). scene: the situation in one sentence. you: what the player says (max two short sentences). tags: up to three pain chips. done: 'Done when' bullets. why: 'Why this matters' bullets. Keep every line under 120 characters and free of [bracket] placeholders.",
+  "CON-01": {
+    "goal": "One Word brief with the top five customer issues.",
+    "scene": "Two exports and a chat log. The same issues keep coming back.",
+    "you": "Every week I see the same WiFi and login questions. Nobody sees the pattern.",
+    "tags": ["3 exports", "counting by hand", "no evidence trail"],
+    "done": ["Top five issues ranked, each with a count", "One real example per issue, anonymised", "Draft update for the reviewers, not sent"],
+    "why": ["Ranks from counted data, not memory", "Keeps facts and guesses apart", "Stops for your OK before anything goes out"]
+  },
+  "CON-02": {
+    "goal": "One short PowerPoint on what the offer change means.",
+    "scene": "Marketing, service and sales each have their own version of the change.",
+    "you": "I support the Combivoordeel launch. Three teams, three stories.",
+    "tags": ["4 sources", "three versions", "deadline"],
+    "done": ["Short deck: what changes, who is affected", "Every impact has a label and a source", "One action per team, draft note not sent"],
+    "why": ["Separates stated facts from guesses", "Flags the date conflict instead of hiding it", "You review one outline before sharing"]
+  },
+  "CON-03": {
+    "goal": "One PowerPoint that maps where MijnKPN customers get stuck.",
+    "scene": "Friction points are spread over journey docs, usage data and service notes.",
+    "you": "Customers keep contacting service about the same few steps.",
+    "tags": ["4 sources", "no ranked view", "handovers unclear"],
+    "done": ["Every journey step shown", "Friction points ranked, each with a source", "Handovers to a person marked"],
+    "why": ["Tags each friction point by evidence", "Shows the data gap instead of filling it", "You review one map and one ranking"]
+  },
+  "CON-04": {
+    "goal": "One Excel readiness tracker plus a short go or no-go brief.",
+    "scene": "Offer rules, segment and checklist live in different documents and heads.",
+    "you": "The documents disagree on who is eligible. Nobody knows what is ready.",
+    "tags": ["5 sources", "documents disagree", "launch soon"],
+    "done": ["One row per readiness item, labelled and sourced", "Go, conditional or not-yet recommendation", "Top three risks, draft status note not sent"],
+    "why": ["Labels confirmed, assumed and open items", "Leaves unknown owners blank", "The go decision stays with the campaign lead"]
+  },
+  "CON-05": {
+    "goal": "One reconciled view of Household 3.0 with a conflict log.",
+    "scene": "Many teams describe the proposition. The documents disagree.",
+    "you": "Product, marketing and channels each hold a different version.",
+    "tags": ["5 sources", "conflicting claims", "launch at risk"],
+    "done": ["Every claim has a status and a source", "Every conflict shows both sides", "Draft messages to owners, not sent"],
+    "why": ["Shows both sides instead of picking one", "Leaves unknown owners and dates blank", "The teams keep the decisions"]
+  },
+  "SME-01": {
+    "goal": "One Word handoff of the leads that are ready.",
+    "scene": "Facts sit in an export, call notes and a checklist.",
+    "you": "I qualify SME leads on the evening shift. Ready ones go to a partner each morning.",
+    "tags": ["4 sources", "notes vs facts", "every morning"],
+    "done": ["Ready leads ranked in one document", "Each fact labelled: customer said, notes or inference", "Missing info listed with the question to ask"],
+    "why": ["Labels where each fact comes from", "Lists gaps instead of guessing", "You review one ranked list"]
+  },
+  "SME-02": {
+    "goal": "One short PowerPoint review brief with evidence tags.",
+    "scene": "Reports, feedback and notes use different periods and definitions.",
+    "you": "The reviewers want a short brief with evidence, not a long report.",
+    "tags": ["3 sources", "mixed periods", "quarterly review"],
+    "done": ["One headline and max four points per slide", "Every claim has an evidence tag", "Three actions with an owner to confirm"],
+    "why": ["Never merges figures from different periods", "Flags gaps instead of papering over them", "You review one outline"]
+  },
+  "SME-03": {
+    "goal": "One Excel workbook: responses matched, tracked and answered.",
+    "scene": "Campaign replies arrive through several partners and channels.",
+    "you": "The partner managers want one overview every Monday.",
+    "tags": ["4 sources", "many channels", "Monday deadline"],
+    "done": ["Tracker: response, partner, need, next step, owner", "A suggested reply per response type", "Draft partner updates, not sent"],
+    "why": ["Matches every response to its source", "Promises nothing beyond the offer sheet", "You review one tracker and a few drafts"]
+  },
+  "SME-04": {
+    "goal": "One PowerPoint adoption pack per customer group.",
+    "scene": "Usage, health findings and notes exist, but no single view of where adoption stalls.",
+    "you": "Account managers need to see where adoption stalls before each review.",
+    "tags": ["5 sources", "no single view", "quarterly reviews"],
+    "done": ["Adoption per group and the top gaps, ranked", "Next steps per group with owner and date", "Follow-up note included, not sent"],
+    "why": ["Tags every finding by its evidence", "Never estimates missing usage", "You review one gap list"]
+  },
+  "SME-05": {
+    "goal": "One agreed view of the pursuit: deck, assumptions log, actions.",
+    "scene": "Two partners, pricing inputs and notes quietly disagree on scope and price.",
+    "you": "I need one agreed view of scope, price, timing and who does what.",
+    "tags": ["4 sources", "partners disagree", "assumptions hidden"],
+    "done": ["Deck with the four sections", "Assumptions log with source, status and owner", "Every conflict names the sources that disagree"],
+    "why": ["Names what disagrees, picks no winner", "Keeps unvalidated items open", "You decide; nothing is sent without you"]
+  },
+  "TSO-01": {
+    "goal": "One Word solution brief from your discovery files.",
+    "scene": "Notes, requirement lists and transcripts sit in different files.",
+    "you": "I write the first brief after each workshop. The team wants it in Dutch.",
+    "tags": ["3 sources", "said vs assumed", "team waiting"],
+    "done": ["One section per topic, within length", "Every point names its source and label", "Conflicts and gaps listed as open questions"],
+    "why": ["Labels each point by where it comes from", "Says what it could not confirm", "You review one outline, then one brief"]
+  },
+  "TSO-02": {
+    "goal": "One PowerPoint decision brief: options side by side.",
+    "scene": "Option, security and cost notes live in different files and disagree.",
+    "you": "The board meets in two weeks and wants a short deck.",
+    "tags": ["3 sources", "numbers conflict", "two weeks"],
+    "done": ["Options scored against the customer's criteria", "Every figure names its source file", "Recommendation labelled as yours, cover note unsent"],
+    "why": ["Shows the conflict instead of choosing a number", "Keeps the recommendation yours", "You review one table and one deck"]
+  },
+  "TSO-03": {
+    "goal": "One Excel compliance matrix plus a draft response.",
+    "scene": "Dozens of requirements, evidence spread over several folders.",
+    "you": "Requirements arrive as a long list. The old answers sit in many folders.",
+    "tags": ["3 sources", "dozens of requirements", "bid deadline"],
+    "done": ["Each requirement graded with its source", "Answers drafted only where evidence exists", "Gap list with questions for the experts"],
+    "why": ["Says where no evidence exists", "Leaves the originals untouched", "You review one matrix and one gap list"]
+  },
+  "TSO-04": {
+    "goal": "One readiness pack and an action tracker for go-live.",
+    "scene": "The plan says one thing, the project chat says another.",
+    "you": "I hand over a managed service to operations. Claims and proof do not match.",
+    "tags": ["3 sources", "claims vs proof", "go-live date"],
+    "done": ["Five readiness areas graded by evidence", "Go, conditional or no-go view, labelled as yours", "Action tracker with owner and due date"],
+    "why": ["Separates claims from proof", "Leaves the plan alone", "You review one readiness table"]
+  },
+  "TSO-05": {
+    "goal": "One reconciled proposal, architecture matrix and decision register.",
+    "scene": "Three architects and two partners wrote overlapping documents.",
+    "you": "Every change in scope ripples into the price. I keep finding contradictions.",
+    "tags": ["3 sources", "contradictions", "price drift"],
+    "done": ["Matrix: component, interface, owner, status", "Register: every conflict with options and owner", "Proposal states only agreed items as fact"],
+    "why": ["Names each conflict with both sources", "Traces what depends on it", "You decide the conflicts"]
+  },
+  "LCE-01": {
+    "goal": "One review-ready Word brief on the account.",
+    "scene": "Plans, contracts, notes and security material sit in different places.",
+    "you": "I prepare the yearly account planning. Everything is spread over many files.",
+    "tags": ["3 sources", "facts vs beliefs", "planning meeting"],
+    "done": ["Services, stakeholders and security needs in one brief", "Growth areas with their evidence", "Draft note to the account team, unsent"],
+    "why": ["Separates fact, belief and inference", "Names no one the files do not name", "You review one brief with visible origins"]
+  },
+  "LCE-02": {
+    "goal": "One PowerPoint pack that starts from the customer's priorities.",
+    "scene": "Priorities, service descriptions and old notes sit in different files.",
+    "you": "Every quarterly review starts from scratch.",
+    "tags": ["3 sources", "story out of order", "quarterly review"],
+    "done": ["Customer priorities first, then how services fit", "Open issues and questions for the meeting", "Draft agenda and pre-read, unsent"],
+    "why": ["Tags each point by origin", "Keeps pricing out of the pack", "You review one pack before sending"]
+  },
+  "LCE-03": {
+    "goal": "One value-case pack: deck plus cost workbook.",
+    "scene": "Early versions mix proven results with hopeful estimates in one number.",
+    "you": "A port customer wants private 5G. Each value story mixes proven and hoped-for.",
+    "tags": ["3 sources", "mixed numbers", "customer waiting"],
+    "done": ["Benefits labelled by evidence", "Every cost line and assumption sourced", "Draft notes to sales and solution leads, unsent"],
+    "why": ["Keeps estimates out of the totals", "Admits a missing cost", "You review one pack with evidence labels"]
+  },
+  "LCE-04": {
+    "goal": "One bid brief plus a security risk matrix in Excel.",
+    "scene": "Long requirements, an overlapping questionnaire, evidence owned by others.",
+    "you": "A municipality tender for a secure workplace. The evidence is spread out.",
+    "tags": ["3 sources", "overlapping lists", "tender deadline"],
+    "done": ["Each requirement: met, partly met or no evidence", "Risk matrix with severity, mitigation, owner", "Draft note to security specialists, unsent"],
+    "why": ["Never claims sovereignty without a source", "Leaves owners open where unknown", "You review one brief with evidence per requirement"]
+  },
+  "LCE-05": {
+    "goal": "One service matrix, dependency log and deck that agree.",
+    "scene": "Four service teams, four timelines, dates that conflict.",
+    "you": "Every time one team changes a date, I fix three documents.",
+    "tags": ["3 sources", "dates conflict", "four teams"],
+    "done": ["Matrix: each commitment with date and status", "Log: each dependency with owner", "Deck: scope, phasing, conflicts, decisions"],
+    "why": ["Shows conflicts instead of resolving them", "Updates all three files together", "You decide each conflict with evidence in view"]
+  },
+  "NOI-01": {
+    "goal": "One Word review pack for the incident.",
+    "scene": "Tickets, alarm logs and engineer notes tell different parts of the story.",
+    "you": "One site cluster lost mobile service overnight. I need the review pack.",
+    "tags": ["3 sources", "confirmed vs suspected", "review due"],
+    "done": ["Timeline, impact and root-cause hypotheses", "Each claim: confirmed, probable or unsupported", "Follow-up actions with a proposed owner"],
+    "why": ["Keeps hypotheses apart from facts", "Shows what is still unknown", "You review one labelled pack"]
+  },
+  "NOI-02": {
+    "goal": "One short PowerPoint pre-read for the change board.",
+    "scene": "A request, a rollout plan, site status and open issues in separate files.",
+    "you": "One antenna-swap wave moves to a later window. The board needs a pre-read.",
+    "tags": ["3 sources", "agreed vs proposed", "board date"],
+    "done": ["What changes, affected sites and contracts", "Risks, rollback and decisions needed", "Action list with an owner per action"],
+    "why": ["Keeps proposed and unknown apart from agreed", "Shows the gap instead of hiding it", "You review one labelled deck"]
+  },
+  "NOI-03": {
+    "goal": "One Excel action pack plus a short PowerPoint review.",
+    "scene": "The model raises alerts. History and work orders already say a lot.",
+    "you": "Last month's alerts on one set of power units. Which ones are real?",
+    "tags": ["3 sources", "alerts unchecked", "leads waiting"],
+    "done": ["One row per alert with label and evidence", "Action, priority, owner and due date", "Deck on the top actions, note unsent"],
+    "why": ["Keeps unmatched alerts visible", "No benefit figure without a source", "Stops before any work order or message"]
+  },
+  "NOI-04": {
+    "goal": "One PowerPoint decision pack plus a mitigation tracker.",
+    "scene": "Grid congestion limits new sites. Forecasts and facts are mixed.",
+    "you": "New radio sites in one region cannot get the power they asked for.",
+    "tags": ["3 sources", "forecast vs fact", "sites blocked"],
+    "done": ["Where capacity is constrained and the impact", "Mitigation options with trade-offs", "Recommendation labelled as yours, tracker added"],
+    "why": ["Keeps documented, forecast and inference apart", "Attributes nothing the grid operator did not say", "You review one labelled pack"]
+  },
+  "NOI-05": {
+    "goal": "One offline HTML hub, a reconciled plan and a decision register.",
+    "scene": "Permits, contractors, materials and quality tracked in different plans.",
+    "you": "One rollout wave has permit and contractor questions. Sources disagree.",
+    "tags": ["3 sources", "sources disagree", "dates at stake"],
+    "done": ["Hub filters by region and shows conflicts", "Plan with owner and date per dependency", "Register with decisions needed and by when"],
+    "why": ["Keeps both versions of every conflict visible", "Updates hub, plan and register together", "You resolve conflicts once"]
+  },
+  "WHO-01": {
+    "goal": "One review-ready Word brief for the partner.",
+    "scene": "Service reports, tickets, SLA and notes must be pulled together.",
+    "you": "I prepare the quarterly talk with two broadband partners.",
+    "tags": ["2 sources", "facts vs claims", "partner meeting"],
+    "done": ["Services, SLA levels, issues and next steps", "Each statement: reported, partner says or inference", "Draft note for the partner manager"],
+    "why": ["Shows a gap as a gap", "Keeps inference separate", "You review one brief with sources shown"]
+  },
+  "WHO-02": {
+    "goal": "One review-ready PowerPoint proposition update.",
+    "scene": "Partner requests arrive by email; usage sits in a monthly workbook.",
+    "you": "I own the sponsored roaming proposition. Requests and usage never meet.",
+    "tags": ["2 sources", "wishes vs facts", "next discussion"],
+    "done": ["Current offer, partner asks, gaps, changes", "Each point marked: documented, request or idea", "Draft summary for the product owner"],
+    "why": ["Shows a gap instead of extrapolating", "Labels a suggestion as a suggestion", "You review one deck"]
+  },
+  "WHO-03": {
+    "goal": "One Excel action pack plus a two-page decision brief.",
+    "scene": "Churn reports, partner talks and market notes point in different directions.",
+    "you": "The churn report is a workbook. The partner talks are in my notes.",
+    "tags": ["2 sources", "cause unclear", "churn rising"],
+    "done": ["Workbook: signal, evidence, driver, action, owner", "Top drivers and decisions needed in two pages", "Draft note to the partner managers"],
+    "why": ["Each driver shows its basis", "Never turns a correlation into a cause", "You review one pack"]
+  },
+  "WHO-04": {
+    "goal": "One readiness pack plus an issue register for the migration.",
+    "scene": "Plan, quality reports, tests and issue lists each hold part of the answer.",
+    "you": "Test results in one workbook, open issues in a backlog export. Ready or not?",
+    "tags": ["2 sources", "evidence scattered", "go decision"],
+    "done": ["Readiness per data product with evidence", "Blockers and your go or no-go view", "Issue register with severity, owner, fix date"],
+    "why": ["Ties each status to a named result", "Marks missing evidence as unknown", "Nothing is run or changed without you"]
+  },
+  "WHO-05": {
+    "goal": "One obligation matrix, deck and action register that agree.",
+    "scene": "Catalogues, contracts, SLAs and price lists are kept by different people.",
+    "you": "Catalogue in one workbook, SLAs in documents, prices per partner share.",
+    "tags": ["2 sources", "sources disagree", "one view needed"],
+    "done": ["Matrix: service, partner, obligation, status", "Deck with consistent, conflicting and missing items", "Action register with owner and due date"],
+    "why": ["Shows both values with their sources", "Marks a gap as missing instead of guessing", "You review one reconciliation"]
+  },
+  "PLA-01": {
+    "goal": "One refreshed PowerPoint module plus a review note.",
+    "scene": "The procedure changed. The module still shows the old way.",
+    "you": "The safe-working module is two years old. A new procedure just came out.",
+    "tags": ["3 sources", "outdated slides", "expert review"],
+    "done": ["Plain slides, clear goals, knowledge checks", "Review note: what changed, why, from which source", "Draft review request for the expert"],
+    "why": ["Ties each change to a source", "Keeps your goals and original file intact", "You review one change list"]
+  },
+  "PLA-02": {
+    "goal": "One week-by-week Word brief for the new starter.",
+    "scene": "Checklist, handbook, access list and chat each hold part of the picture.",
+    "you": "A new starter every quarter. The checklist lives in three places.",
+    "tags": ["3 sources", "repeat questions", "start date"],
+    "done": ["Week plan: people, tools, learning", "Each item labelled: official, team practice or idea", "Short FAQ and a draft welcome message"],
+    "why": ["Says what could not be confirmed", "Stays inside the files you named", "You review one brief"]
+  },
+  "PLA-03": {
+    "goal": "One facilitator-ready AI literacy kit.",
+    "scene": "Policy, training and past feedback need to become a session people can run.",
+    "you": "My monthly session for service leads. They know the policy, not the practice.",
+    "tags": ["3 sources", "theory vs practice", "monthly session"],
+    "done": ["Deck within the slide limit", "Exercises with timings that add up", "Handout, checklist and draft invitation"],
+    "why": ["Traces each policy statement to the policy", "Says where the material falls short", "You review one kit"]
+  },
+  "PLA-04": {
+    "goal": "One Excel register of every hub page plus a short fix brief.",
+    "scene": "Pages go stale, topics appear twice, metadata is missing.",
+    "you": "Our wiki has 400 pages. Nobody knows which are still correct.",
+    "tags": ["3 sources", "400 pages", "no owner view"],
+    "done": ["One row per page with issue, action, priority", "Top fixes and a review cycle in two pages", "Draft note for the content owners"],
+    "why": ["Counts only what the export shows", "Leaves every page untouched", "You review one register"]
+  },
+  "PLA-05": {
+    "goal": "Training pack, knowledge plan and release tracker that agree.",
+    "scene": "Release notes, timelines and announcements give different dates.",
+    "you": "400 colleagues move to a new HR system in four phases. The dates differ.",
+    "tags": ["4 sources", "dates differ", "learners at risk"],
+    "done": ["Three files with the same dates, audiences, owners", "Conflicts and missing info listed", "Draft messages to the owners, unsent"],
+    "why": ["Keeps three files aligned", "Shows where sources disagree, does not guess", "You decide each conflict once"]
+  },
+  "FIN-01": {
+    "goal": "One Word note that explains the biggest variances.",
+    "scene": "Report, ledger extracts and emailed comments. Last month's words get recycled.",
+    "you": "Owners reply late and the story changes every month.",
+    "tags": ["4 sources", "unevidenced causes", "monthly close"],
+    "done": ["Top variances ranked by amount", "Each explanation labelled: data, owner or hypothesis", "One-offs kept apart, draft email unsent"],
+    "why": ["Owner statements are not promoted to facts", "Gaps are named", "You review one labelled note"]
+  },
+  "FIN-02": {
+    "goal": "One Excel register: complete, partial or missing per control.",
+    "scene": "Evidence sits in separate folders. Nobody knows what is still missing.",
+    "you": "I collect control evidence every quarter. The files are everywhere.",
+    "tags": ["4 folders", "no sign-off dates", "audit ahead"],
+    "done": ["One row per control with status and gap", "Summary tab with the counts", "Draft evidence request per owner, not sent"],
+    "why": ["Each status names its evidence file", "Missing dates say 'not recorded', never guessed", "You review one register"]
+  },
+  "FIN-03": {
+    "goal": "One short deck plus an issue tracker for the close review.",
+    "scene": "Delays are spread over a checklist, a log, journal lists and chats.",
+    "you": "The issue log is incomplete. The real reasons are in chat threads.",
+    "tags": ["5 sources", "causes unconfirmed", "lessons learned"],
+    "done": ["Delayed tasks and issue themes with counts", "One row per issue in the tracker", "Draft note for the close lead, not sent"],
+    "why": ["Every cause carries a label", "Causes are process steps, not people", "You review one deck and one tracker"]
+  },
+  "FIN-04": {
+    "goal": "One impact summary deck plus a test and action register.",
+    "scene": "The change touches many processes. Nobody has the full picture.",
+    "you": "Every policy change hits different processes. I coordinate the finance side.",
+    "tags": ["5 sources", "guesses as facts", "due dates unagreed"],
+    "done": ["One row per impact: label, source, owner, date", "Deck summarises impacts by label", "Draft note asks owners to confirm, not sent"],
+    "why": ["Each impact has a label and a source", "No owner or date is assumed", "You review one impact list"]
+  },
+  "FIN-05": {
+    "goal": "One reconciliation workbook, control log and close narrative.",
+    "scene": "Late journals flip accounts after the narrative is written.",
+    "you": "The picture keeps changing. I rewrite the narrative every time.",
+    "tags": ["7 sources", "late journals", "chat-only answers"],
+    "done": ["One row per account: agreed, conflicting or unexplained", "Control log: complete, open or not evidenced", "Narrative cites agreed accounts only"],
+    "why": ["Differences are never plugged", "Chat-only explanations do not count", "A late change re-runs log and narrative"]
+  },
+  "GEN-01": {
+    "goal": "One Word decision log and action list.",
+    "scene": "A 30-page transcript, a chat export, and nobody agrees on what was decided.",
+    "you": "After every supplier meeting people ask who was supposed to do what.",
+    "tags": ["3 files", "30 pages", "decisions unclear"],
+    "done": ["Decisions: what, who, when", "Actions: owner, due date, source", "Open questions and a draft follow-up"],
+    "why": ["Keeps discussion apart from decisions", "A missing date is flagged, never invented", "You review one document"]
+  },
+  "GEN-02": {
+    "goal": "One fair one-page decision brief.",
+    "scene": "Background in several documents. Everyone already has a favourite.",
+    "you": "Two suppliers, one training budget. My manager wants the trade-offs on one page.",
+    "tags": ["3 sources", "bias risk", "decision due"],
+    "done": ["The decision and two or three fair options", "Risks and a recommendation labelled as such", "What would change your mind"],
+    "why": ["A conflict is shown, not resolved for you", "Assumptions are labelled", "You review one page"]
+  },
+  "GEN-03": {
+    "goal": "One PowerPoint workshop kit with agenda and exercises.",
+    "scene": "The goal is clear. Agenda, timings and pre-work still have to be built.",
+    "you": "A half-day with my team of eight on how we share work.",
+    "tags": ["4 sources", "nothing built yet", "next week"],
+    "done": ["Agenda with timings that add up", "Exercises and facilitator notes per slide", "Pre-work and an invitation draft"],
+    "why": ["Each item says: from a file or from Cowork", "A gap is named", "You review one deck before booking"]
+  },
+  "GEN-04": {
+    "goal": "One prioritised Word digest of your inbox.",
+    "scene": "Dozens of threads. Some need you, some wait on others, some just inform.",
+    "you": "Back from two weeks of leave to hundreds of emails.",
+    "tags": ["2 exports", "hundreds of emails", "what needs me?"],
+    "done": ["Items sorted: my action, waiting, information", "Reason, owner and due date per item", "Draft replies for the top items, not sent"],
+    "why": ["Nothing in the mailbox is touched", "A gap is named instead of padded", "You review one digest and a few drafts"]
+  },
+  "GEN-05": {
+    "goal": "One short PowerPoint status deck with a cover note.",
+    "scene": "Last week's slides, a task export, a risk list and a stream of chat.",
+    "you": "The weekly update takes my whole Friday morning. Mostly copying figures.",
+    "tags": ["3 sources", "copy and check", "every Friday"],
+    "done": ["Progress, done, next, risks, decisions", "What changed since last week", "Every item marked: reported, calculated or read"],
+    "why": ["Every figure shows its source", "A conflict is shown instead of settled", "You review the figures, not the copying"]
+  },
+  "GEN-06": {
+    "goal": "One checkpoint deck plus a risk register.",
+    "scene": "Four teams, four formats, and none of them list the same blockers.",
+    "you": "I coordinate a website relaunch with four teams. Updates never match.",
+    "tags": ["3 sources", "four formats", "checkpoint soon"],
+    "done": ["Health slide and one slide per team", "Dependency slide: who waits on whom", "Every status: aligned, conflicting or missing"],
+    "why": ["Shows both sides of a conflict", "Leaves the team files alone", "You review one comparison"]
+  },
+  "GEN-07": {
+    "goal": "One review deck plus an unsent follow-up draft.",
+    "scene": "Old notes, a contract summary, issue lists and email threads.",
+    "you": "The yearly review with a key supplier. Notes in old emails, issues in a sheet.",
+    "tags": ["3 sources", "who said what?", "review date"],
+    "done": ["Relationship, performance, open issues", "What to say and what to ask", "Each point labelled by who said it"],
+    "why": ["Shows the contradiction", "Saves only a draft", "Nothing goes to the customer without you"]
+  },
+  "GEN-08": {
+    "goal": "One Word rollout pack for the policy change.",
+    "scene": "Old text, new text and earlier messages are scattered.",
+    "you": "HR is changing the home-working allowance. Managers ask the same five questions.",
+    "tags": ["3 sources", "same questions", "rollout date"],
+    "done": ["Plan: what changes, who, timeline, owners", "FAQ and draft messages for managers and staff", "Questions for the policy owner"],
+    "why": ["Quotes the policy for each change", "Separates interpretation from fact", "You review one change table"]
+  },
+  "GEN-09": {
+    "goal": "One options deck built only from your research folder.",
+    "scene": "Papers, reports, extracts and notes collected over weeks.",
+    "you": "Should we switch supplier? Contracts, three reports and my notes in one folder.",
+    "tags": ["2 sources", "weeks of material", "recommendation drift"],
+    "done": ["Evidence by theme, options against criteria", "Recommendation labelled as such, risks, next steps", "Sources used and gaps listed"],
+    "why": ["Names the document behind each fact", "Shows the gap and the conflict", "The recommendation stays a draft"]
+  },
+  "GEN-10": {
+    "goal": "One readiness tracker plus a short decision pack.",
+    "scene": "'Done' in an update often has no evidence behind it.",
+    "you": "Our app release is Friday. Everyone says ready. Nobody checked the evidence.",
+    "tags": ["3 sources", "claimed vs proven", "Friday launch"],
+    "done": ["Every item: ready with evidence, claimed or not ready", "Go, conditional or no-go, labelled as yours", "Draft note for the launch lead"],
+    "why": ["Separates evidence from claims", "Shows blockers and missing owners", "The decision stays yours"]
+  }
+}

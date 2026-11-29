@@ -5,7 +5,8 @@ import { config } from './config.js';
 import { getLang, onLangChange, pick, t } from './i18n.js';
 import { completeUseCase, isCompleted } from './progress.js';
 import { OPEN_USE_CASE } from './rules.js';
-import { polish, text } from './usecases.js';
+import { polish, shortCopy, text } from './usecases.js';
+import { playerPortrait, sceneCanvas } from './scenario-scene.js';
 import intro from './content/intro.json';
 
 export const EXPLAINER_ID = intro.id;
@@ -68,15 +69,35 @@ function primaryKind(caps) {
   return KIND_OF_CAP[cap.toLowerCase()];
 }
 
-function fileIcon(kind, name, detail) {
+function fileIcon(kind, name, detail, tag) {
   const wrap = el('div', `sc-file sc-file--${kind}`);
   wrap.title = detail ?? '';
   const icon = el('span', 'sc-file-icon', GLYPH[kind] ?? 'F');
   icon.setAttribute('aria-hidden', 'true');
   wrap.append(icon, el('span', 'sc-file-name', name));
-  if (detail) wrap.append(el('span', 'sc-file-detail', detail));
+  if (tag) wrap.append(el('span', 'sc-file-tag', tag));
+  else if (detail) wrap.append(el('span', 'sc-file-detail', detail));
   return wrap;
 }
+
+// One-word status tag for an input file ("data", "mail", "sign-offs", ...), from a `tag` override
+// or guessed from the file name; falls back to the app kind.
+function fileTag(file, kind) {
+  if (file.tag) return file.tag;
+  const n = `${file.name} ${file.detail ?? ''}`.toLowerCase();
+  if (/sign-?off|approv|akkoord|goedkeur/.test(n)) return t('sc.tag.signoffs');
+  if (/last|previous|prior|_sep|vorig|history|archive|earlier/.test(n)) return t('sc.tag.lasttime');
+  if (/template|policy|guide|contract|standard|sjabloon|beleid|richtlijn/.test(n)) return t('sc.tag.reference');
+  if (/note|minutes|notitie|notulen/.test(n)) return t('sc.tag.notes');
+  if (kind === 'excel' || /export|xlsx|csv|data|rows|regels|table|register|list|log/.test(n)) return t('sc.tag.data');
+  if (kind === 'outlook') return t('sc.tag.mail');
+  if (kind === 'teams') return t('sc.tag.chat');
+  if (kind === 'powerpoint') return t('sc.tag.deck');
+  return t('sc.tag.doc');
+}
+
+// Strips [placeholder] brackets from source text when shown as plain copy.
+const unbracket = (s) => String(s ?? '').replace(/\[([^\]]+)\]/g, '$1');
 
 function bubble(from, body, kind = 'them') {
   const wrap = el('div', `sc-bubble sc-bubble--${kind}`);
@@ -252,24 +273,64 @@ export function initScenarioPlayer({ useCases, coworkUrl = config.coworkUrl, tar
     return box;
   }
 
+  // Act 1: a pixel vignette plus a handful of short lines (name tag, one speech bubble, pain chips,
+  // goal strip and the input files with one-word tags). Long source paragraphs never appear here.
   function actSituation(uc) {
     const d = text(uc);
     const over = polish(uc)?.situation;
+    const short = shortCopy(uc);
     const view = el('div', 'sc-act sc-act--situation');
-    view.append(el('p', 'sc-lead', over?.lead ?? d.hook));
+    view.append(el('p', 'sc-lead', over?.lead ?? short.scene ?? d.hook));
+
+    const sources = over?.files ?? (d.safety?.sources ?? []).map((s) => ({ name: s.name, detail: s.detail }));
+    const grid = el('div', 'sc-situation-grid');
+    grid.append(sceneCanvas(uc, { files: sources, short }));
+    const side = el('div', 'sc-situation-side');
+    const role = d.roles?.[0];
+    if (role) {
+      const tag = el('div', 'sc-nametag');
+      tag.append(el('span', 'sc-nametag-label', t('sc.role')), el('span', 'sc-nametag-name', role));
+      side.append(tag);
+    }
+    const chat = el('div', 'sc-chat');
+    const them = (over?.messages ?? []).filter((m) => m.kind !== 'you' && m.text).slice(0, 1);
+    them.forEach((m) => chat.append(bubble(m.from, m.text, m.kind ?? 'them')));
+    const youText = short.you ?? (over?.messages ?? []).find((m) => m.kind === 'you')?.text;
+    if (youText) {
+      const row = el('div', 'sc-you-row');
+      row.append(playerPortrait(), bubble(t('sc.you'), youText, 'you'));
+      chat.append(row);
+    }
+    side.append(chat);
+    if (short.tags?.length) {
+      const chips = el('ul', 'sc-chips');
+      chips.setAttribute('aria-label', t('sc.pains'));
+      short.tags.slice(0, 3).forEach((x) => chips.append(el('li', 'sc-chip', x)));
+      side.append(chips);
+    }
+    grid.append(side);
+    view.append(grid);
+
+    if (short.goal) {
+      const goal = el('div', 'sc-goal');
+      const kind = primaryKind(uc.capabilities);
+      const icon = el('span', `sc-goal-icon sc-file--${kind}`, GLYPH[kind]);
+      icon.setAttribute('aria-hidden', 'true');
+      const body = el('div', 'sc-goal-body');
+      body.append(el('span', 'sc-goal-label', t('sc.goal')), el('span', 'sc-goal-text', short.goal));
+      goal.append(icon, body);
+      view.append(goal);
+    }
+
     const files = el('div', 'sc-files');
     files.append(el('h3', 'sc-h', t('sc.files')));
     const row = el('div', 'sc-files-row');
-    const sources = over?.files ?? (d.safety?.sources ?? []).map((s) => ({ name: s.name, detail: s.detail }));
-    sources.forEach((s) => row.append(fileIcon(s.kind ?? fileKind(s.name, uc.capabilities), s.name, s.detail)));
+    sources.forEach((s) => {
+      const kind = s.kind ?? fileKind(s.name, uc.capabilities);
+      row.append(fileIcon(kind, s.name, s.detail, fileTag(s, kind)));
+    });
     files.append(row);
-    const chat = el('div', 'sc-chat');
-    const messages = over?.messages ?? [
-      { from: d.roles?.[0] ?? t('sc.colleague'), kind: 'them', text: d.situation },
-      { from: t('sc.you'), kind: 'you', text: d.fit?.ownPlaceholder },
-    ];
-    messages.filter((m) => m.text).forEach((m) => chat.append(bubble(m.from === 'you' ? t('sc.you') : m.from, m.text, m.kind ?? 'them')));
-    view.append(chat, files);
+    view.append(files);
     return view;
   }
 
@@ -363,7 +424,7 @@ export function initScenarioPlayer({ useCases, coworkUrl = config.coworkUrl, tar
     sources.forEach((s) => files.append(fileIcon(fileKind(s.name, uc.capabilities), s.name)));
     const approval = el('div', 'sc-approval');
     approval.hidden = true;
-    approval.append(el('h3', 'sc-h', t('sc.run.pause')), el('p', '', d.prompt?.approval ?? t('sc.run.pause.hint')));
+    approval.append(el('h3', 'sc-h', t('sc.run.pause')), el('p', '', t('sc.run.pause.hint')));
     view.append(progress, files, list, approval);
 
     let done = 0;
@@ -416,7 +477,8 @@ export function initScenarioPlayer({ useCases, coworkUrl = config.coworkUrl, tar
     left.append(el('h3', 'sc-h', t('sc.outcome.deliverable')), deliverable(uc, getLang()));
     if (d.run?.good?.ask) left.append(bubble(t('sc.cowork'), d.run.good.ask, 'cowork'));
     const right = el('div', 'sc-outcome-side');
-    const checks = sentences(d.prompt?.doneWhen);
+    const short = shortCopy(uc);
+    const checks = short.done?.length ? short.done : sentences(unbracket(d.prompt?.doneWhen)).slice(0, 3);
     if (checks.length) {
       right.append(el('h3', 'sc-h', t('sc.outcome.checks')));
       const ul = el('ul', 'sc-checklist');
@@ -428,9 +490,13 @@ export function initScenarioPlayer({ useCases, coworkUrl = config.coworkUrl, tar
       right.append(ul);
     }
     right.append(el('h3', 'sc-h', t('sc.outcome.value')));
-    const value = polish(uc)?.outcome?.value ?? [d.why?.coworkVerdict, d.run?.good?.why ? `${t('sc.cowork')}: ${d.run.good.why}` : null].filter(Boolean);
-    value.forEach((v) => right.append(el('p', 'sc-value', v)));
-    if (d.run?.good?.notTouched) right.append(el('p', 'sc-small', `${t('sc.outcome.notTouched')}: ${d.run.good.notTouched}`));
+    if (d.why?.coworkVerdict) right.append(el('p', 'sc-value sc-value--verdict', d.why.coworkVerdict));
+    const why = short.why?.length ? short.why : polish(uc)?.outcome?.value ?? [];
+    if (why.length) {
+      const ul = el('ul', 'sc-why');
+      why.slice(0, 3).forEach((w) => ul.append(el('li', '', w)));
+      right.append(ul);
+    }
     right.append(takeaway(uc));
     grid.append(left, right);
     view.append(grid, comparison(uc));

@@ -38,10 +38,12 @@ and shared as the data that drives the game.
 1. Player walks around the office map (free exploration; a light guide points to a first spot, and new players are nudged to the Chat vs Cowork intro room).
 2. Player presses **E** at an interactable object to open a use case.
 3. The **scenario player** opens as a large overlay over the map and plays four acts, advanced with Next (no autoplay, Back allowed, Esc closes):
-   1. **Situation**: a fictional but realistic work situation (message bubbles, input files).
+   1. **Situation**: a fictional but realistic work situation shown as a scene, not a paragraph: a pixel vignette of the mess (player at a desk, folders with question marks, a clock for the deadline, a red badge for what is missing), a role name tag, one short speech bubble from the player, up to three "pain" chips, a one-line goal strip and the input files with a status tag each. A player should get the situation in about three seconds.
    2. **Prompt**: the Cowork prompt appears with a typewriter effect. The player never selects or types anything.
    3. **Run**: Cowork's steps light up one by one, including the approval pause.
-   4. **Outcome**: a preview of the deliverable, the done-when checklist, the qualitative value, and the Chat vs Cowork comparison.
+   4. **Outcome**: a preview of the deliverable, a done-when checklist of at most three short lines, the qualitative value as one verdict line plus at most three bullets, and the Chat vs Cowork comparison.
+
+Plain-language rule for the scenario player: short sentences (about twelve words), bullets instead of paragraphs, no bracketed placeholders. Because the KPN source JSON is signed off and not edited, this copy lives in a separate layer (`src/data/scenario-short-{en,nl}.json`, one hand-written entry per case; the Dutch file is machine-drafted).
 4. Reaching Act 4 marks the case complete; a visual reward is unlocked and appears in the office.
 5. Optionally the player copies the prompt or opens Cowork to try it for real, and ticks "I tried this at work" (secondary flag).
 
@@ -64,7 +66,7 @@ Fields per case (KPN library export, see `docs/USE-CASE-SCHEMA.md`):
 - One JSON entry per use case per language (`public/data/kpn-use-cases-{en,nl}.json`), shared by the Library tab, the game objects and the scenario player.
 - Game object placement on the map references a use case by id; rooms are assigned by department.
 - **Play scenario** switches to the Tutorial Game tab and opens the scenario player for that case.
-- Adding or editing a use case = replacing the JSON export; no code change. Hand-polish goes in `src/data/scenario-overrides.json`.
+- Adding or editing a use case = replacing the JSON export; no code change. Hand-polish goes in `src/data/scenario-overrides.json`; the short scenario copy for every case goes in `src/data/scenario-short-{en,nl}.json`.
 - The Library lists all use cases; the map places all of them as interactables.
 
 ## 7. Rules -> Entities / States / Interactions

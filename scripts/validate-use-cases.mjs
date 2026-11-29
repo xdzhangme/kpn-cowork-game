@@ -9,7 +9,12 @@ const FILES = {
   en: fileURLToPath(new URL('public/data/kpn-use-cases-en.json', root)),
   nl: fileURLToPath(new URL('public/data/kpn-use-cases-nl.json', root)),
   overrides: fileURLToPath(new URL('src/data/scenario-overrides.json', root)),
+  shortEn: fileURLToPath(new URL('src/data/scenario-short-en.json', root)),
+  shortNl: fileURLToPath(new URL('src/data/scenario-short-nl.json', root)),
 };
+
+// Longest line the scenario player shows as plain copy (Act 1 and Act 4 blocks).
+export const SHORT_MAX = 120;
 
 export const DEPARTMENTS = [
   'Consumer',
@@ -149,7 +154,11 @@ export function validateOverrides(overrides, ids) {
           else sit.files.forEach((f, i) => {
             if (!isStr(f?.name)) errors.push(`${at}.${lang}.situation.files[${i}].name: missing`);
             if (f?.kind !== undefined && !FILE_KINDS.includes(f.kind)) errors.push(`${at}.${lang}.situation.files[${i}].kind: must be ${FILE_KINDS.join('|')}`);
+            if (f?.tag !== undefined && !isStr(f.tag)) errors.push(`${at}.${lang}.situation.files[${i}].tag: must be a string`);
           });
+        }
+        for (const [k, v] of [['lead', sit.lead], ...(sit.messages ?? []).map((m, i) => [`messages[${i}].text`, m?.text])]) {
+          if (isStr(v) && v.length > SHORT_MAX) errors.push(`${at}.${lang}.situation.${k}: longer than ${SHORT_MAX} characters (keep it readable on screen)`);
         }
       }
       const out = o?.outcome;
@@ -160,6 +169,35 @@ export function validateOverrides(overrides, ids) {
         }
         if (out.value !== undefined && !isStrArr(out.value, 1)) errors.push(`${at}.${lang}.outcome.value: must be a non-empty string array`);
       }
+    }
+  }
+  return errors;
+}
+
+// Plain-language short copy: every case present, every line short, no [bracket] placeholders.
+export function validateShortCopy(short, ids, lang) {
+  const errors = [];
+  const at = `short.${lang}`;
+  if (!short || typeof short !== 'object' || Array.isArray(short)) return [`${at}: root must be an object`];
+  for (const id of ids) if (!short[id]) errors.push(`${at}.${id}: missing`);
+  for (const [id, s] of Object.entries(short)) {
+    if (id.startsWith('$')) continue;
+    if (!ids.has(id)) { errors.push(`${at}.${id}: unknown use-case id`); continue; }
+    const lines = [];
+    for (const f of ['goal', 'scene', 'you']) {
+      if (!isStr(s?.[f])) errors.push(`${at}.${id}.${f}: missing`);
+      else lines.push([f, s[f]]);
+    }
+    for (const f of ['tags', 'done', 'why']) {
+      if (!isStrArr(s?.[f], 1)) errors.push(`${at}.${id}.${f}: must be a non-empty string array`);
+      else {
+        if (s[f].length > 3 && f !== 'tags') errors.push(`${at}.${id}.${f}: at most 3 bullets`);
+        s[f].forEach((v, i) => lines.push([`${f}[${i}]`, v]));
+      }
+    }
+    for (const [f, v] of lines) {
+      if (v.length > SHORT_MAX) errors.push(`${at}.${id}.${f}: longer than ${SHORT_MAX} characters`);
+      if (/[[\]]/.test(v)) errors.push(`${at}.${id}.${f}: contains a [bracket] placeholder`);
     }
   }
   return errors;
@@ -178,11 +216,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const en = readJson(FILES.en);
   const nl = readJson(FILES.nl);
   const overrides = readJson(FILES.overrides);
+  const shortEn = readJson(FILES.shortEn);
+  const shortNl = readJson(FILES.shortNl);
+  const ids = new Set(Array.isArray(en) ? en.map((u) => u.id) : []);
   const errors = [
     ...validateCases(en, 'en'),
     ...validateCases(nl, 'nl'),
     ...validateParity(en, nl),
-    ...validateOverrides(overrides, new Set(Array.isArray(en) ? en.map((u) => u.id) : [])),
+    ...validateOverrides(overrides, ids),
+    ...validateShortCopy(shortEn, ids, 'en'),
+    ...validateShortCopy(shortNl, ids, 'nl'),
   ];
   if (errors.length) {
     console.error(`Use case validation failed (${errors.length} problem${errors.length > 1 ? 's' : ''}):`);
@@ -190,5 +233,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exit(1);
   }
   const polished = Object.keys(overrides).filter((k) => !k.startsWith('$')).length;
-  console.log(`OK: ${en.length} use cases valid in en and nl; ${polished} hand-polished scenario override(s).`);
+  console.log(`OK: ${en.length} use cases valid in en and nl; ${polished} hand-polished scenario override(s); short copy complete in en and nl.`);
 }

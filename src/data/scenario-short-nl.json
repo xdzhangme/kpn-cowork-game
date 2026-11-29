@@ -1,0 +1,403 @@
+{
+  "$comment": "Plain-language short copy for the scenario player (Dutch). Machine-drafted from the English file; review by a native speaker is recommended. Same shape as scenario-short-en.json.",
+  "CON-01": {
+    "goal": "Eén Word-brief met de vijf grootste klantproblemen.",
+    "scene": "Twee exports en een chatlog. Dezelfde problemen komen steeds terug.",
+    "you": "Elke week zie ik dezelfde wifi- en inlogvragen. Niemand ziet het patroon.",
+    "tags": ["3 exports", "handmatig tellen", "geen bewijsspoor"],
+    "done": ["Top vijf problemen gerangschikt, elk met een aantal", "Eén echt voorbeeld per probleem, geanonimiseerd", "Conceptupdate voor de reviewers, niet verzonden"],
+    "why": ["Rangschikt op getelde data, niet op geheugen", "Houdt feiten en aannames gescheiden", "Stopt voor jouw akkoord voordat iets de deur uitgaat"]
+  },
+  "CON-02": {
+    "goal": "Eén korte PowerPoint over wat de aanbodwijziging betekent.",
+    "scene": "Marketing, service en sales hebben elk hun eigen versie van de wijziging.",
+    "you": "Ik ondersteun de Combivoordeel-lancering. Drie teams, drie verhalen.",
+    "tags": ["4 bronnen", "drie versies", "deadline"],
+    "done": ["Korte deck: wat verandert, wie wordt geraakt", "Elke impact heeft een label en een bron", "Eén actie per team, conceptnotitie niet verzonden"],
+    "why": ["Scheidt gestelde feiten van aannames", "Markeert het datumconflict in plaats van het te verbergen", "Jij beoordeelt één opzet voordat het gedeeld wordt"]
+  },
+  "CON-03": {
+    "goal": "Eén PowerPoint die toont waar MijnKPN-klanten vastlopen.",
+    "scene": "Knelpunten staan verspreid over journeydocumenten, gebruiksdata en servicenotities.",
+    "you": "Klanten blijven de service bellen over dezelfde paar stappen.",
+    "tags": ["4 bronnen", "geen ranglijst", "overdrachten onduidelijk"],
+    "done": ["Elke stap van de journey in beeld", "Knelpunten gerangschikt, elk met een bron", "Overdrachten naar een mens gemarkeerd"],
+    "why": ["Labelt elk knelpunt op bewijs", "Toont het datagat in plaats van het op te vullen", "Jij beoordeelt één kaart en één ranglijst"]
+  },
+  "CON-04": {
+    "goal": "Eén Excel-tracker voor gereedheid plus een korte go/no-go-brief.",
+    "scene": "Aanbodregels, segment en checklist zitten in verschillende documenten en hoofden.",
+    "you": "De documenten spreken elkaar tegen over wie in aanmerking komt. Niemand weet wat klaar is.",
+    "tags": ["5 bronnen", "documenten verschillen", "lancering nabij"],
+    "done": ["Eén rij per gereedheidsitem, gelabeld en met bron", "Go, voorwaardelijk of nog-niet advies", "Top drie risico's, conceptstatus niet verzonden"],
+    "why": ["Labelt bevestigde, aangenomen en open items", "Laat onbekende eigenaren leeg", "Het go-besluit blijft bij de campagneleider"]
+  },
+  "CON-05": {
+    "goal": "Eén afgestemd beeld van Household 3.0 met een conflictlog.",
+    "scene": "Veel teams beschrijven de propositie. De documenten spreken elkaar tegen.",
+    "you": "Product, marketing en kanalen hebben elk een andere versie.",
+    "tags": ["5 bronnen", "tegenstrijdige claims", "lancering in gevaar"],
+    "done": ["Elke claim heeft een status en een bron", "Elk conflict toont beide kanten", "Conceptberichten aan eigenaren, niet verzonden"],
+    "why": ["Toont beide kanten in plaats van er een te kiezen", "Laat onbekende eigenaren en data leeg", "De teams houden de besluiten"]
+  },
+  "SME-01": {
+    "goal": "Eén Word-overdracht van de leads die klaar zijn.",
+    "scene": "Feiten zitten in een export, gespreksnotities en een checklist.",
+    "you": "Ik kwalificeer MKB-leads in de avonddienst. De rijpe leads gaan elke ochtend naar een partner.",
+    "tags": ["4 bronnen", "notities vs feiten", "elke ochtend"],
+    "done": ["Rijpe leads gerangschikt in één document", "Elk feit gelabeld: klant zei, notities of aanname", "Ontbrekende info met de te stellen vraag"],
+    "why": ["Labelt waar elk feit vandaan komt", "Noemt hiaten in plaats van te gokken", "Jij beoordeelt één ranglijst"]
+  },
+  "SME-02": {
+    "goal": "Eén korte PowerPoint-reviewbrief met bewijslabels.",
+    "scene": "Rapporten, feedback en notities gebruiken andere periodes en definities.",
+    "you": "De reviewers willen een korte brief met bewijs, geen lang rapport.",
+    "tags": ["3 bronnen", "gemengde periodes", "kwartaalreview"],
+    "done": ["Eén kop en max vier punten per slide", "Elke claim heeft een bewijslabel", "Drie acties met een te bevestigen eigenaar"],
+    "why": ["Voegt nooit cijfers uit verschillende periodes samen", "Markeert hiaten in plaats van ze weg te poetsen", "Jij beoordeelt één opzet"]
+  },
+  "SME-03": {
+    "goal": "Eén Excel-werkmap: reacties gekoppeld, gevolgd en beantwoord.",
+    "scene": "Campagnereacties komen binnen via meerdere partners en kanalen.",
+    "you": "De partnermanagers willen elke maandag één overzicht.",
+    "tags": ["4 bronnen", "veel kanalen", "maandag deadline"],
+    "done": ["Tracker: reactie, partner, behoefte, volgende stap, eigenaar", "Een voorgesteld antwoord per reactietype", "Conceptupdates voor partners, niet verzonden"],
+    "why": ["Koppelt elke reactie aan zijn bron", "Belooft niets buiten het aanbodblad", "Jij beoordeelt één tracker en een paar concepten"]
+  },
+  "SME-04": {
+    "goal": "Eén PowerPoint-adoptiepakket per klantgroep.",
+    "scene": "Gebruik, gezondheidsbevindingen en notities bestaan, maar geen totaalbeeld van waar adoptie stokt.",
+    "you": "Accountmanagers moeten voor elke review zien waar adoptie stokt.",
+    "tags": ["5 bronnen", "geen totaalbeeld", "kwartaalreviews"],
+    "done": ["Adoptie per groep en de grootste hiaten, gerangschikt", "Volgende stappen per groep met eigenaar en datum", "Opvolgnotitie inbegrepen, niet verzonden"],
+    "why": ["Labelt elke bevinding op bewijs", "Schat nooit ontbrekend gebruik", "Jij beoordeelt één hiatenlijst"]
+  },
+  "SME-05": {
+    "goal": "Eén afgestemd beeld van de pursuit: deck, aannamelog, acties.",
+    "scene": "Twee partners, prijsinput en notities verschillen stilletjes over scope en prijs.",
+    "you": "Ik heb één afgestemd beeld nodig van scope, prijs, timing en wie wat doet.",
+    "tags": ["4 bronnen", "partners verschillen", "verborgen aannames"],
+    "done": ["Deck met de vier onderdelen", "Aannamelog met bron, status en eigenaar", "Elk conflict noemt de bronnen die verschillen"],
+    "why": ["Noemt wat verschilt, kiest geen winnaar", "Houdt ongevalideerde items open", "Jij besluit; niets wordt verzonden zonder jou"]
+  },
+  "TSO-01": {
+    "goal": "Eén Word-oplossingsbrief uit je discoverybestanden.",
+    "scene": "Notities, eisenlijsten en transcripties staan in verschillende bestanden.",
+    "you": "Ik schrijf de eerste brief na elke workshop. Het team wil hem in het Nederlands.",
+    "tags": ["3 bronnen", "gezegd vs aangenomen", "team wacht"],
+    "done": ["Eén sectie per onderwerp, binnen de lengte", "Elk punt noemt zijn bron en label", "Conflicten en hiaten als open vragen"],
+    "why": ["Labelt elk punt op herkomst", "Zegt wat het niet kon bevestigen", "Jij beoordeelt één opzet, dan één brief"]
+  },
+  "TSO-02": {
+    "goal": "Eén PowerPoint-besluitbrief: opties naast elkaar.",
+    "scene": "Optie-, security- en kostennotities staan in verschillende bestanden en verschillen.",
+    "you": "Het bestuur vergadert over twee weken en wil een korte deck.",
+    "tags": ["3 bronnen", "cijfers botsen", "twee weken"],
+    "done": ["Opties gescoord op de criteria van de klant", "Elk cijfer noemt zijn bronbestand", "Advies gelabeld als het jouwe, begeleidende notitie niet verzonden"],
+    "why": ["Toont het conflict in plaats van een getal te kiezen", "Houdt het advies van jou", "Jij beoordeelt één tabel en één deck"]
+  },
+  "TSO-03": {
+    "goal": "Eén Excel-compliancematrix plus een conceptantwoord.",
+    "scene": "Tientallen eisen, bewijs verspreid over meerdere mappen.",
+    "you": "Eisen komen als een lange lijst. De oude antwoorden staan in veel mappen.",
+    "tags": ["3 bronnen", "tientallen eisen", "biddeadline"],
+    "done": ["Elke eis beoordeeld met zijn bron", "Antwoorden alleen waar bewijs bestaat", "Hiatenlijst met vragen voor de experts"],
+    "why": ["Zegt waar geen bewijs bestaat", "Laat de originelen onaangeroerd", "Jij beoordeelt één matrix en één hiatenlijst"]
+  },
+  "TSO-04": {
+    "goal": "Eén gereedheidspakket en een actietracker voor go-live.",
+    "scene": "Het plan zegt het een, de projectchat het ander.",
+    "you": "Ik draag een managed service over aan operations. Claims en bewijs kloppen niet.",
+    "tags": ["3 bronnen", "claims vs bewijs", "go-live datum"],
+    "done": ["Vijf gereedheidsgebieden beoordeeld op bewijs", "Go, voorwaardelijk of no-go, gelabeld als het jouwe", "Actietracker met eigenaar en einddatum"],
+    "why": ["Scheidt claims van bewijs", "Laat het plan met rust", "Jij beoordeelt één gereedheidstabel"]
+  },
+  "TSO-05": {
+    "goal": "Eén afgestemd voorstel, architectuurmatrix en besluitregister.",
+    "scene": "Drie architecten en twee partners schreven overlappende documenten.",
+    "you": "Elke scopewijziging werkt door in de prijs. Ik blijf tegenstrijdigheden vinden.",
+    "tags": ["3 bronnen", "tegenstrijdigheden", "prijs verschuift"],
+    "done": ["Matrix: component, interface, eigenaar, status", "Register: elk conflict met opties en eigenaar", "Voorstel noemt alleen afgestemde items als feit"],
+    "why": ["Noemt elk conflict met beide bronnen", "Traceert wat ervan afhangt", "Jij beslist de conflicten"]
+  },
+  "LCE-01": {
+    "goal": "Eén reviewklare Word-brief over het account.",
+    "scene": "Plannen, contracten, notities en securitymateriaal staan op verschillende plekken.",
+    "you": "Ik bereid de jaarlijkse accountplanning voor. Alles staat verspreid over veel bestanden.",
+    "tags": ["3 bronnen", "feiten vs overtuigingen", "planningsoverleg"],
+    "done": ["Diensten, stakeholders en securitybehoeften in één brief", "Groeigebieden met hun bewijs", "Conceptnotitie aan het accountteam, niet verzonden"],
+    "why": ["Scheidt feit, overtuiging en aanname", "Noemt niemand die de bestanden niet noemen", "Jij beoordeelt één brief met zichtbare herkomst"]
+  },
+  "LCE-02": {
+    "goal": "Eén PowerPoint-pakket dat begint bij de prioriteiten van de klant.",
+    "scene": "Prioriteiten, dienstbeschrijvingen en oude notities staan in verschillende bestanden.",
+    "you": "Elke kwartaalreview begint vanaf nul.",
+    "tags": ["3 bronnen", "verhaal door elkaar", "kwartaalreview"],
+    "done": ["Eerst de klantprioriteiten, dan hoe diensten passen", "Open punten en vragen voor het overleg", "Conceptagenda en pre-read, niet verzonden"],
+    "why": ["Labelt elk punt op herkomst", "Houdt prijzen buiten het pakket", "Jij beoordeelt één pakket voor verzending"]
+  },
+  "LCE-03": {
+    "goal": "Eén value-casepakket: deck plus kostenwerkmap.",
+    "scene": "Vroege versies mengen bewezen resultaten met hoopvolle schattingen in één getal.",
+    "you": "Een havenklant wil privé-5G. Elk waardeverhaal mengt bewezen en gehoopt.",
+    "tags": ["3 bronnen", "gemengde cijfers", "klant wacht"],
+    "done": ["Baten gelabeld op bewijs", "Elke kostenregel en aanname met bron", "Conceptnotities aan sales en solution leads, niet verzonden"],
+    "why": ["Houdt schattingen buiten de totalen", "Erkent een ontbrekende kostenpost", "Jij beoordeelt één pakket met bewijslabels"]
+  },
+  "LCE-04": {
+    "goal": "Eén bidbrief plus een securityrisicomatrix in Excel.",
+    "scene": "Lange eisen, een overlappende vragenlijst, bewijs van anderen.",
+    "you": "Een gemeentetender voor een veilige werkplek. Het bewijs ligt verspreid.",
+    "tags": ["3 bronnen", "overlappende lijsten", "tenderdeadline"],
+    "done": ["Elke eis: voldaan, deels of geen bewijs", "Risicomatrix met ernst, mitigatie, eigenaar", "Conceptnotitie aan securityspecialisten, niet verzonden"],
+    "why": ["Claimt nooit soevereiniteit zonder bron", "Laat eigenaren open waar onbekend", "Jij beoordeelt één brief met bewijs per eis"]
+  },
+  "LCE-05": {
+    "goal": "Eén dienstenmatrix, afhankelijkhedenlog en deck die kloppen.",
+    "scene": "Vier serviceteams, vier tijdlijnen, data die botsen.",
+    "you": "Elke keer als één team een datum wijzigt, pas ik drie documenten aan.",
+    "tags": ["3 bronnen", "data botsen", "vier teams"],
+    "done": ["Matrix: elke toezegging met datum en status", "Log: elke afhankelijkheid met eigenaar", "Deck: scope, fasering, conflicten, besluiten"],
+    "why": ["Toont conflicten in plaats van ze op te lossen", "Werkt alle drie bestanden samen bij", "Jij beslist elk conflict met bewijs in beeld"]
+  },
+  "NOI-01": {
+    "goal": "Eén Word-reviewpakket voor het incident.",
+    "scene": "Tickets, alarmlogs en engineernotities vertellen elk een deel van het verhaal.",
+    "you": "Eén sitecluster verloor 's nachts mobiele dienst. Ik heb het reviewpakket nodig.",
+    "tags": ["3 bronnen", "bevestigd vs vermoed", "review gepland"],
+    "done": ["Tijdlijn, impact en oorzaakhypothesen", "Elke claim: bevestigd, waarschijnlijk of onbewezen", "Vervolgacties met een voorgestelde eigenaar"],
+    "why": ["Houdt hypothesen gescheiden van feiten", "Toont wat nog onbekend is", "Jij beoordeelt één gelabeld pakket"]
+  },
+  "NOI-02": {
+    "goal": "Eén korte PowerPoint pre-read voor de change board.",
+    "scene": "Een aanvraag, een uitrolplan, sitestatus en open punten in aparte bestanden.",
+    "you": "Eén antennewisselgolf schuift naar een later venster. De board wil een pre-read.",
+    "tags": ["3 bronnen", "afgesproken vs voorgesteld", "boarddatum"],
+    "done": ["Wat verandert, geraakte sites en contracten", "Risico's, rollback en benodigde besluiten", "Actielijst met een eigenaar per actie"],
+    "why": ["Houdt voorgesteld en onbekend apart van afgesproken", "Toont het hiaat in plaats van het te verbergen", "Jij beoordeelt één gelabelde deck"]
+  },
+  "NOI-03": {
+    "goal": "Eén Excel-actiepakket plus een korte PowerPoint-review.",
+    "scene": "Het model geeft alerts. Historie en werkorders zeggen al veel.",
+    "you": "De alerts van vorige maand op één set stroomunits. Welke zijn echt?",
+    "tags": ["3 bronnen", "alerts ongecontroleerd", "leads wachten"],
+    "done": ["Eén rij per alert met label en bewijs", "Actie, prioriteit, eigenaar en einddatum", "Deck over de topacties, notitie niet verzonden"],
+    "why": ["Houdt ongekoppelde alerts zichtbaar", "Geen batencijfer zonder bron", "Stopt voor elke werkorder of bericht"]
+  },
+  "NOI-04": {
+    "goal": "Eén PowerPoint-besluitpakket plus een mitigatietracker.",
+    "scene": "Netcongestie beperkt nieuwe sites. Prognoses en feiten lopen door elkaar.",
+    "you": "Nieuwe radiosites in één regio krijgen niet de stroom die ze vroegen.",
+    "tags": ["3 bronnen", "prognose vs feit", "sites geblokkeerd"],
+    "done": ["Waar capaciteit knelt en de impact", "Mitigatieopties met afwegingen", "Advies gelabeld als het jouwe, tracker toegevoegd"],
+    "why": ["Houdt gedocumenteerd, prognose en aanname apart", "Schrijft de netbeheerder niets toe wat die niet zei", "Jij beoordeelt één gelabeld pakket"]
+  },
+  "NOI-05": {
+    "goal": "Eén offline HTML-hub, een afgestemd plan en een besluitregister.",
+    "scene": "Vergunningen, aannemers, materialen en kwaliteit in verschillende plannen.",
+    "you": "Eén uitrolgolf heeft vergunning- en aannemersvragen. Bronnen verschillen.",
+    "tags": ["3 bronnen", "bronnen verschillen", "data op het spel"],
+    "done": ["Hub filtert per regio en toont conflicten", "Plan met eigenaar en datum per afhankelijkheid", "Register met benodigde besluiten en wanneer"],
+    "why": ["Houdt beide versies van elk conflict zichtbaar", "Werkt hub, plan en register samen bij", "Jij lost conflicten één keer op"]
+  },
+  "WHO-01": {
+    "goal": "Eén reviewklare Word-brief voor de partner.",
+    "scene": "Servicerapporten, tickets, SLA en notities moeten samenkomen.",
+    "you": "Ik bereid het kwartaalgesprek met twee breedbandpartners voor.",
+    "tags": ["2 bronnen", "feiten vs claims", "partneroverleg"],
+    "done": ["Diensten, SLA-niveaus, issues en volgende stappen", "Elke uitspraak: gerapporteerd, partner zegt of aanname", "Conceptnotitie voor de partnermanager"],
+    "why": ["Toont een hiaat als hiaat", "Houdt aannames gescheiden", "Jij beoordeelt één brief met bronnen"]
+  },
+  "WHO-02": {
+    "goal": "Eén reviewklare PowerPoint-propositie-update.",
+    "scene": "Partnerverzoeken komen per e-mail; gebruik staat in een maandelijkse werkmap.",
+    "you": "Ik beheer de sponsored roaming-propositie. Verzoeken en gebruik komen nooit samen.",
+    "tags": ["2 bronnen", "wensen vs feiten", "volgend overleg"],
+    "done": ["Huidig aanbod, partnervragen, hiaten, wijzigingen", "Elk punt gemarkeerd: gedocumenteerd, verzoek of idee", "Conceptsamenvatting voor de product owner"],
+    "why": ["Toont een hiaat in plaats van te extrapoleren", "Labelt een suggestie als suggestie", "Jij beoordeelt één deck"]
+  },
+  "WHO-03": {
+    "goal": "Eén Excel-actiepakket plus een besluitbrief van twee pagina's.",
+    "scene": "Churnrapporten, partnergesprekken en marktnotities wijzen verschillende kanten op.",
+    "you": "Het churnrapport is een werkmap. De partnergesprekken staan in mijn notities.",
+    "tags": ["2 bronnen", "oorzaak onduidelijk", "churn stijgt"],
+    "done": ["Werkmap: signaal, bewijs, oorzaak, actie, eigenaar", "Topoorzaken en besluiten op twee pagina's", "Conceptnotitie aan de partnermanagers"],
+    "why": ["Elke oorzaak toont zijn basis", "Maakt van een correlatie nooit een oorzaak", "Jij beoordeelt één pakket"]
+  },
+  "WHO-04": {
+    "goal": "Eén gereedheidspakket plus een issueregister voor de migratie.",
+    "scene": "Plan, kwaliteitsrapporten, tests en issuelijsten bevatten elk een deel van het antwoord.",
+    "you": "Testresultaten in één werkmap, open issues in een backlogexport. Klaar of niet?",
+    "tags": ["2 bronnen", "bewijs verspreid", "go-besluit"],
+    "done": ["Gereedheid per dataproduct met bewijs", "Blokkades en jouw go- of no-go-beeld", "Issueregister met ernst, eigenaar, fixdatum"],
+    "why": ["Koppelt elke status aan een benoemd resultaat", "Markeert ontbrekend bewijs als onbekend", "Niets wordt gedraaid of gewijzigd zonder jou"]
+  },
+  "WHO-05": {
+    "goal": "Eén verplichtingenmatrix, deck en actieregister die kloppen.",
+    "scene": "Catalogi, contracten, SLA's en prijslijsten worden door verschillende mensen bijgehouden.",
+    "you": "Catalogus in één werkmap, SLA's in documenten, prijzen per partnershare.",
+    "tags": ["2 bronnen", "bronnen verschillen", "één beeld nodig"],
+    "done": ["Matrix: dienst, partner, verplichting, status", "Deck met consistente, conflicterende en ontbrekende items", "Actieregister met eigenaar en einddatum"],
+    "why": ["Toont beide waarden met hun bronnen", "Markeert een hiaat als ontbrekend in plaats van te gokken", "Jij beoordeelt één reconciliatie"]
+  },
+  "PLA-01": {
+    "goal": "Eén vernieuwde PowerPoint-module plus een reviewnotitie.",
+    "scene": "De procedure is veranderd. De module toont nog de oude manier.",
+    "you": "De veilig-werkenmodule is twee jaar oud. Er is net een nieuwe procedure.",
+    "tags": ["3 bronnen", "verouderde slides", "expertreview"],
+    "done": ["Heldere slides, duidelijke doelen, kennischecks", "Reviewnotitie: wat veranderde, waarom, uit welke bron", "Conceptreviewverzoek voor de expert"],
+    "why": ["Koppelt elke wijziging aan een bron", "Houdt je doelen en origineel intact", "Jij beoordeelt één wijzigingslijst"]
+  },
+  "PLA-02": {
+    "goal": "Eén Word-brief per week voor de nieuwe collega.",
+    "scene": "Checklist, handboek, toegangslijst en chat bevatten elk een deel van het beeld.",
+    "you": "Elk kwartaal een nieuwe starter. De checklist staat op drie plekken.",
+    "tags": ["3 bronnen", "herhaalde vragen", "startdatum"],
+    "done": ["Weekplan: mensen, tools, leren", "Elk item gelabeld: officieel, teamgebruik of idee", "Korte FAQ en een conceptwelkomstbericht"],
+    "why": ["Zegt wat niet bevestigd kon worden", "Blijft binnen de bestanden die je noemde", "Jij beoordeelt één brief"]
+  },
+  "PLA-03": {
+    "goal": "Eén facilitatorklare AI-geletterdheidskit.",
+    "scene": "Beleid, training en eerdere feedback moeten een sessie worden die mensen kunnen geven.",
+    "you": "Mijn maandelijkse sessie voor serviceleads. Ze kennen het beleid, niet de praktijk.",
+    "tags": ["3 bronnen", "theorie vs praktijk", "maandelijkse sessie"],
+    "done": ["Deck binnen de slidelimiet", "Oefeningen met tijden die optellen", "Hand-out, checklist en conceptuitnodiging"],
+    "why": ["Herleidt elke beleidsuitspraak naar het beleid", "Zegt waar het materiaal tekortschiet", "Jij beoordeelt één kit"]
+  },
+  "PLA-04": {
+    "goal": "Eén Excel-register van elke hubpagina plus een korte fixbrief.",
+    "scene": "Pagina's verouderen, onderwerpen staan dubbel, metadata ontbreekt.",
+    "you": "Onze wiki heeft 400 pagina's. Niemand weet welke nog kloppen.",
+    "tags": ["3 bronnen", "400 pagina's", "geen eigenaarsbeeld"],
+    "done": ["Eén rij per pagina met issue, actie, prioriteit", "Topfixes en een reviewcyclus op twee pagina's", "Conceptnotitie voor de content-eigenaren"],
+    "why": ["Telt alleen wat de export toont", "Laat elke pagina onaangeroerd", "Jij beoordeelt één register"]
+  },
+  "PLA-05": {
+    "goal": "Trainingspakket, kennisplan en releasetracker die kloppen.",
+    "scene": "Releasenotes, tijdlijnen en aankondigingen geven verschillende data.",
+    "you": "400 collega's gaan in vier fasen naar een nieuw HR-systeem. De data verschillen.",
+    "tags": ["4 bronnen", "data verschillen", "lerenden in gevaar"],
+    "done": ["Drie bestanden met dezelfde data, doelgroepen, eigenaren", "Conflicten en ontbrekende info opgesomd", "Conceptberichten aan de eigenaren, niet verzonden"],
+    "why": ["Houdt drie bestanden gelijk", "Toont waar bronnen verschillen, gokt niet", "Jij beslist elk conflict één keer"]
+  },
+  "FIN-01": {
+    "goal": "Eén Word-notitie die de grootste afwijkingen verklaart.",
+    "scene": "Rapport, grootboekextracten en gemailde opmerkingen. De woorden van vorige maand worden hergebruikt.",
+    "you": "Eigenaren reageren laat en het verhaal verandert elke maand.",
+    "tags": ["4 bronnen", "onbewezen oorzaken", "maandafsluiting"],
+    "done": ["Grootste afwijkingen gerangschikt op bedrag", "Elke verklaring gelabeld: data, eigenaar of hypothese", "Eenmalig apart gehouden, concept-e-mail niet verzonden"],
+    "why": ["Uitspraken van eigenaren worden geen feiten", "Hiaten worden benoemd", "Jij beoordeelt één gelabelde notitie"]
+  },
+  "FIN-02": {
+    "goal": "Eén Excel-register: volledig, deels of ontbrekend per control.",
+    "scene": "Bewijs staat in aparte mappen. Niemand weet wat nog ontbreekt.",
+    "you": "Ik verzamel elk kwartaal het controlbewijs. De bestanden staan overal.",
+    "tags": ["4 mappen", "geen tekendata", "audit nadert"],
+    "done": ["Eén rij per control met status en hiaat", "Overzichtstab met de aantallen", "Conceptbewijsverzoek per eigenaar, niet verzonden"],
+    "why": ["Elke status noemt zijn bewijsbestand", "Ontbrekende data heten 'niet vastgelegd', nooit gegokt", "Jij beoordeelt één register"]
+  },
+  "FIN-03": {
+    "goal": "Eén korte deck plus een issuetracker voor de afsluitreview.",
+    "scene": "Vertragingen staan verspreid over een checklist, een log, journaallijsten en chats.",
+    "you": "Het issuelog is onvolledig. De echte redenen staan in chatdraden.",
+    "tags": ["5 bronnen", "oorzaken onbevestigd", "lessons learned"],
+    "done": ["Vertraagde taken en issuethema's met aantallen", "Eén rij per issue in de tracker", "Conceptnotitie voor de afsluitlead, niet verzonden"],
+    "why": ["Elke oorzaak draagt een label", "Oorzaken zijn processtappen, geen mensen", "Jij beoordeelt één deck en één tracker"]
+  },
+  "FIN-04": {
+    "goal": "Eén impactsamenvattingsdeck plus een test- en actieregister.",
+    "scene": "De wijziging raakt veel processen. Niemand heeft het volledige beeld.",
+    "you": "Elke beleidswijziging raakt andere processen. Ik coördineer de financekant.",
+    "tags": ["5 bronnen", "gissingen als feiten", "data niet afgesproken"],
+    "done": ["Eén rij per impact: label, bron, eigenaar, datum", "Deck vat impacts samen per label", "Conceptnotitie vraagt eigenaren om bevestiging, niet verzonden"],
+    "why": ["Elke impact heeft een label en een bron", "Geen eigenaar of datum wordt aangenomen", "Jij beoordeelt één impactlijst"]
+  },
+  "FIN-05": {
+    "goal": "Eén reconciliatiewerkmap, controllog en afsluitnarratief.",
+    "scene": "Late journaalposten kantelen rekeningen nadat het narratief geschreven is.",
+    "you": "Het beeld blijft veranderen. Ik herschrijf het narratief elke keer.",
+    "tags": ["7 bronnen", "late journaalposten", "alleen-chat antwoorden"],
+    "done": ["Eén rij per rekening: akkoord, conflicterend of onverklaard", "Controllog: volledig, open of niet bewezen", "Narratief citeert alleen akkoord-rekeningen"],
+    "why": ["Verschillen worden nooit dichtgeplugd", "Alleen-chat verklaringen tellen niet", "Een late wijziging loopt opnieuw door log en narratief"]
+  },
+  "GEN-01": {
+    "goal": "Eén Word-besluitenlog en actielijst.",
+    "scene": "Een transcript van 30 pagina's, een chatexport, en niemand is het eens over wat besloten is.",
+    "you": "Na elk leveranciersoverleg vragen mensen wie wat moest doen.",
+    "tags": ["3 bestanden", "30 pagina's", "besluiten onduidelijk"],
+    "done": ["Besluiten: wat, wie, wanneer", "Acties: eigenaar, einddatum, bron", "Open vragen en een conceptopvolging"],
+    "why": ["Houdt discussie gescheiden van besluiten", "Een ontbrekende datum wordt gemarkeerd, nooit verzonnen", "Jij beoordeelt één document"]
+  },
+  "GEN-02": {
+    "goal": "Eén eerlijke besluitbrief van één pagina.",
+    "scene": "Achtergrond in meerdere documenten. Iedereen heeft al een favoriet.",
+    "you": "Twee leveranciers, één trainingsbudget. Mijn manager wil de afwegingen op één pagina.",
+    "tags": ["3 bronnen", "risico op bias", "besluit nabij"],
+    "done": ["Het besluit en twee of drie eerlijke opties", "Risico's en een advies gelabeld als advies", "Wat je van gedachten zou doen veranderen"],
+    "why": ["Een conflict wordt getoond, niet voor je opgelost", "Aannames zijn gelabeld", "Jij beoordeelt één pagina"]
+  },
+  "GEN-03": {
+    "goal": "Eén PowerPoint-workshopkit met agenda en oefeningen.",
+    "scene": "Het doel is duidelijk. Agenda, tijden en voorwerk moeten nog gebouwd.",
+    "you": "Een halve dag met mijn team van acht over hoe we werk verdelen.",
+    "tags": ["4 bronnen", "nog niets gebouwd", "volgende week"],
+    "done": ["Agenda met tijden die optellen", "Oefeningen en facilitatornotities per slide", "Voorwerk en een conceptuitnodiging"],
+    "why": ["Elk item zegt: uit een bestand of van Cowork", "Een hiaat wordt benoemd", "Jij beoordeelt één deck voor het boeken"]
+  },
+  "GEN-04": {
+    "goal": "Eén geprioriteerde Word-samenvatting van je inbox.",
+    "scene": "Tientallen draden. Sommige hebben jou nodig, andere wachten op anderen, de rest informeert.",
+    "you": "Terug van twee weken verlof met honderden e-mails.",
+    "tags": ["2 exports", "honderden e-mails", "wat heeft mij nodig?"],
+    "done": ["Items gesorteerd: mijn actie, wachten, informatie", "Reden, eigenaar en einddatum per item", "Conceptantwoorden voor de topitems, niet verzonden"],
+    "why": ["Niets in de mailbox wordt aangeraakt", "Een hiaat wordt benoemd in plaats van opgevuld", "Jij beoordeelt één samenvatting en een paar concepten"]
+  },
+  "GEN-05": {
+    "goal": "Eén korte PowerPoint-statusdeck met begeleidende notitie.",
+    "scene": "De slides van vorige week, een taakexport, een risicolijst en een stroom chat.",
+    "you": "De weekupdate kost mijn hele vrijdagochtend. Vooral cijfers kopiëren.",
+    "tags": ["3 bronnen", "kopiëren en checken", "elke vrijdag"],
+    "done": ["Voortgang, gedaan, volgende, risico's, besluiten", "Wat veranderde sinds vorige week", "Elk item gemarkeerd: gerapporteerd, berekend of gelezen"],
+    "why": ["Elk cijfer toont zijn bron", "Een conflict wordt getoond in plaats van beslecht", "Jij beoordeelt de cijfers, niet het kopiëren"]
+  },
+  "GEN-06": {
+    "goal": "Eén checkpointdeck plus een risicoregister.",
+    "scene": "Vier teams, vier formats, en geen van hen noemt dezelfde blokkades.",
+    "you": "Ik coördineer een websiterelaunch met vier teams. Updates kloppen nooit met elkaar.",
+    "tags": ["3 bronnen", "vier formats", "checkpoint nabij"],
+    "done": ["Gezondheidsslide en één slide per team", "Afhankelijkhedenslide: wie wacht op wie", "Elke status: afgestemd, conflicterend of ontbrekend"],
+    "why": ["Toont beide kanten van een conflict", "Laat de teambestanden met rust", "Jij beoordeelt één vergelijking"]
+  },
+  "GEN-07": {
+    "goal": "Eén reviewdeck plus een niet-verzonden opvolgconcept.",
+    "scene": "Oude notities, een contractsamenvatting, issuelijsten en e-maildraden.",
+    "you": "De jaarlijkse review met een belangrijke leverancier. Notities in oude mails, issues in een sheet.",
+    "tags": ["3 bronnen", "wie zei wat?", "reviewdatum"],
+    "done": ["Relatie, prestaties, open punten", "Wat te zeggen en wat te vragen", "Elk punt gelabeld op wie het zei"],
+    "why": ["Toont de tegenstrijdigheid", "Slaat alleen een concept op", "Niets gaat naar de klant zonder jou"]
+  },
+  "GEN-08": {
+    "goal": "Eén Word-uitrolpakket voor de beleidswijziging.",
+    "scene": "Oude tekst, nieuwe tekst en eerdere berichten liggen verspreid.",
+    "you": "HR wijzigt de thuiswerkvergoeding. Managers stellen dezelfde vijf vragen.",
+    "tags": ["3 bronnen", "dezelfde vragen", "uitroldatum"],
+    "done": ["Plan: wat verandert, wie, tijdlijn, eigenaren", "FAQ en conceptberichten voor managers en medewerkers", "Vragen voor de beleidseigenaar"],
+    "why": ["Citeert het beleid bij elke wijziging", "Scheidt interpretatie van feit", "Jij beoordeelt één wijzigingstabel"]
+  },
+  "GEN-09": {
+    "goal": "Eén optiedeck gebouwd uit alleen je onderzoeksmap.",
+    "scene": "Papers, rapporten, extracten en notities verzameld over weken.",
+    "you": "Moeten we van leverancier wisselen? Contracten, drie rapporten en mijn notities in één map.",
+    "tags": ["2 bronnen", "weken materiaal", "advies drijft af"],
+    "done": ["Bewijs per thema, opties tegen criteria", "Advies gelabeld als advies, risico's, volgende stappen", "Gebruikte bronnen en hiaten opgesomd"],
+    "why": ["Noemt het document achter elk feit", "Toont het hiaat en het conflict", "Het advies blijft een concept"]
+  },
+  "GEN-10": {
+    "goal": "Eén gereedheidstracker plus een kort besluitpakket.",
+    "scene": "'Klaar' in een update heeft vaak geen bewijs.",
+    "you": "Onze app-release is vrijdag. Iedereen zegt klaar. Niemand checkte het bewijs.",
+    "tags": ["3 bronnen", "geclaimd vs bewezen", "lancering vrijdag"],
+    "done": ["Elk item: klaar met bewijs, geclaimd of niet klaar", "Go, voorwaardelijk of no-go, gelabeld als het jouwe", "Conceptnotitie voor de launch lead"],
+    "why": ["Scheidt bewijs van claims", "Toont blokkades en ontbrekende eigenaren", "Het besluit blijft van jou"]
+  }
+}
