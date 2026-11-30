@@ -7,7 +7,26 @@
     <title>KPN Cowork game</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body>
+  <body class="intro-active">
+    <div id="intro" class="intro">
+      <header class="intro-bar">
+        <img class="logo" id="intro-logo" src="/kpn-logo.svg" alt="KPN" />
+        <span class="sp"></span>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="nl">NL</button>
+        </div>
+        <button type="button" class="dis" id="intro-disclaimer-btn" data-i18n="disclaimer.button"></button>
+      </header>
+      <div class="intro-stage"><iframe id="story-frame" data-i18n-title="entry.story"></iframe></div>
+      <section class="intro-enter">
+        <p class="intro-created" data-i18n="entry.created"></p>
+        <p class="intro-lead" data-i18n="entry.lead"></p>
+        <button type="button" class="intro-enter-btn" id="enter-btn" data-i18n="entry.enter"></button>
+        <p class="intro-note" data-i18n="entry.note"></p>
+      </section>
+    </div>
+
     <header class="hd">
       <img class="logo" id="logo" src="/kpn-logo.svg" alt="KPN" />
       <span class="badge" id="badge"></span>

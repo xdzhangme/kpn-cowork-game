@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPN – One day. One network.</title>
+<meta name="description" content="An auto-playing story through one day on the KPN network, covering every KPN service for home, mobile, TV, business and enterprise.">
+<style>
+@property --s1{syntax:'<color>';inherits:false;initial-value:#27345F}
+@property --s2{syntax:'<color>';inherits:false;initial-value:#C86F8F}
+@property --s3{syntax:'<color>';inherits:false;initial-value:#FFC59A}
+:root{
+  --green:#00C300; --green-d:#007A1F; --ink:#0A1A10; --paper:#F4F7F2; --muted:#44554A;
+  --soft:rgba(0,195,0,.13); --rule:rgba(10,26,16,.16); --pad:clamp(16px,3vw,40px);
+  --font:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#050b18;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;overflow:hidden}
+button{font:inherit;color:inherit}
+a{color:var(--green-d)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #0A1A10;border-radius:8px}
+#index :focus-visible,dialog :focus-visible{outline-color:#0A1A10;box-shadow:none}
+
+/* ================= stage ================= */
+#stage{position:fixed;inset:0;overflow:hidden;--fg:#0A1A10;--fg2:rgba(10,26,16,.82);--sh:rgba(255,255,255,.55);isolation:isolate}
+#stage[data-tt="light"]{--fg:#fff;--fg2:rgba(255,255,255,.9);--sh:rgba(0,0,0,.4)}
+#sky{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--s1) 0%,var(--s2) 58%,var(--s3) 100%);transition:--s1 calc(1.5s*var(--k,1)) ease,--s2 calc(1.5s*var(--k,1)) ease,--s3 calc(1.5s*var(--k,1)) ease}
+#stars{position:absolute;left:0;top:0;width:100%;height:62%;z-index:2;transition:opacity calc(2.4s*var(--k,1))}
+#sun,#moon{position:absolute;z-index:3;border-radius:50%;transform:translate(-50%,-50%);transition:left calc(1.8s*var(--k,1)) cubic-bezier(.5,0,.3,1),top calc(1.8s*var(--k,1)) cubic-bezier(.5,0,.3,1),opacity calc(1.2s*var(--k,1))}
+#sun{width:clamp(70px,14vmin,160px);height:clamp(70px,14vmin,160px);background:radial-gradient(circle,#fffbe6 0,#fff0b0 30%,var(--sunc,#ffd45a) 46%,rgba(255,200,80,.3) 62%,rgba(255,200,80,0) 74%)}
+#moon{width:clamp(44px,8vmin,90px);height:clamp(44px,8vmin,90px);background:radial-gradient(circle at 35% 35%,#fff 0,#eef2ff 55%,#bcc8e8 100%);box-shadow:0 0 50px 14px rgba(170,195,255,.28)}
+#clouds{position:absolute;inset:0;z-index:4;pointer-events:none;transition:opacity calc(2.4s*var(--k,1));overflow:hidden}
+.cloud{position:absolute;left:0;height:46px;width:190px;border-radius:46px;background:#fff;opacity:.9;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:84px;height:84px;left:28px;top:-40px}
+.cloud::after{width:62px;height:62px;left:98px;top:-26px}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 260px))}}
+.wsvg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#wb{z-index:5}#wg{z-index:6;pointer-events:none}
+#stage.noanim *,#stage.noanim *::before{transition:none!important}
+#wbFar,#wbMid,#wbNear,#wgNear{transition:transform calc(1.2s*var(--k,1)) cubic-bezier(.62,0,.22,1)}
+
+/* palette-driven scene colours */
+.hf1{fill:var(--hill1)}.hf2{fill:var(--hill2)}.gr{fill:var(--grass)}.gr2{fill:var(--grass2)}.rd{fill:var(--rd)}
+.wl{fill:var(--wl)}.wl2{fill:var(--wl2)}.rf{fill:var(--rf)}.rm{fill:var(--rm)}.rm2{fill:var(--rm2)}.fl{fill:var(--fl)}
+.fu{fill:var(--fu)}.fu2{fill:var(--fu2)}.gl{fill:var(--gl)}.tr{fill:var(--tr)}.tk{fill:var(--tk)}.mt{fill:var(--mt)}.tn{fill:var(--tn)}.dk{fill:var(--dk)}
+.lat{fill:none;stroke:var(--mt);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.stk{fill:none;stroke:var(--dk);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.mark{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:36 36;opacity:.55}
+#wb *{transition:fill calc(1.2s*var(--k,1)) ease,stroke calc(1.2s*var(--k,1)) ease}
+.scr{fill:#0b1226}
+.cld{fill:#fff;opacity:.92}
+
+/* light + network layer (not tone-filtered) */
+.lit{fill:#FFD36B;opacity:var(--lit,.3);transition:opacity calc(1.2s*var(--k,1))}
+.nl-base{fill:none;stroke:#00C300;stroke-width:5;opacity:.55}
+.nl-glow{fill:none;stroke:#00C300;stroke-width:18;opacity:.16}
+.nl-pulse{fill:none;stroke:#b8ffb8;stroke-width:5;stroke-linecap:round;stroke-dasharray:70 330;animation:dash calc(4.2s*var(--k,1)) linear infinite}
+@keyframes dash{to{stroke-dashoffset:-400}}
+.cab{fill:none;stroke:#00C300;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.node{fill:#00C300;stroke:#fff;stroke-width:3}
+.arc{fill:none;stroke:#00C300;stroke-width:6;stroke-linecap:round;animation:arcp 2s ease-in-out infinite}
+@keyframes arcp{0%,100%{opacity:.2}50%{opacity:1}}
+.ring{fill:none;stroke:#00E000;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:ringp 2.8s ease-out infinite}
+@keyframes ringp{0%{transform:scale(.25);opacity:.95}100%{transform:scale(2.4);opacity:0}}
+.shield{fill:#00C300;stroke:#fff;stroke-width:3}
+.chk{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.sig{fill:#fff;stroke:#0A1A10;stroke-width:4;paint-order:stroke;font-weight:800;font-family:var(--font)}
+#stage.paused *,#stage.paused *::before,#stage.paused *::after{animation-play-state:paused!important}
+.rglow{fill:url(#warm);opacity:0;transition:opacity calc(1.4s*var(--k,1)) ease}
+.bob{animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-16px)}}
+.sc .a1,.sc .a2,.sc .a3,.sc .a4{opacity:0;transition:opacity calc(.5s*var(--k,1)) ease}
+.s1 .a1,.s2 .a2,.s3 .a3,.s4 .a4{opacity:1}
+.sc .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset calc(1s*var(--k,1)) ease}
+.s1 .dr1,.s2 .dr2,.s3 .dr3{stroke-dashoffset:0}
+.s1 .rg1{opacity:1;transition-delay:calc(.15s*var(--k,1))}.s1 .rg2{opacity:1;transition-delay:calc(.6s*var(--k,1))}.s2 .rg3{opacity:1;transition-delay:calc(.15s*var(--k,1))}.s2 .rg4{opacity:1;transition-delay:calc(.6s*var(--k,1))}
+.sc .train{opacity:0}
+.s1 .train{opacity:1;animation:trainGo calc(3.4s*var(--k,1)) cubic-bezier(.2,.6,.3,1) both}
+@keyframes trainGo{from{transform:translateX(-1500px)}to{transform:translateX(0)}}
+.cyc{animation:cycgo calc(12s*var(--k,1)) linear infinite}
+@keyframes cycgo{from{transform:translateX(-400px)}to{transform:translateX(2000px)}}
+.sc .t1,.sc .t2,.sc .t3{opacity:0;transition:opacity calc(.4s*var(--k,1)) ease}
+.s1 .t1,.s2 .t2,.s3 .t3{opacity:1}
+.lid{transform-box:fill-box;transform-origin:left bottom;transition:transform calc(.9s*var(--k,1)) cubic-bezier(.3,1.4,.5,1)}
+.s1 .lid{transform:translate(-34px,-76px) rotate(-26deg)}
+.sc .pop{opacity:0;transform:translateY(46px);transition:opacity calc(.6s*var(--k,1)) ease,transform calc(.8s*var(--k,1)) cubic-bezier(.2,.9,.3,1.2)}
+.s2 .pop{opacity:1;transform:none}
+.smoke{animation:smoke 5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes smoke{0%{transform:translateY(0) scale(.6);opacity:.7}100%{transform:translateY(-70px) scale(1.5);opacity:0}}
+
+.ico{fill:#fff;stroke:#0A1A10;stroke-width:3}
+.envs{fill:none;stroke:#0A1A10;stroke-width:3;stroke-linejoin:round}
+.rcross{fill:#E5484D}
+.blade{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round}
+.bulb{fill:#FFF6C2;opacity:0;transition:opacity calc(1.2s*var(--k,1))}
+.strand{fill:none;stroke-width:9;stroke-linecap:round}
+.gbox{fill:#00C300}.gbox2{fill:#00A000}
+.awn1{fill:#00C300}.awn2{fill:#fff}
+.ui{fill:#C9D3CD}.ui2{fill:#00C300}
+.sc .van{opacity:0}
+.s1 .van{opacity:1;animation:vanIn calc(1.5s*var(--k,1)) cubic-bezier(.2,.8,.3,1) both}
+@keyframes vanIn{from{transform:translateX(520px)}to{transform:none}}
+.spd{flex:none;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;padding:0 12px;height:40px;min-width:54px;font-weight:800;font-size:.85rem;cursor:pointer}
+.spd:hover{background:rgba(255,255,255,.28)}
+
+/* ================= caption ================= */
+#cap{position:absolute;left:var(--pad);top:calc(var(--hh,72px) + 20px);z-index:10;max-width:min(37rem,44vw);color:var(--fg);text-shadow:0 1px 16px var(--sh);transition:color calc(1.8s*var(--k,1)) ease}
+.clock{margin:0 0 8px;display:flex;gap:12px;align-items:baseline;font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums;color:var(--fg2)}
+#clk{font-size:1.5rem;letter-spacing:.02em;color:var(--fg)}
+#ctitle{margin:0;font-size:clamp(2.1rem,4.7vw,4.5rem);line-height:.98;font-weight:800;letter-spacing:-.035em}
+#ctext{margin:16px 0 0;min-height:4.2em;font-size:clamp(1.02rem,1.55vw,1.42rem);line-height:1.34;font-weight:500}
+.fx-in{animation:fxin calc(.55s*var(--k,1)) cubic-bezier(.2,.7,.2,1) both}
+@keyframes fxin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ================= HUD ================= */
+.hud{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px var(--pad);flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:6px 14px;text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.logo img{height:36px;width:auto;display:block}
+.logo-msg{display:none;font-size:.74rem;color:var(--muted);max-width:220px;line-height:1.2}
+.logo.failed .logo-msg{display:inline}
+.utils{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hb{border:1px solid rgba(255,255,255,.55);background:rgba(8,18,14,.6);color:#fff;border-radius:10px;padding:8px 13px;font-weight:600;font-size:.86rem;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hb:hover{background:rgba(8,18,14,.88)}
+.langg{display:inline-flex;border:1px solid rgba(255,255,255,.55);border-radius:10px;overflow:hidden}
+.langg button{border:0;background:rgba(8,18,14,.6);color:#fff;padding:8px 11px;font-weight:800;font-size:.82rem;cursor:pointer}
+.langg button[aria-pressed="true"]{background:var(--green);color:var(--ink)}
+
+/* ================= bottom bar ================= */
+#bar{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--fh,34px) + 12px);z-index:20;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:rgba(8,18,14,.7);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cb{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+.cb:hover{background:rgba(255,255,255,.28)}
+.cb svg{width:18px;height:18px;fill:currentColor}
+.cb.main{width:46px;height:46px;background:var(--green);color:var(--ink)}
+.cb.main:hover{background:#2bde2b}
+#ticks{flex:1;display:flex;gap:5px;align-items:center;min-width:0}
+.tick{flex:1;height:24px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;min-width:0}
+.tick i{display:block;position:relative;overflow:hidden;width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.28);transition:height .2s}
+.tick i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--green)}
+.tick.done i b{width:100%}
+.tick.cur i{height:10px}
+.tick:hover i{background:rgba(255,255,255,.5)}
+#cnt{font-size:.8rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.idxb{flex:none;border:0;background:var(--green);color:var(--ink);font-weight:800;border-radius:999px;padding:11px 18px;cursor:pointer;white-space:nowrap}
+.idxb:hover{background:#2bde2b}
+#foot{position:absolute;left:0;right:0;bottom:0;z-index:20;display:flex;gap:6px 24px;justify-content:space-between;flex-wrap:wrap;padding:7px var(--pad);background:rgba(5,11,24,.82);color:#e6efe8;font-size:.72rem;line-height:1.35}
+#foot p{margin:0}#foot b{color:#fff}
+
+/* ================= service stops ================= */
+#nodes{position:absolute;inset:0;z-index:9;pointer-events:none}
+#links{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
+.nset{position:absolute;inset:0;transition:opacity calc(.6s*var(--k,1))}
+.nset.out{opacity:0}
+.lead{fill:none;stroke:#00C300;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:var(--l) var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset calc(.5s*var(--k,1)) ease;filter:drop-shadow(0 0 3px rgba(0,70,0,.6))}
+.lead.in{stroke-dashoffset:0}
+.chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:7px 15px 7px 11px;border:0;border-radius:999px;background:rgba(255,255,255,.96);color:var(--ink);font-weight:700;font-size:.9rem;line-height:1.15;cursor:pointer;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.24);opacity:0;visibility:hidden;pointer-events:none;transform:translate(var(--x,0px),var(--y,0px)) scale(.55);transform-origin:16px 50%;transition:opacity calc(.35s*var(--k,1)) ease,transform calc(.45s*var(--k,1)) cubic-bezier(.2,.9,.3,1.25),box-shadow .2s,visibility 0s}
+.chip.in{opacity:1;visibility:visible;pointer-events:auto;transform:translate(var(--x,0px),var(--y,0px)) scale(1)}
+.chip.flip{flex-direction:row-reverse;padding:7px 11px 7px 15px;transform-origin:calc(100% - 16px) 50%}
+.chip:hover,.chip[aria-expanded="true"]{box-shadow:0 0 0 3px var(--green),0 8px 22px rgba(0,0,0,.28)}
+.chip i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--green);animation:pp 2.4s ease-out infinite}
+@keyframes pp{0%{box-shadow:0 0 0 0 rgba(0,195,0,.6)}70%,100%{box-shadow:0 0 0 10px rgba(0,195,0,0)}}
+
+/* ================= finale ================= */
+#fin{position:absolute;inset:0;z-index:9;opacity:0;pointer-events:none;transition:opacity calc(1.2s*var(--k,1)) ease}
+#fin.on{opacity:1}
+#finLines{position:absolute;inset:0;width:100%;height:100%}
+.fl{stroke:#00C300;stroke-width:2;opacity:.65;fill:none}
+#finCore{position:absolute;display:grid;place-items:center;width:190px;height:96px;margin:-48px 0 0 -95px;border-radius:24px;background:#fff;box-shadow:0 0 0 10px rgba(0,195,0,.22),0 0 60px 20px rgba(0,195,0,.35);animation:corep 3.2s ease-in-out infinite}
+#finCore img{height:48px;width:auto;display:block}
+#finCore .logo-msg{display:none;padding:6px}
+#finCore.failed .logo-msg{display:block}
+@keyframes corep{50%{box-shadow:0 0 0 18px rgba(0,195,0,.1),0 0 90px 30px rgba(0,195,0,.4)}}
+.bubs{position:absolute;inset:0;pointer-events:none}
+.bub{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid #00C300;background:rgba(6,16,31,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;text-align:center;cursor:pointer;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 28px rgba(0,195,0,.35);opacity:0;transform:scale(.4);transition:opacity calc(.4s*var(--k,1)) ease,transform calc(.5s*var(--k,1)) cubic-bezier(.2,.9,.3,1.3),background .2s}
+.bub b{font-size:.82rem;line-height:1.1}
+.bub span{font-size:.72rem;color:#9cf29c;font-weight:700}
+#fin:not(.on) .bub,#fin:not(.on) .fbtns{visibility:hidden}
+#fin.on .bub{pointer-events:auto;opacity:1;transform:none}
+.bub:hover{background:rgba(0,120,30,.8)}
+.fbtns{position:absolute;left:var(--pad);bottom:calc(var(--fh,34px) + 88px);display:flex;gap:10px;flex-wrap:wrap;pointer-events:none}
+#fin.on .fbtns{pointer-events:auto}
+.fbtns .btn{background:rgba(255,255,255,.95)}
+
+/* ================= tooltip ================= */
+#tip{position:fixed;z-index:90;width:min(330px,calc(100vw - 24px));background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:14px 16px;box-shadow:0 14px 36px rgba(10,26,16,.3)}
+#tip[hidden]{display:none}
+#tip h4{margin:0 0 6px;padding-right:26px;font-size:1.02rem;line-height:1.2}
+#tip p{margin:0 0 10px;font-size:.9rem;color:#1d2d23}
+#tip a{font-weight:700;font-size:.88rem}
+#tipX{position:absolute;top:6px;right:8px;border:0;background:none;font-size:1.3rem;line-height:1;cursor:pointer;padding:4px 8px;display:none}
+#tip.pinned #tipX{display:block}
+.btn{border:1px solid var(--ink);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--ink)}
+.btn:hover{background:var(--ink);color:#fff}
+
+/* ================= index (all services) ================= */
+#index{position:fixed;inset:0;z-index:60;background:var(--paper);overflow:auto;color:var(--ink)}
+#index[hidden]{display:none}
+#index .wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+#index .ibar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--rule)}
+#index .ibar h2{margin:0;font-size:1.6rem;letter-spacing:-.02em}
+#index .ibar p{margin:0;color:var(--muted);font-size:.9rem;flex:1;min-width:220px}
+#index .seg{display:inline-flex;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px}
+#index .seg button{border:0;background:none;padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.88rem;white-space:nowrap}
+#index .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+#index .map{padding-bottom:40px}
+#index .world{margin-top:24px;scroll-margin-top:12px;transition:opacity .25s}
+#index .map[data-focus="consumer"] .biz-world,#index .map[data-focus="biz"] .consumer-world{opacity:.3}
+#index .band{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;padding:6px 8px 6px 22px;border-radius:999px;background:var(--green);color:var(--ink);font-weight:800}
+#index .biz-world .band{background:var(--ink);color:#fff}
+#index .band .tag{background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;white-space:nowrap}
+#index .pillars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto;gap:0 16px}
+#index .biz-world .pillars{grid-template-columns:repeat(3,minmax(0,1fr))}
+#index .pillar{min-width:0;padding-bottom:6px;display:grid;grid-row:span 2;grid-template-rows:subgrid;scroll-margin-top:12px}
+#index .pillar.flash .ph h3{background:var(--soft)}
+#index .ph{position:relative;padding:18px 0 10px 20px}
+#index .ph::before,#index .ph::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--green)}
+#index .ph::after{display:none}
+#index .biz-world .ph::before,#index .biz-world .ph::after{background:var(--ink)}
+#index .ph h3{margin:0;font-size:1.2rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+#index .ph p{margin:4px 0 0;font-size:.8rem;color:var(--muted);line-height:1.3}
+#index .ph a{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:600}
+#index .track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;align-content:start}
+#index .track li{position:relative}
+#index .track li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}
+#index .biz-world .track li::before{background:var(--ink)}
+#index .st{position:relative;display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:6px 8px 6px 20px;min-height:34px;font-size:.88rem;font-weight:600;line-height:1.25;border-radius:0 8px 8px 0}
+#index .st::before{content:"";position:absolute;left:-5.5px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;border:3px solid var(--green);transition:background .15s,transform .15s}
+#index .biz-world .st::before{border-color:var(--ink)}
+#index .st:hover,#index .st[aria-expanded="true"]{background:var(--soft)}
+#index .st:hover::before,#index .st[aria-expanded="true"]::before{background:var(--green);transform:scale(1.25)}
+#index .biz-world .st:hover::before,#index .biz-world .st[aria-expanded="true"]::before{background:var(--ink)}
+#index .hint{margin:14px 0 0;font-size:.82rem;color:var(--muted)}
+
+/* ================= sources dialog ================= */
+dialog{border:2px solid var(--ink);border-radius:14px;padding:0;max-width:min(760px,calc(100vw - 24px));width:100%;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(10,26,16,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:#fff}
+.dh h2{margin:0;font-size:1.25rem}
+.db{padding:6px 20px 20px;max-height:min(70vh,640px);overflow:auto;font-size:.9rem}
+.db h3{margin:18px 0 6px;font-size:1rem}
+.db ul{margin:0;padding-left:1.1rem}
+.db li{margin:5px 0}
+.db small{color:var(--muted)}
+
+/* ================= responsive ================= */
+@media (min-width:1180px){
+  #index .biz-world .track{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:16px}
+  #index .biz-world .ph{padding-bottom:22px}
+  #index .biz-world .ph::after{display:block;top:auto;bottom:0;left:0;width:calc(50% + 11px);height:3px}
+}
+@media (max-width:1179px){#index .pillars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  #cap{max-width:calc(100% - 2*var(--pad))}
+  #ctitle{font-size:clamp(1.9rem,8vw,3rem)}
+  #ctext{min-height:0}
+  #cnt{display:none}
+}
+@media (max-width:760px){
+  #index .pillars,#index .biz-world .pillars{grid-template-columns:1fr}
+  #index .pillar{padding-bottom:14px}
+  #index .ph{padding-left:0}
+  #index .ph::before,#index .ph::after{display:none!important}
+  #index .track,#index .biz-world .track{display:flex;flex-wrap:wrap;gap:8px}
+  #index .track li::before{display:none}
+  #index .st{border:1.5px solid var(--green);border-radius:999px;padding:8px 14px 8px 30px;min-height:40px;width:auto}
+  #index .biz-world .st{border-color:var(--ink)}
+  #index .st::before{left:9px;margin-top:-6px;width:12px;height:12px}
+  #index .band{border-radius:16px;flex-wrap:wrap;padding:10px 14px}
+  #tip{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto}
+  .hud{padding-top:10px;padding-bottom:6px;gap:8px}
+  .logo{padding:4px 10px}
+  .logo img{height:26px}
+  .utils{gap:5px}
+  .hb{padding:6px 8px;font-size:.72rem}
+  .langg button{padding:6px 9px;font-size:.74rem}
+  #bar{gap:6px;padding:6px 8px}
+  #foot{font-size:.62rem;line-height:1.25;padding:5px 12px}
+  .cb{width:36px;height:36px}.cb.main{width:42px;height:42px}
+  .spd{height:36px;min-width:44px;padding:0 8px;font-size:.78rem}
+  #prevBtn{display:none}
+  .idxb{padding:9px 12px;font-size:.82rem}
+}
+#nodes.portrait{position:absolute;left:var(--pad);right:var(--pad);top:auto;bottom:calc(var(--fh,34px) + 88px);display:flex;flex-wrap:wrap;gap:8px;align-content:flex-end;justify-content:flex-start;max-height:36%;overflow:hidden}
+#nodes.portrait .nset{position:static;inset:auto;display:flex;flex-wrap:wrap;gap:8px}
+#nodes.portrait .chip{position:relative;left:auto;top:auto;white-space:normal;transform:scale(.6);transform-origin:50% 50%;text-align:left}
+#nodes.portrait .chip.in{transform:none}
+#fin.portrait .bubs{position:absolute;inset:auto var(--pad) calc(var(--fh,34px) + 140px) var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#fin.portrait .bub{position:relative;width:auto;height:auto;aspect-ratio:1.3;margin:0;left:auto;top:auto;border-radius:22px;padding:6px}
+#fin.portrait .bub b{font-size:.74rem}
+#fin.portrait .fbtns{bottom:calc(var(--fh,34px) + 78px)}
+#fin.portrait .fbtns .btn{padding:7px 10px;font-size:.8rem}
+#fin.portrait #finCore,#fin.portrait #finLines{display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.embedded #dlBtn{display:none}
+</style>
+</head>
+<body>
+<div id="stage" data-tt="light">
+  <div id="sky"></div>
+  <svg id="stars" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <div id="sun" aria-hidden="true"></div>
+  <div id="moon" aria-hidden="true"></div>
+  <div id="clouds" aria-hidden="true"></div>
+  <svg id="wb" class="wsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="wbFar"></g><g id="wbMid"></g><g id="wbNear"></g></svg>
+  <svg id="wg" class="wsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="warm" cx=".5" cy=".62" r=".75"><stop offset="0" stop-color="#FFE29A" stop-opacity=".95"/><stop offset="1" stop-color="#FFB052" stop-opacity=".5"/></radialGradient>
+      <radialGradient id="tvg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#8FD0FF" stop-opacity=".55"/><stop offset="1" stop-color="#6A7CFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="wgNear"></g>
+  </svg>
+  <svg id="links" aria-hidden="true"></svg>
+  <div id="nodes"></div>
+  <div id="fin" aria-label="Finale">
+    <svg id="finLines" aria-hidden="true"></svg>
+    <div id="finCore"><img src="https://static.kpn.com/ssi/svg/kpn-logo.svg" alt="KPN" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('failed')"><span class="logo-msg" data-t="logoErr">The KPN logo could not be loaded (internet required).</span></div>
+    <div class="bubs" id="bubs"></div>
+    <div class="fbtns"><button type="button" class="btn" id="replayBtn" data-t="replay">Replay the day</button><button type="button" class="btn" id="finIdx" data-t="explore">Explore all services</button></div>
+  </div>
+
+  <header class="hud">
+    <a class="logo" href="https://www.kpn.com/" target="_blank" rel="noopener" data-t-aria="logoAria">
+      <img src="https://static.kpn.com/ssi/svg/kpn-logo.svg" alt="KPN" width="95" height="36" referrerpolicy="no-referrer" onerror="this.closest('.logo').classList.add('failed')">
+      <span class="logo-msg" data-t="logoErr">The KPN logo could not be loaded (internet required).</span>
+    </a>
+    <div class="utils">
+      <div class="langg" role="group" data-t-aria="langAria"><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="nl" aria-pressed="false" lang="nl">NL</button></div>
+      <button type="button" class="hb" id="srcBtn" data-t="sources">Sources</button>
+      <button type="button" class="hb" id="dlBtn">Download HTML</button>
+    </div>
+  </header>
+
+  <section id="cap">
+    <p class="clock"><span id="clk">06:30</span><span id="cno"></span></p>
+    <h1 id="ctitle"></h1>
+    <p id="ctext" aria-live="polite"></p>
+  </section>
+
+  <nav id="bar" aria-label="Playback">
+    <button type="button" class="cb" id="prevBtn" data-t-aria="prev"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button type="button" class="cb main" id="playBtn" data-t-aria="pause"><svg viewBox="0 0 24 24" id="playIco"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button type="button" class="cb" id="nextBtn" data-t-aria="next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button>
+    <div id="ticks" role="group" data-t-aria="chapters"></div>
+    <button type="button" class="spd" id="spdBtn">1×</button>
+    <span id="cnt"></span>
+    <button type="button" class="idxb" id="idxBtn" data-t="allSvc">All services</button>
+  </nav>
+
+  <footer id="foot">
+    <p><b data-t="disc">This experience is generated entirely with Microsoft Copilot Cowork based on publicly available resources and for demonstration purposes only.</b></p>
+    <p data-t="online">Online version - internet required for external assets</p>
+  </footer>
+</div>
+
+<div id="index" hidden role="dialog" aria-modal="true" aria-labelledby="idxT">
+  <div class="wrap">
+    <div class="ibar">
+      <h2 id="idxT" data-t="idxT">All KPN services</h2>
+      <p data-t="idxNote">Every stop from the story, grouped by world. Select any stop for a short description and a link to kpn.com.</p>
+      <div class="seg" role="group" data-t-aria="focusAria">
+        <button type="button" data-f="all" aria-pressed="true" data-t="fAll">All</button>
+        <button type="button" data-f="consumer" aria-pressed="false" data-t="fCons">Consumer</button>
+        <button type="button" data-f="biz" aria-pressed="false" data-t="fBiz">Business</button>
+      </div>
+      <button type="button" class="btn" id="idxX" data-t="close">Close</button>
+    </div>
+    <main class="map" id="map" data-focus="all">
+      <section class="world consumer-world" id="w-consumer" aria-labelledby="bandC"><div class="band"><span id="bandC" data-t="bandC">Consumer · home and on the go</span><span class="tag" data-t="tagNet">KPN network</span></div><div class="pillars" id="pC"></div></section>
+      <section class="world biz-world" id="w-biz" aria-labelledby="bandB"><div class="band"><span id="bandB" data-t="bandB">Business · freelancers, SMEs and enterprise</span><span class="tag" data-t="tagNet">KPN network</span></div><div class="pillars" id="pB"></div></section>
+      <p class="hint" data-t="hint">Select any stop to see what it is.</p>
+    </main>
+  </div>
+</div>
+
+<div id="tip" role="dialog" aria-labelledby="tipT" hidden>
+  <button type="button" id="tipX" data-t-aria="close">×</button>
+  <h4 id="tipT"></h4>
+  <p id="tipD"></p>
+  <a id="tipL" href="https://www.kpn.com/" target="_blank" rel="noopener"></a>
+</div>
+
+<dialog id="srcDlg" aria-labelledby="srcT">
+  <div class="dh"><h2 id="srcT" data-t="sources">Sources</h2><button type="button" class="btn" id="srcX" data-t="close">Close</button></div>
+  <div class="db" id="srcBody"></div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+/* Fresh copy for "Download HTML": captured before any rendering or visitor input. */
+var PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var lang=((navigator.language||'en').toLowerCase().indexOf('nl')===0)?'nl':'en';
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var H='https://www.kpn.com/';
+var CONSUMER=[
+ {t:["Internet","Internet"],s:["Thuis online","Online at home"],u:H+'internet',st:[
+  ["fiber","Glasvezel · SuperFiber","Fibre · SuperFiber","Glasvezelinternet op adressen waar de kabel ligt. Met de postcodecheck zie je wat er bij jou kan.","Fibre internet at addresses where the cable is laid. The postcode check shows what is possible at yours."],
+  ["wifi","SuperWifi","SuperWifi","Het wifi-aanbod van KPN voor thuis, afgestemd op de indeling van je woning.","KPN's home wifi offering, tuned to the layout of your home."],
+  ["safe","SuperVeilig","SuperVeilig","Extra online veiligheid die je in de MijnKPN-app regelt. Een malwarefilter en een virusscanner voor 5 apparaten zitten standaard bij internet.","Extra online safety you manage in the MijnKPN app. A malware filter and a virus scanner for 5 devices come standard with internet."],
+  ["only","Internet Only","Internet Only","Alleen internet voor thuis. De prijs hangt af van de snelheid die je kiest.","Home internet and nothing else. The price depends on the speed you choose."],
+  ["tv","Internet en TV","Internet and TV","Internet gecombineerd met KPN TV+, met of zonder tv-zenders.","Internet combined with KPN TV+, with or without TV channels."],
+  ["all","Alles-in-1","All-in-1","Internet, tv, vast bellen en meer in één pakket, in één keer geregeld.","Internet, TV, landline calling and more in one package, arranged in one go."],
+  ["phone","Vast bellen","Landline calling","Vaste telefonie kun je altijd bij je internetabonnement bijbestellen.","Landline telephony can always be added to your internet subscription."],
+  ["mail","E-mail en Webmail","Email and Webmail","E-mail en Webmail staan in het aanbod van KPN naast internet en tv.","Email and Webmail sit in KPN's lineup next to internet and TV."]
+ ]},
+ {t:["TV & Entertainment","TV & Entertainment"],s:["Live tv en streaming","Live TV and streaming"],u:H+'televisie',st:[
+  ["tvplus","KPN TV+ met zenders","KPN TV+ with channels","Live tv en streaming in één overzicht: ruim 65 zenders, tot 7 dagen terug te kijken.","Live TV and streaming in one overview: 65+ channels, with up to 7 days of catch-up."],
+  ["stream","TV+ alleen streamen","TV+ streaming only","Geen zenders, wel al je streamingdiensten op één scherm. De abonnementen op de diensten zelf zitten er niet bij.","No channels, but all your streaming services on one screen. The streaming subscriptions themselves are not included."],
+  ["box","TV+ Box en Soundbox","TV+ Box and Soundbox","De Soundbox is ontvanger en speaker in één, met audiodesign van Bang & Olufsen en geluid in Dolby Atmos.","The Soundbox is receiver and speaker in one, with audio design by Bang & Olufsen and Dolby Atmos sound."],
+  ["app","KPN TV+ app","KPN TV+ app","Tv kijken op mobiel, tablet of smart tv, zonder extra ontvanger of kabels.","Watch TV on mobile, tablet or smart TV, without an extra receiver or cables."],
+  ["plus","Pluspakket en Opnemen","Plus package and Recording","Extra pakketten zet je aan en uit wanneer je wilt. Alles staat op één maandelijkse factuur.","Switch extra packages on and off whenever you like. Everything appears on one monthly invoice."],
+  ["partners","Netflix · Videoland · ESPN Compleet","Netflix · Videoland · ESPN Compleet","Streaming- en sportdiensten die je via KPN kunt krijgen, onder meer als cadeau met Combivoordeel.","Streaming and sports services available through KPN, including as a gift with Combivoordeel."],
+  ["gaming","Gaming","Gaming","KPN heeft een eigen gamingonderdeel binnen het internet- en entertainmentaanbod.","KPN has a dedicated gaming section within its internet and entertainment offering."]
+ ]},
+ {t:["Mobiel","Mobile"],s:["Onderweg verbonden","Connected on the go"],u:H+'mobiel-shop',st:[
+  ["sim","Sim Only","Sim Only","Abonnement zonder toestel dat je zelf samenstelt en één keer per 31 dagen gratis kunt aanpassen.","A plan without a device that you build yourself and can adjust for free once every 31 days."],
+  ["phone","Telefoon met abonnement","Phone with plan","Eerst kies je een toestel (Apple, Samsung of Google), daarna het abonnement. Je bepaalt zelf hoeveel je vooraf betaalt.","You pick a device first (Apple, Samsung or Google), then the plan. You decide how much to pay upfront."],
+  ["unl","Unlimited","Unlimited","Onbeperkt internetten, bellen en sms'en. In Nederland is data onbeperkt; in de EU geldt een limiet per variant.","Unlimited internet, calls and texts. Data is unlimited in the Netherlands; inside the EU a limit applies per plan."],
+  ["data","Data Only","Data Only","Alleen data, bijvoorbeeld voor je tablet, laptop of mifi-router.","Data only, for example for your tablet, laptop or mifi router."],
+  ["esim","Multisim en e-sim","Multisim and e-SIM","Een e-sim is een digitale simkaart die al in je telefoon zit en op afstand wordt geactiveerd.","An e-SIM is a digital SIM already built into your phone, activated remotely."],
+  ["kids","Kids, Teens en Prepaid","Kids, Teens and Prepaid","Sim-opties voor kinderen en tieners, plus een prepaid-sim.","SIM options for kids and teens, plus a prepaid SIM."],
+  ["abroad","Buitenland en roaming","Abroad and roaming","Met SuperUnlimited+ gebruik je 25 GB per maand buiten de EU, onder meer in de VS, Turkije en Thailand.","With SuperUnlimited+ you get 25 GB a month outside the EU, including the US, Turkey and Thailand."],
+  ["share","MB's delen","Sharing data","Deel via de MijnKPN-app MB's met andere abonnementen op hetzelfde adres.","Share MB with other plans at the same address through the MijnKPN app."],
+  ["net","Mobiel netwerk en 5G","Mobile network and 5G","KPN noemt zijn mobiele netwerk het best geteste van Nederland. In de Connect-test 2026 (umlaut) scoorde het 988 van 1000 punten.","KPN calls its mobile network the best tested in the Netherlands. In the 2026 Connect test (umlaut) it scored 988 out of 1,000 points."],
+  ["insure","Toestelverzekering","Device insurance","Verzekering voor je telefoon tegen alle vormen van schade, overal ter wereld.","Insurance for your phone against all kinds of damage, anywhere in the world."]
+ ]},
+ {t:["Toestellen en slim wonen","Devices and smart home"],s:["Apparaten en accessoires","Devices and accessories"],u:H,st:[
+  ["phones","Smartphones","Smartphones","Toestellen van onder meer Apple, Samsung en Google, ook refurbished.","Devices from Apple, Samsung and Google among others, including refurbished."],
+  ["tablets","Tablets","Tablets","Tablets, ook met mobiel abonnement.","Tablets, also with a mobile plan."],
+  ["watches","Smartwatches","Smartwatches","Horloges van Apple, Samsung en Google, ook met abonnement.","Watches from Apple, Samsung and Google, also with a plan."],
+  ["acc","Accessoires","Accessories","Accessoires voor je telefoon.","Accessories for your phone."],
+  ["home","Smart home","Smart home","Slimme producten voor in huis, onder meer van Sonos, Philips Hue en Google.","Smart products for the home, including Sonos, Philips Hue and Google."]
+ ]},
+ {t:["Service en MijnKPN","Service and MijnKPN"],s:["Hulp bij elke stap","Help at every step"],u:H,st:[
+  ["my","MijnKPN-app","MijnKPN app","Je beheert er abonnementen, facturen en extra's zelf, van internetsnelheid tot MB's.","Manage subscriptions, invoices and extras yourself, from internet speed to data."],
+  ["inst","Installatiehulp","Installation help","Je sluit internet en tv zelf aan met hulp stap voor stap. Lukt het niet, dan komt binnen 14 dagen na levering een monteur op kosten van KPN.","You connect internet and TV yourself with step-by-step help. If that fails, an engineer visits within 14 days of delivery at KPN's cost."],
+  ["switch","Overstappen","Switching","KPN regelt de overstap van je vorige provider, zodat je niet zonder internet of tv zit.","KPN handles the switch from your previous provider so you are never without internet or TV."],
+  ["move","Verhuizen","Moving home","Een verhuisservice voor je internet. Vraag het liefst 2 tot 4 weken van tevoren aan.","A moving service for your internet. Ideally request it 2 to 4 weeks in advance."],
+  ["help","Hulp en storingen","Help and outages","Hulp bij problemen en storingen, met experts die zeven dagen per week klaarstaan.","Help with problems and outages, with experts available seven days a week."],
+  ["chat","Chat","Chat","Stel je vraag in de chat; een digitale assistent antwoordt direct.","Ask in chat; a digital assistant answers straight away."],
+  ["shops","KPN winkels","KPN stores","KPN heeft fysieke winkels.","KPN has physical stores."],
+  ["bills","Facturen en wijzigingen","Invoices and changes","Facturen bekijken en je abonnement of gegevens wijzigen.","View invoices and change your subscription or details."]
+ ]},
+ {t:["Combivoordeel","Combivoordeel"],s:["Combineer en profiteer","Combine and benefit"],u:H,st:[
+  ["gift","Streaming cadeau","Streaming gift","Combineer Internet en Mobiel en kies elke maand Netflix Basic, Videoland of ESPN Compleet (bij TV) cadeau.","Combine Internet and Mobile and choose Netflix Basic, Videoland or ESPN Compleet (with TV) as a monthly gift."],
+  ["disc","Korting op Mobiel","Mobile discount","Tot € 7,50 korting per maand op je mobiele abonnement.","Up to € 7.50 off per month on your mobile plan."],
+  ["dbl","Dubbele data","Double data","Bij Mobiel krijg je dubbele data.","Mobile comes with double data."],
+  ["pp","Pluspakket cadeau","Plus package gift","Bij TV krijg je een Pluspakket cadeau (ter waarde van € 9,99).","With TV you get a Plus package as a gift (worth € 9.99)."]
+ ]}
+];
+var BUSINESS=[
+ {t:["Kleinzakelijk","Small business"],s:["Voor zzp'ers en kleine ondernemers","For freelancers and small businesses"],u:H+'zakelijk',st:[
+  ["m","Mobiel","Mobile","Zakelijke mobiele abonnementen, met of zonder toestel.","Business mobile plans, with or without a device."],
+  ["sim","Sim Only","Sim Only","Zakelijke sim-only, onder meer met de onbeperkte bundel SuperUnlimited+.","Business SIM only, including the SuperUnlimited+ unlimited-data bundle."],
+  ["net","Internet","Internet","Kleinzakelijk Internet met SuperWifi, voor wifi van zolder tot magazijn.","Small-business internet with SuperWifi, for wifi from attic to warehouse."],
+  ["tv","Televisie","Television","Televisie als onderdeel van het kleinzakelijke aanbod.","Television as part of the small-business offering."],
+  ["tel","Vaste telefonie","Landline telephony","Vaste telefonie voor je bedrijf.","Landline telephony for your business."],
+  ["all","Alles in 1","All in 1","Internet, mobiel, telefonie, tv en streaming in één abonnement voor werk en privé.","Internet, mobile, telephony, TV and streaming in one subscription for work and private life."],
+  ["combi","Combivoordeel","Combivoordeel","Hoe meer je combineert, hoe meer voordeel je krijgt.","The more you combine, the more benefit you get."],
+  ["svc","24/7 zakelijke service","24/7 business service","KPN Zakelijk presenteert 24/7 zakelijke service als vaste basis voor ondernemers.","KPN Zakelijk presents 24/7 business service as a given for entrepreneurs."]
+ ]},
+ {t:["KPN EEN MKB","KPN EEN MKB"],s:["Mkb tot 650 medewerkers","SMEs up to 650 employees"],u:H+'zakelijk',st:[
+  ["m","Mobiel","Mobile","Zakelijke mobiele abonnementen voor je team, met of zonder toestel.","Business mobile plans for your team, with or without a device."],
+  ["sim","Sim Only","Sim Only","Zakelijke sim-only, onder meer met de UnlimitedMAX-bundel voor onbeperkte data.","Business SIM only, including the UnlimitedMAX bundle for unlimited data."],
+  ["net","Internet","Internet","Stabiel en extra veilig internet als basis, voor één vestiging of meer.","Stable, extra-secure internet as the foundation, for one site or several."],
+  ["tv","Zakelijke TV","Business TV","Televisie voor op de zaak.","Television for your business premises."],
+  ["tel","Vaste telefonie","Landline telephony","Bel met een vast nummer vanaf je mobiel, of koppel bedrijfssoftware aan je telefooncentrale.","Call from your mobile using a landline number, or connect business software to your phone system."],
+  ["all","Alles in 1","All in 1","Meerdere diensten gebundeld in één abonnement.","Several services bundled in one subscription."],
+  ["m365","Microsoft 365 werkplek","Microsoft 365 workplace","Microsoft 365 als digitale werkplek, via KPN.","Microsoft 365 as a digital workplace, through KPN."],
+  ["adv","Advies en bestellen","Advice and ordering","Persoonlijk advies en bestellen via KPN EEN MKB.","Personal advice and ordering through KPN EEN MKB."]
+ ]},
+ {t:["Grootzakelijk","Enterprise"],s:["Organisaties vanaf 650 medewerkers","Organisations with 650+ employees"],u:H+'zakelijk/grootzakelijk',st:[
+  ["netw","Bedrijfsnetwerk en Connectiviteit","Business network and Connectivity","Netwerk en verbindingen op maat voor grote organisaties.","Tailored networks and connections for large organisations."],
+  ["comm","Communicatie","Communications","Cloud Communications, zodat teams altijd en overal bereikbaar zijn.","Cloud Communications, so teams are reachable anytime, anywhere."],
+  ["cloud","Cloud en Werkplek","Cloud and Workplace","Oplossingen voor de groei naar een digitale organisatie.","Solutions for growing into a digital organisation."],
+  ["data","Data Services Hub","Data Services Hub","KPN Data Services Hub, om meer uit je data te halen.","KPN Data Services Hub, for getting more out of your data."],
+  ["sec","Security","Security","KPN Security helpt je organisatie beschermd en weerbaar te blijven.","KPN Security helps keep your organisation protected and resilient."],
+  ["iot","Internet of Things","Internet of Things","IoT-oplossingen om apparaten en processen slim te verbinden.","IoT solutions for connecting devices and processes smartly."],
+  ["si","System Integrator","System Integrator","KPN System Integrator, voor het verbinden van je ICT-omgeving.","KPN System Integrator, for connecting your ICT environment."],
+  ["ind","Brancheoplossingen","Industry solutions","Maatwerk voor zorg, retail, overheid, maakindustrie, vakantieparken en hotels, en transport en logistiek.","Tailored solutions for healthcare, retail, government, manufacturing, holiday parks and hotels, and transport and logistics."]
+ ]}
+];
+
+
+/* ============================================================ illustrated scenes
+   Neutral flat illustrations in local slot coordinates (slot = 1600 wide, focal x=1000,
+   ground y=700, buried network line y=790). No KPN products, vehicles, stores or people. */
+var R=function(x,y,w,h,c,a){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+c+'"'+(a?' '+a:'')+'/>'};
+var RR=function(x,y,w,h,r,c,a){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" class="'+c+'"'+(a?' '+a:'')+'/>'};
+var Cc=function(x,y,r,c,a){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+c+'"'+(a?' '+a:'')+'/>'};
+var P=function(d,c,a){return '<path d="'+d+'" class="'+c+'"'+(a?' '+a:'')+'/>'};
+var PG=function(pts,c,a){return '<polygon points="'+pts+'" class="'+c+'"'+(a?' '+a:'')+'/>'};
+var Gp=function(inner,c,a){return '<g'+(c?' class="'+c+'"':'')+(a?' '+a:'')+'>'+inner+'</g>'};
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function tree(x,s){s=s||1;return R(x-5*s,700-52*s,10*s,52*s,'tk')+Cc(x,700-74*s,34*s,'tr')+Cc(x-24*s,700-54*s,22*s,'tr')+Cc(x+24*s,700-54*s,22*s,'tr')}
+function arcs(cx,cy,rs){return rs.map(function(r,k){var d=r*0.7071;return P('M'+(cx-d)+' '+(cy-d)+' A'+r+' '+r+' 0 0 1 '+(cx+d)+' '+(cy-d),'arc','style="animation-delay:'+(k*.25)+'s"')}).join('')}
+function rings(cx,cy,r){return [0,.9,1.8].map(function(d){return Cc(cx,cy,r,'ring','style="animation-delay:'+d+'s"')}).join('')}
+function shield(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'+P('M0 -34 L28 -24 V4 C28 22 12 34 0 42 C-12 34 -28 22 -28 4 V-24 Z','shield')+P('M-12 2 L-3 12 L14 -10','chk')+'</g>'}
+function stub(x){return P('M'+x+' 790 V706','cab')+Cc(x,790,9,'node')}
+function mast(x,h){var top=700-h,s=P('M'+(x-52)+' 700 L'+(x-8)+' '+top+' M'+(x+52)+' 700 L'+(x+8)+' '+top,'lat'),z='M'+(x-52)+' 700 ',n=6;
+  for(var i=1;i<=n;i++){var yy=700-(h*i/n),half=52-44*(i/n);z+='L'+(x+(i%2?half:-half)).toFixed(0)+' '+yy.toFixed(0)+' '}
+  return s+P(z,'lat')+R(x-18,top-14,36,26,'mt')+R(x-4,top-42,8,32,'mt')}
+function ico(c,a){return c+(a||'')}
+
+function house(glow){
+  var b='',g='';
+  b+=R(724,694,552,10,'wl2');
+  b+=R(736,350,528,346,'wl');
+  b+=R(748,362,254,154,'rm2')+R(1010,362,242,154,'rm2');
+  b+=R(748,526,262,160,'rm')+R(1018,526,234,160,'rm');
+  b+=R(736,516,528,10,'wl2');
+  b+=R(748,684,504,10,'fl')+R(748,506,504,10,'fl');
+  b+=PG('700,358 1000,222 1300,358','rf')+R(696,352,608,12,'wl2')+R(1170,250,36,80,'wl2');
+  b+=R(882,388,78,62,'gl')+R(918,388,4,62,'wl2')+R(882,416,78,4,'wl2');
+  b+=R(770,474,112,8,'fu')+R(778,482,7,24,'fu')+R(868,482,7,24,'fu')+RR(796,448,50,26,3,'dk')+R(804,454,34,14,'scr')+RR(842,470,34,6,2,'fu2')+RR(850,486,28,20,4,'fu2');
+  b+=R(1160,388,64,60,'gl')+R(1190,388,4,60,'wl2');
+  b+=RR(1030,466,126,40,6,'fu2')+RR(1034,452,30,20,8,'tn')+R(1030,496,8,10,'fu')+R(1148,496,8,10,'fu')+Cc(1214,486,18,'tr')+R(1208,490,12,18,'fu');
+  b+=RR(770,648,150,40,8,'fu2')+RR(762,632,32,56,10,'fu2')+RR(896,632,32,56,10,'fu2')+RR(770,622,150,30,10,'fu2');
+  b+=R(946,664,64,22,'fu')+RR(952,622,52,42,3,'dk')+R(956,626,44,32,'scr');
+  b+=R(1086,618,128,8,'fu')+RR(1122,602,52,16,3,'dk')+R(1130,582,3,20,'dk')+R(1164,582,3,20,'dk');
+  b+=R(1036,650,66,36,'fu')+R(1030,642,78,10,'fu2')+RR(1200,606,40,80,4,'tn')+Cc(1226,630,2,'dk');
+  b+=R(640,640,14,60,'tk')+Cc(647,606,42,'tr')+Cc(620,634,28,'tr')+Cc(676,632,26,'tr');
+  for(var k=0;k<7;k++){b+=R(1296+k*22,662,8,38,'wl2')}b+=R(1290,672,166,6,'wl2');
+  if(glow)g+=R(748,526,262,160,'rglow rg1')+R(1018,526,234,160,'rglow rg2')+R(748,362,254,154,'rglow rg3')+R(1010,362,242,154,'rglow rg4');
+  return {b:b,g:g};
+}
+
+var SC=[];
+
+/* 0 · opening: row houses and a mast, dawn */
+SC[0]=function(){
+  var b='',g='';
+  [[800,92,150],[900,96,190],[1004,100,160],[1112,94,200]].forEach(function(h,k){
+    var x=h[0],w=h[1],ht=h[2],top=700-ht;
+    b+=R(x,top,w,ht,k%2?'wl2':'wl')+PG((x-6)+','+top+' '+(x+w/2)+','+(top-36)+' '+(x+w+6)+','+top,'rf');
+    var rows=Math.floor((ht-60)/46)+1;
+    for(var r=0;r<rows;r++)for(var c=0;c<2;c++){var wx=x+14+c*(w/2-4),wy=top+20+r*46;b+=R(wx,wy,w/2-24,28,'gl');g+=R(wx,wy,w/2-24,28,'lit')}
+    b+=R(x+w/2-11,664,22,36,'wl2');
+  });
+  b+=mast(1340,330)+tree(740,.9)+tree(1250,.8)+tree(1460,.7);
+  g+=stub(1340)+rings(1340,370,22)+Cc(1340,372,8,'node');
+  return {b:b,g:g};
+};
+
+/* 1 · internet at home, morning */
+SC[1]=function(){
+  var h=house(),b=h.b,g=h.g;
+  g+=stub(1180)+P('M1180 790 V706 H1148 V620','cab dr dr1','pathLength="1"')+P('M1180 790 V706 H1148 V620','nl-pulse a1');
+  g+=Gp(arcs(1148,596,[44,82,120])+shield(820,236,1.15),'a2');
+  g+=Gp(RR(956,626,44,32,3,'lit','style="fill:#8FD0FF;opacity:.95"')+RR(804,454,34,14,2,'lit','style="fill:#8FD0FF;opacity:.95"')
+       +'<g class="bob">'+RR(1236,292,58,40,5,'ico')+P('M1236 296 L1265 318 L1294 296','envs')+'</g>','a3');
+  return {b:b,g:g};
+};
+
+/* 2 · mobile on the move */
+SC[2]=function(){
+  var b='',g='';
+  b+=R(-100,696,1800,8,'dk')+R(-100,708,1800,4,'mt');
+  b+=mast(780,370)+tree(540,.8)+tree(1500,.9)+tree(1430,.6)+tree(1150,.7);
+  var t=RR(500,586,640,112,18,'tn')+R(500,650,640,12,'fu2')+R(520,576,600,10,'mt');
+  for(var k=0;k<8;k++)t+=RR(526+k*76,606,58,34,7,'gl');
+  t+=R(560,692,70,16,'dk')+R(1000,692,70,16,'dk');
+  b+=Gp(t,'train');
+  var cy=P('M1170 730 L1196 706 L1230 730 M1196 706 L1214 706 L1230 730 M1196 706 L1190 690','stk')+Cc(1170,730,18,'stk')+Cc(1230,730,18,'stk')+P('M1190 690 L1204 664 L1216 700','stk')+Cc(1208,650,9,'fu')+P('M1204 668 L1222 682','stk');
+  b+=Gp(cy,'cyc');
+  g+=stub(780)+rings(780,332,22)+Cc(780,336,8,'node');
+  g+=Gp(RR(1000,520,58,76,8,'ico')+RR(1010,530,38,40,2,'scr')+'<polygon points="1058,520 1058,536 1042,520" fill="#0A1A10"/>'+Cc(1029,584,4,'dk'),'a2 bob');
+  g+=Gp(P('M900 300 Q1200 110 1500 240','cab','style="stroke-dasharray:3 12;opacity:.9"')+'<circle r="9" fill="#fff" stroke="#00C300" stroke-width="4"><animateMotion dur="3.2s" repeatCount="indefinite" path="M900 300 Q1200 110 1500 240"/></circle>','a3');
+  g+=Gp('<text x="780" y="262" font-size="54" text-anchor="middle" class="sig">5G</text>'+Cc(780,246,52,'ring','style="animation-delay:.3s"'),'a4');
+  return {b:b,g:g};
+};
+
+/* 3 · garden office, one entrepreneur */
+SC[3]=function(){
+  var b='',g='';
+  b+=R(660,540,170,160,'wl2')+PG('648,544 745,470 842,544','rf')+R(690,580,36,40,'gl')+R(760,580,36,40,'gl');
+  b+=R(890,566,260,134,'wl')+R(878,552,284,18,'rf')+RR(914,590,160,92,6,'gl')+R(914,640,160,6,'wl2');
+  b+=R(930,650,128,7,'fu')+R(938,657,6,28,'fu')+R(1046,657,6,28,'fu')+RR(976,620,46,30,3,'dk')+R(982,625,34,18,'scr')+RR(1030,640,22,10,4,'fu2');
+  b+=R(1096,592,40,108,'wl2')+Cc(1106,650,3,'dk')+R(1118,514,5,40,'mt')+tree(1260,.9)+tree(600,.7);
+  b+=RR(1170,660,30,40,4,'fu')+Cc(1185,650,18,'tr');
+  g+=stub(1020)+RR(914,590,160,92,6,'lit');
+  g+=Gp(arcs(1120,508,[30,56,84]),'a1');
+  g+=Gp('<g class="bob">'+RR(1190,430,86,56,8,'ico')+R(1200,440,66,36,'scr')+R(1223,486,20,8,'ico')+'</g><g class="bob" style="animation-delay:.8s">'+RR(1196,330,74,44,8,'ico')+RR(1190,300,86,22,11,'ico')+Cc(1200,311,5,'dk')+Cc(1266,311,5,'dk')+'</g>','a2');
+  g+=Gp(Cc(880,500,40,'node')+'<text x="880" y="512" font-size="30" text-anchor="middle" class="sig">24/7</text>'+Cc(880,500,48,'ring'),'a3');
+  return {b:b,g:g};
+};
+
+/* 4 · SME: warehouse, office, second site */
+SC[4]=function(){
+  var b='',g='';
+  b+=RR(600,646,96,50,6,'tn')+RR(690,658,40,38,6,'tn')+R(700,664,24,14,'gl')+Cc(628,698,12,'dk')+Cc(712,698,12,'dk');
+  b+=R(760,566,370,134,'wl')+R(750,552,390,18,'wl2');
+  for(var k=0;k<3;k++){b+=RR(782+k*118,604,96,96,4,'mt');for(var l=0;l<5;l++)b+=R(786+k*118,614+l*18,88,3,'wl2')}
+  b+=R(1130,430,170,270,'wl2')+R(1124,418,182,16,'dk');
+  for(var r=0;r<4;r++)for(var c=0;c<3;c++){var wx=1148+c*48,wy=452+r*58;b+=RR(wx,wy,36,40,4,'gl');g+=Gp(RR(wx,wy,36,40,4,'lit'),'a'+(r<2?1:3))}
+  b+=R(1400,586,120,114,'wl')+PG('1390,590 1460,540 1530,590','rf')+RR(1424,624,34,76,3,'gl')+tree(1580,.8)+tree(700,.7);
+  g+=stub(1215)+P('M1215 418 Q1340 280 1460 540','cab dr dr1','pathLength="1"')+P('M1215 418 Q1340 280 1460 540','nl-pulse a1');
+  g+=Gp(arcs(1215,424,[30,56,84])+'<g class="bob">'+RR(1010,440,96,26,8,'ico')+RR(1000,414,116,16,8,'ico')+Cc(1004,422,6,'dk')+Cc(1112,422,6,'dk')+'</g>','a2');
+  g+=Gp('<g class="bob">'+RR(900,452,100,62,6,'dk')+R(908,460,84,46,'scr')+R(916,470,50,4,'ico')+R(916,482,66,4,'ico')+R(916,494,40,4,'ico')+R(890,514,120,8,'mt')+'</g>','a3');
+  return {b:b,g:g};
+};
+
+/* 5 · enterprise: skyline, cloud, security, IoT, industries */
+SC[5]=function(){
+  var b='',g='';
+  [[700,84,220],[790,100,330],[895,96,420],[996,110,300],[1112,100,380],[1218,92,250],[1316,84,180]].forEach(function(t,k){
+    var x=t[0],w=t[1],h=t[2],top=700-h;
+    b+=R(x,top,w,h,k%2?'wl2':'wl')+R(x-4,top-8,w+8,10,'dk');
+    var cols=Math.floor((w-16)/26),rows=Math.floor((h-40)/34);
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var wx=x+10+c*26,wy=top+22+r*34;b+=R(wx,wy,16,20,'gl');if(((r*7+c*3+k)%3)!==0)g+=Gp(R(wx,wy,16,20,'lit'),'a'+(1+((r+k)%3)))}
+  });
+  b+=R(939,250,5,48,'mt')+R(560,590,110,110,'wl')+R(552,580,126,14,'dk')+R(1380,626,100,74,'wl2')+R(1400,570,22,60,'wl2')+R(1500,520,8,180,'wl2');
+  g+=stub(1000);
+  g+=Gp('<g class="bob">'+Cc(980,160,38,'cld')+Cc(1032,150,50,'cld')+Cc(1088,162,36,'cld')+RR(944,162,182,40,20,'cld')+'</g>'
+       +P('M962 206 L945 292 M1030 206 L942 300 M1090 206 L1160 318 M1010 206 L840 330','cab','style="stroke-width:3;stroke-dasharray:6 9"')+shield(1060,262,.9),'a2');
+  g+=Gp(R(608,606,14,40,'rcross')+R(595,619,40,14,'rcross')+rings(1426,596,12)+rings(615,590,12)
+       +'<g><animateTransform attributeName="transform" type="rotate" from="0 1504 516" to="360 1504 516" dur="9s" repeatCount="indefinite"/><path d="M1504 516 L1504 440 M1504 516 L1438 554 M1504 516 L1570 554" class="blade"/></g>'
+       +Cc(1411,540,16,'smoke','style="fill:#fff;opacity:.6"'),'a3');
+  return {b:b,g:g};
+};
+
+/* 6 · TV room at dusk */
+SC[6]=function(){
+  var b='',g='';
+  b+=R(676,376,650,324,'rm')+R(676,376,650,16,'wl2')+R(676,676,650,24,'fl')+R(664,364,14,336,'wl')+R(1324,364,14,336,'wl')+R(660,350,682,18,'rf');
+  b+=RR(704,430,120,160,6,'gl')+R(760,430,4,160,'wl2')+R(704,508,120,4,'wl2')+R(698,420,30,184,'fu2')+R(800,420,30,184,'fu2')+RR(868,420,70,90,4,'fu2')+RR(876,428,54,74,2,'rm2');
+  b+=RR(930,456,310,178,12,'dk')+RR(942,468,286,154,6,'scr');
+  b+=R(900,640,372,36,'fu')+R(900,640,372,6,'fu2')+RR(1010,622,120,18,5,'dk')+Cc(1024,631,3,'node');
+  b+=RR(722,600,172,52,12,'fu2')+RR(706,614,36,70,12,'fu2')+RR(880,614,36,70,12,'fu2')+RR(722,636,172,48,10,'fu2')+R(740,684,8,12,'dk')+R(870,684,8,12,'dk');
+  b+=R(1300,500,4,176,'dk')+PG('1280,500 1324,500 1314,460 1290,460','fu')+R(1250,650,40,26,'fu')+Cc(1270,640,12,'tr');
+  var cols=['#FF6B6B','#FFC857','#6BBAEF','#7BE495','#C792EA','#FF9F68','#5EEAD4','#F472B6'];
+  var tiles=function(row,cls,rad){var o='';for(var c=0;c<5;c++){o+=RR(943+c*58,476+row*48,52,40,rad,'lit','style="fill:'+cols[(row*3+c)%cols.length]+';opacity:1"')}return Gp(o,cls)};
+  g+=Gp(R(676,376,650,324,'rglow','style="fill:url(#tvg);opacity:1"'),'a1');
+  g+=tiles(0,'t1',4)+tiles(1,'t2',20)+tiles(2,'t3',4);
+  g+=Gp(Cc(956,486,4,'rcross')+Cc(1018,481,0.1,'rcross'),'t1');
+  g+=Gp('<g class="bob">'+RR(732,548,74,52,6,'dk')+R(738,554,62,40,'scr')+RR(742,558,18,12,3,'lit','style="fill:#6BBAEF;opacity:1"')+RR(764,558,18,12,3,'lit','style="fill:#FFC857;opacity:1"')+RR(742,574,18,12,3,'lit','style="fill:#7BE495;opacity:1"')+'</g>','a2');
+  g+=Gp(RR(1100,654,70,34,17,'dk')+R(1118,664,16,4,'ico')+R(1124,658,4,16,'ico')+Cc(1148,668,4,'node')+Cc(1158,676,4,'rcross'),'a3');
+  g+=stub(1000);
+  return {b:b,g:g};
+};
+
+/* 7 · smart home at night */
+SC[7]=function(){
+  var h=house(true),b=h.b,g=h.g;
+  [[880,540,'rg1'],[1135,540,'rg2'],[880,376,'rg3'],[1130,376,'rg4']].forEach(function(p){g+=Cc(p[0],p[1],11,'bulb '+p[2])});
+  var dev=function(x,y,w,hh,r,del){return '<g class="bob" style="animation-delay:'+del+'s">'+Cc(x+w/2,y+hh/2,Math.max(w,hh)*.9,'rglow','style="opacity:.9;fill:url(#tvg)"')+RR(x,y,w,hh,r,'dk')+RR(x+6,y+8,w-12,hh-16,r/2,'lit','style="fill:#6BBAEF;opacity:.95"')+R(x+12,y+18,w-24,4,'ico')+R(x+12,y+30,w-34,4,'ico')+'</g>'};
+  g+=Gp(dev(470,380,66,122,12,0)+dev(556,468,128,90,10,.9)+'<g class="bob" style="animation-delay:.4s">'+R(610,330,34,22,'dk')+RR(600,350,54,54,14,'dk')+RR(606,356,42,42,10,'lit','style="fill:#8FD0FF;opacity:.95"')+R(610,404,34,22,'dk')+'</g>','a1');
+  g+=Gp(RR(1184,584,26,34,7,'dk')+Cc(1197,600,5,'node')+rings(1197,600,16),'a2');
+  g+=stub(1000);
+  return {b:b,g:g};
+};
+
+/* 8 · combine: three strands become one cable and a gift */
+SC[8]=function(){
+  var b='',g='',d1='M380 520 C620 520 720 650 910 650',d2='M380 600 C640 600 740 650 910 650',d3='M380 680 C640 680 740 650 910 650';
+  g+=P(d1,'strand','style="stroke:#00C300"')+P(d2,'strand','style="stroke:#6BBAEF"')+P(d3,'strand','style="stroke:#fff"');
+  g+=P(d1,'nl-pulse')+P(d2,'nl-pulse','style="animation-delay:-1.2s"')+P(d3,'nl-pulse','style="animation-delay:-2.4s"');
+  g+=P('M910 650 H1050','cab','style="stroke-width:20"')+P('M910 650 H1050','nl-pulse');
+  b+=RR(1040,590,160,110,6,'gbox')+R(1112,590,16,110,'tn');
+  g+=Gp(RR(1030,558,180,36,6,'gbox2')+R(1112,558,16,36,'tn')+Cc(1100,544,16,'tn')+Cc(1140,544,16,'tn')+Cc(1120,548,9,'gbox2'),'lid');
+  var pop=function(x,y,inner,del){return '<g class="pop" style="transition-delay:'+del+'s"><g class="bob" style="animation-delay:'+del+'s">'+Cc(x,y,46,'ico')+inner+'</g></g>'};
+  g+=pop(990,410,'<polygon points="978,390 978,430 1012,410" fill="#00C300"/>',0)+pop(1120,350,'<text x="1120" y="368" font-size="52" text-anchor="middle" fill="#0A1A10" font-weight="800" font-family="sans-serif">€</text>',.25)+pop(1250,420,'<text x="1250" y="438" font-size="44" text-anchor="middle" fill="#0A1A10" font-weight="800" font-family="sans-serif">×2</text>',.5)+pop(1330,540,RR(1306,522,48,40,5,'gbox')+R(1326,522,8,40,'tn')+RR(1302,512,56,14,4,'gbox2'),.75);
+  g+=stub(1110);
+  return {b:b,g:g};
+};
+
+/* 9 · help at night: shop, van, chat, app */
+SC[9]=function(){
+  var b='',g='';
+  b+=R(700,520,260,180,'wl')+R(690,500,280,26,'dk');
+  for(var k=0;k<7;k++)b+=PG((700+k*40)+',526 '+(740+k*40)+',526 '+(734+k*40)+',562 '+(706+k*40)+',562',k%2?'awn2':'awn1');
+  b+=RR(720,572,130,100,6,'gl')+RR(870,576,72,124,4,'wl2')+Cc(930,640,4,'dk');
+  g+=Gp(RR(720,572,130,100,6,'lit')+RR(870,576,72,124,4,'lit'),'a3');
+  var van=RR(1040,590,170,100,8,'tn')+RR(1204,620,70,70,10,'tn')+R(1230,630,34,24,'gl')+Cc(1090,694,18,'dk')+Cc(1240,694,18,'dk');
+  b+=Gp(van,'van');
+  b+=Gp(R(1300,650,50,50,'fu')+R(1320,650,10,50,'fu2')+R(1350,664,40,36,'fu')+R(1310,606,44,44,'fu')+R(1328,606,8,44,'fu2'),'a1');
+  g+=Gp('<g class="bob">'+RR(1090,260,140,264,20,'dk')+RR(1100,276,120,232,10,'ico')+R(1100,276,120,34,'gbox')+[0,1,2,3].map(function(k){return R(1114,330+k*44,64,8,'ui')+RR(1186,324+k*44,28,18,9,'ui2')+Cc(k%2?1198:1204,333+k*44,6,'tn')}).join('')+'</g>','a2');
+  g+=Gp('<g class="bob" style="animation-delay:.3s">'+RR(740,350,170,58,20,'ico')+Cc(790,379,6,'dk')+Cc(825,379,6,'dk')+Cc(860,379,6,'dk')+PG('770,408 790,408 772,428','ico')+'</g><g class="bob" style="animation-delay:.9s">'+RR(840,276,140,50,20,'gbox')+R(860,296,84,6,'tn')+R(860,308,50,6,'tn')+'</g><g class="bob" style="animation-delay:1.4s">'+RR(650,430,110,44,18,'ico')+R(668,448,60,6,'ui')+'</g>','a3');
+  g+=stub(830);
+  return {b:b,g:g};
+};
+
+/* 10 · finale: the network at night */
+SC[10]=function(){
+  var b='',g='',r=rng(11),x=420,k=0;
+  while(x<1560){
+    var w=54+r()*60,h=50+r()*90,top=700-h;
+    b+=R(x,top,w,h,k%2?'wl2':'wl');
+    if(k%3===0)b+=PG((x-4)+','+top+' '+(x+w/2)+','+(top-30)+' '+(x+w+4)+','+top,'rf');
+    for(var a=0;a<Math.floor((h-24)/28);a++)for(var c=0;c<Math.max(1,Math.floor((w-10)/22));c++){var wx=x+8+c*22,wy=top+14+a*28;b+=R(wx,wy,12,16,'gl');if(r()>.28)g+=R(wx,wy,12,16,'lit')}
+    x+=w+10+r()*22;k++;
+  }
+  b+=mast(1120,300)+mast(520,230);
+  g+=rings(1120,396,20)+rings(520,486,16);
+  g+='<g><animateTransform attributeName="transform" type="rotate" from="0 1600 470" to="360 1600 470" dur="11s" repeatCount="indefinite"/><path d="M1600 470 L1600 404 M1600 470 L1543 503 M1600 470 L1657 503" class="blade"/></g>'+R(1596,470,8,230,'wl2');
+  return {b:b,g:g};
+};
+
+/* ============================================================ UI copy */
+var T={
+ en:{
+  logoAria:"KPN website (opens in a new tab)", logoErr:"The KPN logo could not be loaded (internet required).",
+  langAria:"Language", sources:"Sources", close:"Close", prev:"Previous chapter", next:"Next chapter", play:"Play", pause:"Pause", replayA:"Replay from the start",
+  spd:"Playback speed", chapters:"Chapters", allSvc:"All services", cntLbl:"services discovered", chap:"Chapter",
+  replay:"Replay the day", explore:"Explore all services", svcWord:"services",
+  idxT:"All KPN services", idxNote:"Every stop from the story, grouped by world. Select any stop for a short description and a link to kpn.com.",
+  focusAria:"Choose which part to emphasise", fAll:"All", fCons:"Consumer", fBiz:"Business",
+  bandC:"Consumer · home and on the go", bandB:"Business · freelancers, SMEs and enterprise", tagNet:"KPN network",
+  hint:"Select any stop to see what it is.",
+  disc:"This experience is generated entirely with Microsoft Copilot Cowork based on publicly available resources and for demonstration purposes only.",
+  online:"Online version - internet required for external assets",
+  viewOn:"View on ", consulted:"Consulted 15 November 2026"
+ },
+ nl:{
+  logoAria:"KPN-website (opent in een nieuw tabblad)", logoErr:"Het KPN-logo kon niet worden geladen (internet vereist).",
+  langAria:"Taal", sources:"Bronnen", close:"Sluiten", prev:"Vorig hoofdstuk", next:"Volgend hoofdstuk", play:"Afspelen", pause:"Pauzeren", replayA:"Opnieuw afspelen vanaf het begin",
+  spd:"Afspeelsnelheid", chapters:"Hoofdstukken", allSvc:"Alle diensten", cntLbl:"diensten ontdekt", chap:"Hoofdstuk",
+  replay:"Speel de dag opnieuw", explore:"Bekijk alle diensten", svcWord:"diensten",
+  idxT:"Alle KPN-diensten", idxNote:"Elke halte uit het verhaal, gegroepeerd per wereld. Kies een halte voor een korte beschrijving en een link naar kpn.com.",
+  focusAria:"Kies welk deel je wilt uitlichten", fAll:"Alles", fCons:"Consument", fBiz:"Zakelijk",
+  bandC:"Consument · thuis en onderweg", bandB:"Zakelijk · zzp, mkb en grootzakelijk", tagNet:"KPN-netwerk",
+  hint:"Kies een halte om te zien wat het is.",
+  disc:"Deze ervaring is volledig gegenereerd met Microsoft Copilot Cowork op basis van openbaar beschikbare bronnen en uitsluitend voor demonstratiedoeleinden.",
+  online:"Online versie - internet vereist voor externe bestanden",
+  viewOn:"Bekijk op ", consulted:"Geraadpleegd op 15 november 2026"
+ }
+};
+
+/* ============================================================ storyline: one day on the network
+   pil = [world, pillar index] whose stops appear in this chapter. Every stop is revealed in exactly one beat. */
+var CH=[
+ {time:'06:30',tone:'dawn',tt:'light',sky:['#27345F','#C86F8F','#FFC59A'],sun:[14,64,1,'#ffae63'],moon:[72,18,0],
+  title:['Eén dag.|Eén netwerk.','One day.|One network.'],
+  beats:[
+   {c:['06:30. Nederland wordt wakker. Het netwerk was dat al.','06:30. The Netherlands wakes up. The network already was.'],n:[],d:2.0},
+   {c:['KPN noemt zichzelf “het netwerk van Nederland”. Volg het een dag lang.','KPN calls itself “het netwerk van Nederland”. Follow it for one day.'],n:[],d:2.4}]},
+ {time:'07:00',tone:'day',tt:'dark',sky:['#6FB7EE','#B6E0F8','#FFEBC2'],sun:[24,44,1,'#ffd45a'],moon:[72,18,0],pil:['c',0],
+  title:['Het huis komt online','The house comes online'],
+  beats:[
+   {c:['Waar glasvezel ligt, komt het internet via de kabel binnen.','Where fibre is laid, the internet arrives by cable.'],n:['fiber']},
+   {c:['SuperWifi vult elke kamer, SuperVeilig past op.','SuperWifi fills every room, SuperVeilig stands guard.'],n:['wifi','safe']},
+   {c:['Alleen internet, met tv of alles-in-1: jij kiest.','Internet only, with TV or all-in-1: you choose.'],n:['only','tv','all','phone','mail']}]},
+ {time:'08:15',tone:'day',tt:'dark',sky:['#62B0EC','#B0DCF6','#E8F4F8'],sun:[34,32,1,'#ffd45a'],moon:[72,18,0],pil:['c',2],
+  title:['Onderweg','On the move'],
+  beats:[
+   {c:['Op de fiets of in de trein: de telefoon gaat mee.','By bike or by train: the phone comes along.'],n:['sim','phone','unl','data']},
+   {c:['E-sim in je toestel, een eigen sim voor kids en tieners.','An e-SIM in the phone, a SIM of their own for kids and teens.'],n:['esim','kids']},
+   {c:['Buiten de EU houdt SuperUnlimited+ je online; MB’s deel je thuis.','Outside the EU SuperUnlimited+ keeps you online; share MB at home.'],n:['abroad','share']},
+   {c:['Connect-test 2026: 988/1000 (bron: Simyo). Toestel verzekerd.','Connect test 2026: 988/1000 (source: Simyo). Phone insured.'],n:['net','insure']}]},
+ {time:'09:30',tone:'day',tt:'dark',sky:['#4BA3EA','#A8D8F6','#DDF0F8'],sun:[46,22,1,'#ffd45a'],moon:[72,18,0],pil:['b',0],
+  title:['Een eigen zaak','A business of one'],
+  beats:[
+   {c:['Eén ondernemer, één abonnement voor internet, mobiel en meer.','One entrepreneur, one subscription for internet, mobile and more.'],n:['all','m','sim']},
+   {c:['Internet met SuperWifi, tv en vaste telefonie voor de zaak.','Internet with SuperWifi, TV and landline telephony for the business.'],n:['net','tv','tel']},
+   {c:['Meer combineren, meer voordeel, met 24/7 zakelijke service.','Combine more, benefit more, with 24/7 business service.'],n:['combi','svc']}]},
+ {time:'12:00',tone:'day',tt:'dark',sky:['#3C98E6','#9ED3F4','#D6EEF8'],sun:[58,16,1,'#ffd45a'],moon:[72,18,0],pil:['b',1],
+  title:['Het team groeit','The team grows'],
+  beats:[
+   {c:['Meer collega’s, tweede vestiging: KPN EEN MKB, tot 650 medewerkers.','More colleagues, a second site: KPN EEN MKB, up to 650 employees.'],n:['m','sim','net']},
+   {c:['Bel met een vast nummer vanaf je mobiel; koppel software aan de centrale.','Call with a landline number from mobile; link software to the phone system.'],n:['tel','tv','all']},
+   {c:['Microsoft 365 als werkplek, met advies en bestellen.','Microsoft 365 as the workplace, with advice and ordering.'],n:['m365','adv']}]},
+ {time:'15:00',tone:'day',tt:'dark',sky:['#4F9FE0','#A9CFEF','#F3E3C4'],sun:[76,28,1,'#ffd45a'],moon:[72,18,0],pil:['b',2],
+  title:['Groot denken','Thinking big'],
+  beats:[
+   {c:['Vanaf 650 medewerkers: netwerk en communicatie op maat.','From 650 employees up: tailor-made network and communications.'],n:['netw','comm']},
+   {c:['Cloud en werkplek, data en security.','Cloud and workplace, data and security.'],n:['cloud','data','sec']},
+   {c:['Sensoren, system integration en brancheoplossingen.','Sensors, system integration and industry solutions.'],n:['iot','si','ind']}]},
+ {time:'18:30',tone:'dusk',tt:'light',sky:['#2A2766','#B5476F','#F6A35C'],sun:[90,58,1,'#ff8a4a'],moon:[72,18,0],pil:['c',1],
+  title:['De tv gaat aan','The TV goes on'],
+  beats:[
+   {c:['Live tv en streaming in één overzicht: 65+ zenders, 7 dagen terug.','Live TV and streaming in one overview: 65+ channels, 7 days back.'],n:['tvplus','stream']},
+   {c:['De Soundbox is ontvanger én speaker; de app volgt je naar je tablet.','The Soundbox is receiver and speaker; the app follows you to your tablet.'],n:['box','app']},
+   {c:['Pakketten aan en uit: Netflix, Videoland, ESPN Compleet, en gaming.','Packages on and off: Netflix, Videoland, ESPN Compleet, and gaming.'],n:['plus','partners','gaming']}]},
+ {time:'20:30',tone:'night',tt:'light',sky:['#0A1230','#17295A','#2D3F73'],sun:[96,86,0,'#ffd45a'],moon:[78,16,1],pil:['c',3],
+  title:['Het huis wordt slim','The home gets smart'],
+  beats:[
+   {c:['Nieuwe telefoon, tablet of smartwatch: Apple, Samsung of Google.','A new phone, tablet or smartwatch: Apple, Samsung or Google.'],n:['phones','tablets','watches']},
+   {c:['Accessoires en smart home, onder meer Sonos en Philips Hue.','Accessories and smart home, including Sonos and Philips Hue.'],n:['acc','home']}]},
+ {time:'21:30',tone:'night',tt:'light',sky:['#070E27','#112251','#22386A'],sun:[96,86,0,'#ffd45a'],moon:[72,14,1],pil:['c',5],
+  title:['Alles bij elkaar','Everything together'],
+  beats:[
+   {c:['Internet en mobiel samen? Elke maand een streamingdienst cadeau.','Internet and mobile together? A streaming service as a monthly gift.'],n:['gift']},
+   {c:['Combivoordeel: korting op mobiel, dubbele data, Pluspakket bij tv.','Combivoordeel: mobile discount, double data, a Plus package with TV.'],n:['disc','dbl','pp']}]},
+ {time:'22:30',tone:'night',tt:'light',sky:['#060C22','#0F1E48','#1C3260'],sun:[96,86,0,'#ffd45a'],moon:[66,13,1],pil:['c',4],
+  title:['Er is altijd hulp','Help is always there'],
+  beats:[
+   {c:['Overstappen of verhuizen? KPN regelt het; aansluiten doe je met hulp.','Switching or moving? KPN arranges it; you connect with guided help.'],n:['switch','move','inst']},
+   {c:['Abonnement, facturen en extra’s beheer je in de MijnKPN-app.','Manage subscription, invoices and extras in the MijnKPN app.'],n:['my','bills']},
+   {c:['Chat, winkel of expert: zeven dagen per week staat er iemand klaar.','Chat, store or expert: someone is there seven days a week.'],n:['chat','shops','help']}]},
+ {time:'23:00',tone:'deep',tt:'light',sky:['#030816','#0A1632','#12284A'],sun:[96,86,0,'#ffd45a'],moon:[60,12,1],fin:true,
+  title:['Eén netwerk.|Alle diensten.','One network.|Every service.'],
+  beats:[
+   {c:['De lichten gaan uit, het netwerk niet: {p} werelden, {n} diensten.','The lights go out, the network stays on: {p} worlds, {n} services.'],n:[]},
+   {c:['Kies een wereld om alle diensten te zien.','Pick a world to see all its services.'],n:[]}]}
+];
+var CHAPLACE={}; // filled below
+var PIL={c:CONSUMER,b:BUSINESS};
+var TOTAL=0,NPIL=CONSUMER.length+BUSINESS.length;
+CONSUMER.concat(BUSINESS).forEach(function(p){TOTAL+=p.st.length});
+var PAN=1.1;
+CH.forEach(function(c,i){
+  c.i=i; var cum=0; c.starts=[];c.durs=[];
+  c.beats.forEach(function(b){
+    var len=Math.max(b.c[0].length,b.c[1].length);
+    var d=b.d||Math.max(1.9,0.3+len/34,0.9+0.22*b.n.length);
+    c.starts.push(cum);c.durs.push(d);cum+=d;
+  });
+  c.end=cum+0.25;
+  if(c.fin)c.end=1e9;
+});
+
+/* tone palettes for the illustrated scenes */
+var PAL={
+ dawn:{hill1:'#BDA9BC',hill2:'#A2A0B8',grass:'#86A675',grass2:'#6E9361',rd:'#B2A9B3',wl:'#EBD7C8',wl2:'#CFB5A6',rf:'#B54F47',rm:'#FFE3C2',rm2:'#F7D6B2',fl:'#B48560',fu:'#8A674A',fu2:'#7A7FA6',gl:'#E8C9D0',tr:'#5E8F61',tk:'#6B4A32',mt:'#C9C3CE',tn:'#EAE3EA',dk:'#2E3040',lit:.75,star:.35,cloud:.65},
+ day:{hill1:'#9FCBB4',hill2:'#7DB596',grass:'#74B86C',grass2:'#5FA45E',rd:'#B6BDC3',wl:'#F4E7D3',wl2:'#DCC9AC',rf:'#C9573E',rm:'#FFF4DE',rm2:'#F8E8CB',fl:'#BC8F62',fu:'#8F6D4C',fu2:'#5E82A8',gl:'#BDE3F6',tr:'#4F9B58',tk:'#6B4A32',mt:'#CBD3D9',tn:'#EDF0F2',dk:'#2B3A33',lit:.2,star:0,cloud:.95},
+ dusk:{hill1:'#6C5A88',hill2:'#56467A',grass:'#4A7557',grass2:'#3E6349',rd:'#7D7B92',wl:'#D6B5A0',wl2:'#B58F82',rf:'#8C3A47',rm:'#FFD9A0',rm2:'#F4C58B',fl:'#9A6F52',fu:'#6E4F3C',fu2:'#5A5F90',gl:'#E3A9A8',tr:'#3F6F54',tk:'#4B3428',mt:'#A9A4BC',tn:'#CFC8DA',dk:'#241F3A',lit:.95,star:.5,cloud:.45},
+ night:{hill1:'#1B294B',hill2:'#142143',grass:'#183533',grass2:'#122B2A',rd:'#27304A',wl:'#394468',wl2:'#2B3556',rf:'#37294A',rm:'#2C3254',rm2:'#272D4E',fl:'#3A3A58',fu:'#40364A',fu2:'#2E3A66',gl:'#26355E',tr:'#1F4A47',tk:'#2A2230',mt:'#5A6688',tn:'#8C98B8',dk:'#0E1530',lit:1,star:1,cloud:.08},
+ deep:{hill1:'#121C38',hill2:'#0E1630',grass:'#112826',grass2:'#0C201F',rd:'#1C2438',wl:'#2B3452',wl2:'#202945',rf:'#2A2038',rm:'#222844',rm2:'#1E2440',fl:'#2C2C48',fu:'#30283A',fu2:'#222C54',gl:'#1B284C',tr:'#173A38',tk:'#1D1822',mt:'#46506E',tn:'#6C7898',dk:'#080D22',lit:1,star:1,cloud:.05}
+};
+
+/* ============================================================ DOM refs */
+var stage=$('#stage'),sky=$('#sky'),starsEl=$('#stars'),sunEl=$('#sun'),moonEl=$('#moon'),cloudsEl=$('#clouds');
+var svgB=$('#wb'),svgG=$('#wg'),links=$('#links'),nodesEl=$('#nodes'),fin=$('#fin'),finLines=$('#finLines'),finCore=$('#finCore'),bubsEl=$('#bubs');
+var capEl=$('#cap'),tip=$('#tip');
+
+/* ============================================================ build the world */
+function hillY(x,base,a1,a2,f1,f2,ph){return base-(a1*Math.sin(x*f1+ph)+a2*Math.sin(x*f2+ph*2.1)+(a1+a2))}
+function hillPath(x0,x1,base,a1,a2,f1,f2,ph,cls){var d='M'+x0+' 900 ';for(var x=x0;x<=x1;x+=40)d+='L'+x+' '+hillY(x,base,a1,a2,f1,f2,ph).toFixed(1)+' ';return P(d+'L'+x1+' 900Z',cls)}
+function windmill(x,y,s){var yc=y-72*s;return PG((x-14*s)+','+y+' '+(x-8*s)+','+(y-70*s)+' '+(x+8*s)+','+(y-70*s)+' '+(x+14*s)+','+y,'hf2')+Cc(x,yc,8*s,'hf2')+'<g><animateTransform attributeName="transform" type="rotate" from="0 '+x+' '+yc+'" to="360 '+x+' '+yc+'" dur="40s" repeatCount="indefinite"/>'+R(x-3*s,yc-62*s,6*s,62*s,'hf2')+R(x-3*s,yc,6*s,62*s,'hf2')+R(x-62*s,yc-3*s,62*s,6*s,'hf2')+R(x,yc-3*s,62*s,6*s,'hf2')+'</g>'}
+function buildWorld(){
+  var r=rng(5),far='',mid='',near='',glow='',i;
+  far+=hillPath(-600,6600,600,50,24,.0042,.011,1.1,'hf1');
+  for(var wx=260;wx<6400;wx+=1250)far+=windmill(wx,hillY(wx,600,50,24,.0042,.011,1.1)+6,.85);
+  far+=hillPath(-600,6600,650,34,16,.006,.017,2.3,'hf2');
+  for(var x=-500;x<11800;x+=70+r()*80){var s=.45+r()*.5;mid+=R(x-4*s,700-48*s,8*s,48*s,'tk')+Cc(x,700-66*s,30*s,'tr')+Cc(x-20*s,700-50*s,18*s,'tr')+Cc(x+20*s,700-50*s,18*s,'tr');}
+  near+=R(-800,700,19600,900,'gr')+R(-800,700,19600,14,'gr2')+R(-800,712,19600,38,'rd')+P('M-800 731 H18800','mark')+R(-800,750,19600,10,'gr2');
+  glow+=P('M-600 790 H18400','nl-glow')+P('M-600 790 H18400','nl-base')+P('M-600 790 H18400','nl-pulse')+P('M-600 790 H18400','nl-pulse','style="animation-delay:-2.1s"');
+  for(i=0;i<CH.length;i++){
+    var s2=SC[i]();
+    near+='<g class="sc" id="scb'+i+'" transform="translate('+(i*1600)+',0)">'+s2.b+'</g>';
+    glow+='<g class="sc" id="scg'+i+'" transform="translate('+(i*1600)+',0)">'+s2.g+'</g>';
+  }
+  $('#wbFar').innerHTML=far;$('#wbMid').innerHTML=mid;$('#wbNear').innerHTML=near;$('#wgNear').innerHTML=glow;
+  /* stars */
+  var q=rng(21),st='';for(i=0;i<90;i++)st+='<circle cx="'+(q()*100).toFixed(2)+'%" cy="'+(q()*100).toFixed(2)+'%" r="'+(0.6+q()*1.4).toFixed(1)+'" fill="#fff" opacity="'+(0.4+q()*.6).toFixed(2)+'"/>';
+  starsEl.innerHTML=st;
+  /* clouds */
+  var cl='';[[8,150,95,-20],[18,110,120,-70],[30,210,140,-40],[12,170,110,-95],[24,90,160,-10]].forEach(function(c){cl+='<div class="cloud" style="top:'+c[0]+'%;transform:scale('+(c[1]/190).toFixed(2)+');animation-duration:'+c[2]+'s;animation-delay:'+c[3]+'s"></div>'});
+  cloudsEl.innerHTML=cl;
+}
+var vb=[0,0,1600,900],portrait=false;
+function setVB(){
+  var W=stage.clientWidth,H=stage.clientHeight;portrait=W/H<0.95;
+  vb=portrait?[600,-373,800,1731]:[0,0,1600,900];
+  var s=vb.join(' ');svgB.setAttribute('viewBox',s);svgG.setAttribute('viewBox',s);
+}
+function toScreen(X,Y){var W=stage.clientWidth,H=stage.clientHeight,s=Math.max(W/vb[2],H/vb[3]);return {x:(X-(vb[0]+vb[2]/2))*s+W/2,y:(Y-(vb[1]+vb[3]/2))*s+H/2}}
+function setCam(i,instant){
+  var cam=i*1600;
+  [['wbFar',.22],['wbMid',.55],['wbNear',1],['wgNear',1]].forEach(function(p){var el=$('#'+p[0]);
+    if(instant){el.style.transition='none'}
+    el.style.transform='translateX('+(-cam*p[1])+'px)';
+    if(instant){void el.getBoundingClientRect();el.style.transition=''}});
+}
+
+/* ============================================================ engine */
+var st={ci:-1,t:0,beat:-1,speed:3.5,playing:true,seen:{},holdTip:false,holdHover:false,overlay:0};
+var cur={items:[],set:null,g:null};
+function held(){return st.holdTip||st.holdHover||st.overlay>0}
+function tpl(s){return s.replace('{n}',TOTAL).replace('{p}',NPIL)}
+function pad2(n){return (n<10?'0':'')+n}
+function seenCount(){var n=0;for(var k in st.seen)n++;return n}
+function lbl(a){return a[lang==='nl'?0:1]}
+
+function applyScene(c,instant){
+  var p=PAL[c.tone],k;
+  if(instant)stage.classList.add('noanim');
+  for(k in p){if(k==='lit'||k==='star'||k==='cloud')continue;stage.style.setProperty('--'+k,p[k])}
+  stage.style.setProperty('--lit',p.lit);starsEl.style.opacity=p.star;cloudsEl.style.opacity=p.cloud;
+  sky.style.setProperty('--s1',c.sky[0]);sky.style.setProperty('--s2',c.sky[1]);sky.style.setProperty('--s3',c.sky[2]);
+  stage.setAttribute('data-tt',c.tt);
+  sunEl.style.left=c.sun[0]+'%';sunEl.style.top=c.sun[1]+'%';sunEl.style.opacity=c.sun[2];sunEl.style.setProperty('--sunc',c.sun[3]);
+  moonEl.style.left=c.moon[0]+'%';moonEl.style.top=c.moon[1]+'%';moonEl.style.opacity=c.moon[2];
+  if(instant){void stage.offsetWidth;stage.classList.remove('noanim')}
+}
+function beatClass(i,k){ // cumulative s1..s4
+  ['scb','scg'].forEach(function(p){var g=$('#'+p+i);if(!g)return;g.setAttribute('class','sc');for(var j=1;j<=k;j++)g.classList.add('s'+j)});
+}
+function fxSwap(el,txt){el.textContent=txt;el.classList.remove('fx-in');void el.offsetWidth;el.classList.add('fx-in')}
+function showCaption(){
+  var c=CH[st.ci];if(!c)return;
+  $('#clk').textContent=c.time;
+  $('#cno').textContent=T[lang].chap+' '+(st.ci+1)+' / '+CH.length;
+  $('#ctitle').innerHTML=esc(lbl(c.title)).replace('|','<br>');
+  var b=Math.max(0,st.beat);
+  $('#ctext').textContent=st.beat<0?'':tpl(lbl(c.beats[b].c));
+}
+
+function buildNodes(c){
+  /* retire previous set */
+  if(cur.set){var old=cur.set,og=cur.g;old.classList.add('out');og.classList.add('out');setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old);if(og.parentNode)og.parentNode.removeChild(og)},Math.max(300,900/st.speed)|0)}
+  cur={items:[],set:document.createElement('div'),g:document.createElementNS('http://www.w3.org/2000/svg','g')};
+  cur.set.className='nset';cur.g.setAttribute('class','nset');nodesEl.appendChild(cur.set);links.appendChild(cur.g);
+  if(!c.pil)return;
+  var P_=PIL[c.pil[0]][c.pil[1]];
+  P_.st.forEach(function(s,si){
+    var b=document.createElement('button');b.type='button';b.className='chip';
+    b.dataset.w=c.pil[0]==='c'?'c':'b';b.dataset.p=c.pil[1];b.dataset.s=si;b.dataset.id=s[0];
+    b.innerHTML='<i></i><span></span>';b.querySelector('span').textContent=s[lang==='nl'?1:2];
+    cur.set.appendChild(b);
+    var ln=document.createElementNS('http://www.w3.org/2000/svg','path');ln.setAttribute('class','lead');cur.g.appendChild(ln);
+    cur.items.push({id:s[0],si:si,chip:b,line:ln,key:c.i+':'+s[0]});
+  });
+}
+function relabel(){cur.items.forEach(function(it){var c=CH[st.ci],s=PIL[c.pil[0]][c.pil[1]].st[it.si];it.chip.querySelector('span').textContent=s[lang==='nl'?1:2]})}
+function capRect(){var a=capEl.getBoundingClientRect(),s=stage.getBoundingClientRect();return {l:a.left-s.left,r:a.right-s.left,t:a.top-s.top,b:a.bottom-s.top}}
+function measureUI(){stage.style.setProperty('--fh',$('#foot').offsetHeight+'px');stage.style.setProperty('--hh',$('.hud').offsetHeight+'px')}
+function layoutNodes(){
+  measureUI();
+  var W=stage.clientWidth,H=stage.clientHeight,c=CH[st.ci],items=cur.items,n=items.length;
+  nodesEl.classList.toggle('portrait',portrait);
+  links.setAttribute('viewBox','0 0 '+W+' '+H);
+  if(!n||!c)return;
+  if(portrait){items.forEach(function(it){it.chip.classList.remove('flip');it.chip.style.removeProperty('--x');it.chip.style.removeProperty('--y');it.line.setAttribute('d','')});return}
+  var f=toScreen(1000,520),rx=Math.min(.27*W,430),ry=.34*H,step=n>1?Math.min(34,300/(n-1)):0,a0=-72,cr=capRect(),boxes=[];
+  items.forEach(function(it,k){
+    var a=(n===1?-20:(a0+k*step))*Math.PI/180,ring=(k%2)?.82:1,px=f.x+rx*ring*Math.cos(a),py=f.y+ry*ring*Math.sin(a),flip=Math.cos(a)<-.3;
+    it.chip.classList.toggle('flip',flip);
+    var w=it.chip.offsetWidth,h=it.chip.offsetHeight;
+    boxes.push({it:it,a:a,flip:flip,w:w,h:h,x:flip?px-w+16:px-16,y:py-h/2});
+  });
+  var top=$('.hud').offsetHeight+8,bot=H-$('#foot').offsetHeight-84;
+  for(var iter=0;iter<80;iter++){
+    var moved=false,i,j;
+    for(i=0;i<boxes.length;i++)for(j=i+1;j<boxes.length;j++){
+      var A=boxes[i],B=boxes[j],ox=Math.min(A.x+A.w,B.x+B.w)-Math.max(A.x,B.x)+8,oy=Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y,B.y)+6;
+      if(ox>0&&oy>0){var dy=oy/2+1;if(A.y<=B.y){A.y-=dy;B.y+=dy}else{A.y+=dy;B.y-=dy}moved=true}
+    }
+    boxes.forEach(function(B){
+      if(B.x<cr.r+14&&B.x+B.w>cr.l&&B.y<cr.b+10&&B.y+B.h>cr.t){B.y=cr.b+12;moved=true}
+      B.y=Math.max(top,Math.min(bot-B.h,B.y));B.x=Math.max(12,Math.min(W-12-B.w,B.x));
+    });
+    if(!moved)break;
+  }
+  boxes.forEach(function(B){
+    var it=B.it;
+    it.chip.style.setProperty('--x',B.x.toFixed(1)+'px');it.chip.style.setProperty('--y',B.y.toFixed(1)+'px');
+    var dx=B.flip?B.x+B.w-16:B.x+16,dy=B.y+B.h/2,sx=f.x+(dx-f.x)*.62,sy=f.y+(dy-f.y)*.62;
+    it.line.setAttribute('d','M'+sx.toFixed(1)+' '+sy.toFixed(1)+' L'+dx.toFixed(1)+' '+dy.toFixed(1));
+    it.line.style.setProperty('--l',(it.line.getTotalLength()+2).toFixed(1));
+  });
+}
+function reveal(ids,instant){
+  ids.forEach(function(id,j){
+    var it=null;cur.items.forEach(function(x){if(x.id===id)it=x});if(!it)return;
+    var d=instant?0:j*.2/st.speed;it.chip.style.transitionDelay=d+'s';it.line.style.transitionDelay=d+'s';
+    it.chip.classList.add('in');it.line.classList.add('in');st.seen[it.key]=1;
+  });
+  updateCount();
+}
+function showBeat(k,instant){
+  var c=CH[st.ci];st.beat=k;
+  showCaption();
+  var ct=$('#ctext');if(!instant){ct.classList.remove('fx-in');void ct.offsetWidth;ct.classList.add('fx-in')}
+  beatClass(st.ci,k+1);
+  reveal(c.beats[k].n,instant);
+  if(c.fin&&k>=1)fin.classList.add('on');
+  if(c.fin&&k>=0)stage.classList.add('finale');
+}
+function enter(i,complete){
+  var c=CH[i],prev=st.ci;
+  st.holdHover=false;closeTip(false);
+  st.ci=i;st.beat=-1;
+  if(prev>=0&&prev!==i){beatClass(prev,0)}
+  beatClass(i,0);
+  fin.classList.remove('on');stage.classList.toggle('finale',false);
+  var jump=prev<0||Math.abs(prev-i)>1||reduce;
+  applyScene(c,prev<0||reduce);
+  setCam(i,prev<0||reduce);
+  buildNodes(c);
+  setVB();layoutNodes();layoutFinale();
+  st.t=complete?c.end-0.001:(i===0?-.6:-PAN);
+  if(i===0&&!complete)st.t=-.6;
+  var ttl=$('#ctitle');ttl.classList.remove('fx-in');void ttl.offsetWidth;ttl.classList.add('fx-in');
+  showCaption();
+  if(complete){for(var k=0;k<c.beats.length;k++)showBeat(k,true);if(c.fin){fin.classList.add('on')}}
+  updateProgress();updateCount();setPlayUI();
+}
+function updateCount(){$('#cnt').textContent=seenCount()+' / '+TOTAL+' '+T[lang].cntLbl}
+function updateProgress(){
+  $$('#ticks .tick').forEach(function(t,k){t.classList.toggle('done',k<st.ci);t.classList.toggle('cur',k===st.ci);var b=t.querySelector('b');if(k!==st.ci)b.style.width='';t.setAttribute('aria-current',k===st.ci?'step':'false')});
+}
+function setPlayUI(){
+  var ico=$('#playIco'),atEnd=st.ci===CH.length-1&&!st.playing&&st.beat>=CH[st.ci].beats.length-1;
+  ico.innerHTML=st.playing?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':(atEnd?'<path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>':'<path d="M7 4l13 8L7 20z"/>');
+  $('#playBtn').setAttribute('aria-label',st.playing?T[lang].pause:(atEnd?T[lang].replayA:T[lang].play));
+  stage.classList.toggle('paused',!st.playing||held());
+  setSMIL();
+}
+function setSMIL(){var p=!st.playing||held()||reduce;[svgB,svgG].forEach(function(s){try{p?s.pauseAnimations():s.unpauseAnimations()}catch(e){}})}
+function setSpeed(v){st.speed=v;stage.style.setProperty('--k',(1/v).toFixed(3));var b=$('#spdBtn');b.textContent=v+'×';b.setAttribute('aria-label',T[lang].spd+': '+v+'×')}
+var last=0;
+function tick(ts){
+  requestAnimationFrame(tick);
+  var dt=Math.min(.1,(ts-last)/1000);last=ts;
+  var paused=!st.playing||held();stage.classList.toggle('paused',paused);
+  if(paused||st.ci<0)return;
+  var c=CH[st.ci];st.t+=dt*st.speed;
+  while(st.beat+1<c.beats.length&&st.t>=c.starts[st.beat+1])showBeat(st.beat+1);
+  var fill=$$('#ticks .tick')[st.ci];
+  if(fill){fill.querySelector('b').style.width=Math.max(0,Math.min(100,st.t/Math.min(c.end,c.starts[c.starts.length-1]+c.durs[c.durs.length-1])*100))+'%'}
+  if(st.t>=c.end){if(st.ci<CH.length-1)enter(st.ci+1)}
+  if(c.fin&&st.beat>=c.beats.length-1&&st.playing){st.playing=false;setPlayUI()}
+}
+function togglePlay(){
+  var atEnd=st.ci===CH.length-1&&!st.playing&&st.beat>=CH[st.ci].beats.length-1;
+  if(atEnd){st.playing=true;enter(0);return}
+  st.playing=!st.playing;setPlayUI();
+}
+function go(i){i=Math.max(0,Math.min(CH.length-1,i));enter(i,!st.playing)}
+
+/* ============================================================ finale */
+function buildFinale(){
+  var all=[];CONSUMER.forEach(function(p,i){all.push({w:'c',p:i,P:p})});BUSINESS.forEach(function(p,i){all.push({w:'b',p:i,P:p})});
+  bubsEl.innerHTML='';
+  all.forEach(function(a){
+    var b=document.createElement('button');b.type='button';b.className='bub';b.dataset.w=a.w;b.dataset.p=a.p;
+    b.innerHTML='<b></b><span></span>';bubsEl.appendChild(b);
+  });
+  relabelFinale();
+}
+function relabelFinale(){
+  $$('.bub',bubsEl).forEach(function(b){var P_=PIL[b.dataset.w][b.dataset.p];b.querySelector('b').textContent=P_.t[lang==='nl'?0:1];b.querySelector('span').textContent=P_.st.length+' '+T[lang].svcWord});
+}
+function layoutFinale(){
+  var W=stage.clientWidth,H=stage.clientHeight,bs=$$('.bub',bubsEl),n=bs.length;
+  fin.classList.toggle('portrait',portrait);
+  if(portrait){bs.forEach(function(b){b.style.left='';b.style.top=''});finLines.innerHTML='';return}
+  var cx=.64*W,cy=.46*H,rx=Math.min(.22*W,340),ry=.27*H,html='';
+  finCore.style.left=cx+'px';finCore.style.top=cy+'px';
+  finLines.setAttribute('viewBox','0 0 '+W+' '+H);
+  bs.forEach(function(b,k){
+    var a=(-90+k*(360/n))*Math.PI/180,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    b.style.left=x.toFixed(1)+'px';b.style.top=y.toFixed(1)+'px';b.style.transitionDelay=((.15+k*.09)/st.speed)+'s';
+    html+='<line class="fl" x1="'+cx.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'"/>';
+  });
+  finLines.innerHTML=html;
+}
+
+/* ============================================================ tooltip */
+var hideT=0,tcur=null;
+function dataOf(b){var P_=PIL[b.dataset.w][b.dataset.p];return {P:P_,S:P_.st[b.dataset.s]}}
+function place(b){
+  if(window.matchMedia('(max-width:760px)').matches){tip.style.left='';tip.style.top='';return}
+  var r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=r.right+12,y=r.top+r.height/2-h/2;
+  if(x+w>window.innerWidth-12)x=r.left-w-12;
+  if(x<12)x=Math.max(12,Math.min(r.left,window.innerWidth-w-12));
+  y=Math.max(12,Math.min(y,window.innerHeight-h-12));tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function openTip(b,pin,keepFocus){
+  clearTimeout(hideT);
+  if(tcur&&tcur!==b){tcur.setAttribute('aria-expanded','false');tcur.removeAttribute('aria-describedby')}
+  tcur=b;st.holdTip=!!pin;
+  var d=dataOf(b),n=lang==='nl'?1:2,de=lang==='nl'?3:4;
+  $('#tipT').textContent=d.S[n];$('#tipD').textContent=d.S[de];
+  var L=$('#tipL');L.href=d.P.u;L.textContent=T[lang].viewOn+d.P.u.replace('https://www.','').replace(/\/$/,'')+' ↗';
+  $('#tipX').setAttribute('aria-label',T[lang].close);
+  tip.classList.toggle('pinned',!!pin);tip.hidden=false;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tipD');place(b);
+  if(pin&&!keepFocus){try{L.focus({preventScroll:true})}catch(e){}}
+  setPlayUI();
+}
+function closeTip(refocus){
+  clearTimeout(hideT);
+  var b=tcur;
+  if(b){b.setAttribute('aria-expanded','false');b.removeAttribute('aria-describedby')}
+  tcur=null;st.holdTip=false;tip.hidden=true;tip.classList.remove('pinned');
+  if(b&&refocus){try{b.focus({preventScroll:true})}catch(e){}}
+  setPlayUI();
+}
+function softClose(){clearTimeout(hideT);hideT=setTimeout(function(){if(!st.holdTip)closeTip(false)},240)}
+function wireStops(root,hoverHold){
+  root.addEventListener('mouseover',function(e){var b=e.target.closest('.chip,.st');if(!b)return;if(hoverHold)st.holdHover=true;if(!st.holdTip)openTip(b,false)});
+  root.addEventListener('mouseout',function(e){var b=e.target.closest('.chip,.st');if(!b)return;if(hoverHold&&!(e.relatedTarget&&tip.contains(e.relatedTarget))){st.holdHover=false}if(!st.holdTip)softClose()});
+  root.addEventListener('focusin',function(e){var b=e.target.closest('.chip,.st');if(b&&!st.holdTip)openTip(b,false)});
+  root.addEventListener('focusout',function(e){var b=e.target.closest('.chip,.st');if(b&&!st.holdTip&&!tip.contains(e.relatedTarget))softClose()});
+  root.addEventListener('click',function(e){var b=e.target.closest('.chip,.st');if(!b)return;if(tcur===b&&st.holdTip)closeTip(false);else openTip(b,true)});
+}
+tip.addEventListener('mouseenter',function(){clearTimeout(hideT);st.holdHover=true});
+tip.addEventListener('mouseleave',function(){st.holdHover=false;if(!st.holdTip)softClose()});
+$('#tipX').addEventListener('click',function(){closeTip(true)});
+document.addEventListener('click',function(e){if(tcur&&!tip.contains(e.target)&&!e.target.closest('.chip,.st'))closeTip(false)});
+var raf2=0;function again(){if(!tcur||raf2)return;raf2=requestAnimationFrame(function(){raf2=0;if(tcur)place(tcur)})}
+window.addEventListener('scroll',again,true);
+
+/* ============================================================ all-services index */
+function pillarHtml(P_,pi,world){
+  var li=lang==='nl'?0:1,n=lang==='nl'?1:2,label=P_.u.replace('https://www.','').replace(/\/$/,'');
+  var h='<section class="pillar" data-w="'+world+'" data-p="'+pi+'"><div class="ph"><h3>'+esc(P_.t[li])+'</h3><p>'+esc(P_.s[li])+'</p><a href="'+P_.u+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a></div><ul class="track">';
+  P_.st.forEach(function(s,si){h+='<li><button type="button" class="st" aria-expanded="false" aria-controls="tip" data-w="'+world+'" data-p="'+pi+'" data-s="'+si+'">'+esc(s[n])+'</button></li>'});
+  return h+'</ul></section>';
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function renderIndex(){
+  $('#pC').innerHTML=CONSUMER.map(function(P_,i){return pillarHtml(P_,i,'c')}).join('');
+  $('#pB').innerHTML=BUSINESS.map(function(P_,i){return pillarHtml(P_,i,'b')}).join('');
+}
+var idxEl=$('#index'),idxFrom=null;
+function openIndex(w,p){
+  closeTip(false);idxEl.hidden=false;st.overlay++;$('#stage').inert=true;setPlayUI();
+  var target=w?$('#index .pillar[data-w="'+w+'"][data-p="'+p+'"]'):null;
+  idxEl.scrollTop=0;
+  if(target){setTimeout(function(){target.scrollIntoView({block:'start',behavior:'auto'});target.classList.add('flash');setTimeout(function(){target.classList.remove('flash')},1800)},60)}
+  idxFrom=document.activeElement;
+  setTimeout(function(){try{$('#idxX').focus({preventScroll:true})}catch(e){}},30);
+}
+function closeIndex(){
+  if(idxEl.hidden)return;closeTip(false);idxEl.hidden=true;st.overlay=Math.max(0,st.overlay-1);$('#stage').inert=false;setPlayUI();
+  try{($('#idxBtn')).focus({preventScroll:true})}catch(e){}
+}
+
+/* ============================================================ sources */
+function sourcesHtml(){
+  var nl=lang==='nl',L=function(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'},h='';
+  h+='<p><b>'+T[lang].disc+'</b></p>';
+  h+='<p>'+(nl?'Deze pagina is uitsluitend gebaseerd op openbaar beschikbare bronnen.':'This page is based only on publicly available resources.')+' <small>'+T[lang].consulted+'</small></p>';
+  h+='<h3>'+(nl?'Gebruikte bronnen':'Sources used')+'</h3><ul>';
+  h+='<li>'+L(H,'kpn.com')+' – '+(nl?'dienstenstructuur voor consumenten, Combivoordeel, toestellen, service, slogan':'consumer service structure, Combivoordeel, devices, service, slogan')+'</li>';
+  h+='<li>'+L(H+'internet','kpn.com/internet')+' – '+(nl?'internetdiensten, installatiehulp, veiligheid':'internet services, installation help, safety')+'</li>';
+  h+='<li>'+L(H+'televisie','kpn.com/televisie')+' – KPN TV+, '+(nl?'boxen, app, zenders':'boxes, app, channels')+'</li>';
+  h+='<li>'+L(H+'mobiel-shop','kpn.com/mobiel-shop')+' – '+(nl?'mobiele abonnementen, e-sim, buitenland, MB\'s delen':'mobile plans, e-SIM, abroad, sharing data')+'</li>';
+  h+='<li>'+L(H+'zakelijk','kpn.com/zakelijk')+' – Kleinzakelijk, KPN EEN MKB, '+(nl?'zakelijke service':'business service')+'</li>';
+  h+='<li>'+L(H+'zakelijk/grootzakelijk','kpn.com/zakelijk/grootzakelijk')+' – '+(nl?'ICT-oplossingen en brancheoplossingen':'ICT and industry solutions')+'</li>';
+  h+='<li>'+L(nl?'https://www.simyo.nl/netwerk':'https://www.simyo.nl/en/netwerk','simyo.nl')+' – '+(nl?'Connect-netwerktest 2026 (umlaut), 988 van 1000 punten; Simyo gebruikt het KPN-netwerk':'2026 Connect network test (umlaut), 988 out of 1,000 points; Simyo runs on the KPN network')+'</li>';
+  h+='</ul>';
+  h+='<h3>'+(nl?'Logo en merkelementen':'Logo and brand elements')+'</h3><ul>';
+  h+='<li>'+(nl?'Logo: het officiële bestand van ':'Logo: the official file from ')+L('https://static.kpn.com/ssi/svg/kpn-logo.svg','static.kpn.com')+(nl?', zoals beschreven op ':', as documented on ')+L('https://commons.wikimedia.org/wiki/File:KPN-logo-2023.svg','Wikimedia Commons')+(nl?'. Het wordt online geladen, dus internet is nodig. KPN blijft eigenaar van het merk.':'. It is loaded online, so internet is required. KPN remains the owner of the trademark.')+'</li>';
+  h+='<li>'+(nl?'Kleuren: groen en donkere tinten zijn benaderd op basis van openbare merkdirectories (bijv. ':'Colours: green and dark tones are approximated from public brand directories (e.g. ')+L('https://brandfetch.com/kpn.com','brandfetch.com')+(nl?'). Officiële KPN-huisstijlrichtlijnen zijn niet gevonden; volledige naleving is niet vastgesteld.':'). Official KPN brand guidelines were not found; full compliance is not established.')+'</li>';
+  h+='<li>'+(nl?'Lettertype: systeemfonts; het merklettertype van KPN is niet geverifieerd.':'Typeface: system fonts; KPN\'s brand typeface was not verified.')+'</li>';
+  h+='</ul>';
+  h+='<h3>'+(nl?'Illustratief en beperkingen':'Illustrative elements and limits')+'</h3><ul>';
+  h+='<li>'+(nl?'Het verhaal “een dag op het KPN-netwerk” is een illustratieve vertelling voor deze pagina, geen weergave van echte klanten of gebeurtenissen.':'The story “one day on the KPN network” is an illustrative narrative created for this page, not a depiction of real customers or events.')+'</li>';
+  h+='<li>'+(nl?'Alle scènes (huizen, trein, gebouwen, tv-kamer, winkel, bestelbus) zijn neutrale illustraties. Ze tonen geen KPN-producten, -winkels, -voertuigen of -personen. De netwerklijn onder de grond is symbolisch en geen echte netwerktopologie of dekkingskaart.':'All scenes (houses, train, buildings, TV room, store, van) are neutral illustrations. They do not show KPN products, stores, vehicles or people. The network line under the ground is symbolic, not the real network topology or a coverage map.')+'</li>';
+  h+='<li>'+(nl?'De teksten bij de haltes zijn samenvattingen in eigen woorden van openbare kpn.com-pagina\'s. Actuele aanbiedingen, prijzen, beschikbaarheid en voorwaarden staan op kpn.com.':'The texts at each stop are summaries in the author\'s own words of public kpn.com pages. Current offers, prices, availability and conditions are on kpn.com.')+'</li>';
+  h+='<li>'+(nl?'Er is geen officiële productfotografie of 3D-model gebruikt: er zijn in deze sessie geen geverifieerde officiële beeld-URL\'s gevonden.':'No official product photography or 3D model is used: no verified official image URLs were found in this session.')+'</li>';
+  h+='<li>'+(nl?'Niet opgenomen: bedrijfsinformatie over KPN (Over KPN, nieuws, investor relations, werken bij), omdat dit geen diensten zijn.':'Not included: corporate information about KPN (About KPN, news, investor relations, careers), as these are not services.')+'</li>';
+  h+='</ul>';
+  h+='<h3>'+(nl?'Externe afhankelijkheden':'External dependencies')+'</h3><ul><li>'+T[lang].online+': static.kpn.com (logo).</li></ul>';
+  return h;
+}
+
+/* ============================================================ text + language */
+function applyText(){
+  var t=T[lang];document.documentElement.lang=lang;
+  $$('[data-t]').forEach(function(el){var v=t[el.getAttribute('data-t')];if(v!=null)el.textContent=v});
+  $$('[data-t-aria]').forEach(function(el){var v=t[el.getAttribute('data-t-aria')];if(v!=null)el.setAttribute('aria-label',v)});
+  $$('.langg button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===lang?'true':'false')});
+  $('#srcBody').innerHTML=sourcesHtml();
+}
+function buildTicks(){
+  var h='';CH.forEach(function(c,i){h+='<button type="button" class="tick" data-i="'+i+'"><i><b></b></i></button>'});
+  $('#ticks').innerHTML=h;
+}
+function labelTicks(){$$('#ticks .tick').forEach(function(b,i){var tt=lbl(CH[i].title).replace('|',' '),s=T[lang].chap+' '+(i+1)+': '+tt;b.setAttribute('aria-label',s);b.title=CH[i].time+' · '+tt})}
+function setLang(l){
+  var open=tcur?[tcur.className,tcur.dataset.w,tcur.dataset.p,tcur.dataset.s]:null,pinned=st.holdTip;
+  lang=l;applyText();labelTicks();setSpeed(st.speed);renderIndex();relabel();relabelFinale();showCaption();updateCount();setPlayUI();layoutNodes();
+  if(open){var b=null;if(open[0].indexOf('chip')>=0)cur.items.forEach(function(it){if(it.chip.dataset.w===open[1]&&it.chip.dataset.p===open[2]&&it.chip.dataset.s===open[3])b=it.chip});else b=$('#index .st[data-w="'+open[1]+'"][data-p="'+open[2]+'"][data-s="'+open[3]+'"]');if(b)openTip(b,pinned,true);else closeTip(false)}
+}
+
+/* ============================================================ wiring */
+$$('.langg button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))})});
+$('#playBtn').addEventListener('click',togglePlay);
+$('#spdBtn').addEventListener('click',function(){var o=[1,2,3.5],i=o.indexOf(st.speed);setSpeed(o[(i+1)%o.length])});
+$('#prevBtn').addEventListener('click',function(){go(st.ci-1)});
+$('#nextBtn').addEventListener('click',function(){go(st.ci+1)});
+$('#ticks').addEventListener('click',function(e){var b=e.target.closest('.tick');if(b)go(+b.dataset.i)});
+$('#idxBtn').addEventListener('click',function(){openIndex()});
+$('#finIdx').addEventListener('click',function(){openIndex()});
+$('#replayBtn').addEventListener('click',function(){st.playing=true;enter(0)});
+bubsEl.addEventListener('click',function(e){var b=e.target.closest('.bub');if(b)openIndex(b.dataset.w,b.dataset.p)});
+$('#idxX').addEventListener('click',closeIndex);
+$$('#index .seg button').forEach(function(b){b.addEventListener('click',function(){
+  var f=b.getAttribute('data-f');$('#map').setAttribute('data-focus',f);
+  $$('#index .seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});closeTip(false);
+  if(f!=='all'){var w=$('#w-'+f);if(w)w.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+})});
+var dlg=$('#srcDlg');
+$('#srcBtn').addEventListener('click',function(){closeTip(false);st.overlay++;setPlayUI();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+function closeDlg(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+$('#srcX').addEventListener('click',closeDlg);
+dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg()});
+dlg.addEventListener('close',function(){st.overlay=Math.max(0,st.overlay-1);setPlayUI()});
+$('#dlBtn').addEventListener('click',function(){
+  var blob=new Blob([PRISTINE],{type:'text/html;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='kpn-story-experience.html';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+});
+wireStops(nodesEl,true);
+wireStops($('#map'),false);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(tcur){var p=st.holdTip;closeTip(p);return}if(!idxEl.hidden){closeIndex();return}return}
+  if(!idxEl.hidden||dlg.open)return;
+  var tg=e.target&&e.target.tagName;
+  if(e.key==='ArrowRight'){go(st.ci+1)}
+  else if(e.key==='ArrowLeft'){go(st.ci-1)}
+  else if((e.key===' '||e.key==='Spacebar')&&tg!=='BUTTON'&&tg!=='A'){e.preventDefault();togglePlay()}
+});
+var rsT=0;window.addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){setVB();layoutNodes();layoutFinale();if(tcur)place(tcur)},120)});
+document.addEventListener('visibilitychange',function(){last=performance.now()});
+
+/* ============================================================ start */
+applyScene(CH[0],true);buildWorld();buildTicks();buildFinale();
+st.playing=!reduce;
+applyText();labelTicks();renderIndex();setSpeed(3.5);
+setVB();
+enter(0,reduce);
+requestAnimationFrame(function(ts){last=ts;tick(ts)});
+/* Embedding hook (KPN Cowork game): language sync with the host page and host-driven pause. */
+if(window.parent!==window){
+  var il=document.documentElement.getAttribute('data-init-lang');
+  /* The host inlines the logo, so the embedded copy has no external assets. */
+  T.en.online='Offline version - external links open on request';
+  T.nl.online='Offline versie - externe links openen op verzoek';
+  if(il&&il!==lang)setLang(il);else applyText();
+  window.addEventListener('message',function(e){
+    var d=e.data||{};
+    if(d.type==='kpn-lang'&&(d.lang==='en'||d.lang==='nl')&&d.lang!==lang)setLang(d.lang);
+    if(d.type==='kpn-pause'&&st.playing)togglePlay();
+  });
+  $$('.langg button').forEach(function(b){b.addEventListener('click',function(){try{window.parent.postMessage({type:'kpn-story-lang',lang:b.getAttribute('data-lang')},'*')}catch(e){}})});
+  document.documentElement.classList.add('embedded');
+}
+})();
+</script>
+</body>
+</html>

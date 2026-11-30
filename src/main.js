@@ -1,5 +1,5 @@
 import { config } from './config.js';
-import { applyI18n, setLang } from './i18n.js';
+import { applyI18n, getLang, onLangChange, setLang } from './i18n.js';
 import { initLibraryUI } from './library-ui.js';
 import { initStartPane } from './start-pane.js';
 import { initGovernancePane } from './governance-pane.js';
@@ -25,9 +25,11 @@ import { decorLevel, decorSpots, doorFor, roomAtPixel, roomProgress } from './ro
 import { initGuide } from './guide.js';
 import { createNpcs } from './npcs.js';
 import npcData from './data/npcs.json';
+import storyHtml from './content/kpn-story-experience.html?raw';
 
 document.title = `${config.companyName} Cowork game`;
 const logo = document.getElementById('logo');
+const introLogo = document.getElementById('intro-logo');
 if (config.logo) {
   if (__SINGLE_FILE__) {
     // Single-file build: the logo cannot be fetched from file://, so embed it as a data URI.
@@ -37,10 +39,15 @@ if (config.logo) {
     logo.src = `${import.meta.env.BASE_URL}${config.logo}`;
   }
   logo.alt = config.companyName;
+  if (introLogo) {
+    introLogo.src = logo.src;
+    introLogo.alt = config.companyName;
+  }
   document.getElementById('badge').hidden = true;
   document.getElementById('company').hidden = true;
 } else {
   logo.hidden = true;
+  if (introLogo) introLogo.hidden = true;
   document.getElementById('badge').textContent = config.badge;
   document.getElementById('company').textContent = config.companyName;
 }
@@ -102,6 +109,36 @@ document.getElementById('guide-btn').addEventListener('click', () => {
 });
 
 const gamePanel = document.getElementById('panel-game');
+
+// Story entry page: the user-authored KPN story runs in a sandboxed-by-origin iframe (srcdoc) so
+// its fixed-position stage, @property animations and keyboard handling stay intact. The outer
+// EN/NL toggle drives both layers; the story's own toggle reports back via postMessage.
+// The app (game loop, key bindings, first-visit dialogs) only boots once the player presses Enter.
+const STORY_LOGO = 'https://static.kpn.com/ssi/svg/kpn-logo.svg';
+function initIntro() {
+  const intro = document.getElementById('intro');
+  const frame = document.getElementById('story-frame');
+  if (!intro || !frame) return false;
+  const localLogo = config.logo ? logo.src : '';
+  const doc = storyHtml
+    .replace('<html lang="en">', `<html lang="en" data-init-lang="${getLang()}">`)
+    .split(STORY_LOGO).join(localLogo || STORY_LOGO);
+  frame.srcdoc = doc;
+  onLangChange((lang) => frame.contentWindow?.postMessage({ type: 'kpn-lang', lang }, '*'));
+  window.addEventListener('message', (e) => {
+    if (e.source === frame.contentWindow && e.data?.type === 'kpn-story-lang') setLang(e.data.lang);
+  });
+  document.getElementById('intro-disclaimer-btn').addEventListener('click', () => dialog.showModal());
+  document.getElementById('enter-btn').addEventListener('click', () => {
+    frame.srcdoc = ''; // stops the story's timers and animations
+    intro.remove();
+    document.body.classList.remove('intro-active');
+    boot().catch(bootFailed);
+    document.getElementById('tab-game')?.focus();
+  }, { once: true });
+  applyI18n();
+  return true;
+}
 
 async function boot() {
 const kpnCases = await loadUseCases();
@@ -385,8 +422,10 @@ function frame(now) {
 requestAnimationFrame(frame);
 }
 
-boot().catch((e) => {
+function bootFailed(e) {
   console.error(e);
   const card = document.getElementById('card');
   if (card) card.textContent = `Could not load the KPN use cases: ${e.message}`;
-});
+}
+
+if (!initIntro()) boot().catch(bootFailed);

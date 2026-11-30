@@ -3,6 +3,9 @@
 Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop browser. Open the developer console first and keep it visible.
 
 ## Load
+- [ ] The first screen is the KPN story entry page, not the game: a white bar with the KPN logo, an EN | NL toggle and a Disclaimer button; below it the "One day. One network." story fills a wide band and starts playing on its own (clock, "Chapter n / 11", headline, its own play/pause, chapter bars, speed, "n / 66 services discovered", All services and Sources); a thin black strip under it carries the Cowork-generated disclaimer and "Offline version"; then "Created with Copilot Cowork.", "Enter to explore Cowork use cases, getting-started guidance and governance.", a large green Enter button and the "Independent training reference" line. No game, header, tabs or first-visit dialog is shown yet.
+- [ ] The outer NL button switches both the story (its own toggle follows) and the Enter section to Dutch; the story's own EN button switches the whole page back. Disclaimer opens the dialog with the Cowork-generated and not-endorsed sentences first.
+- [ ] Enter removes the story page (its animation stops) and shows the normal app below; the story is shown again on the next reload.
 - [ ] On first visit a department picker appears, followed by the six-screen "How to play" guide (movement and E, talking to colleagues for tips, yellow bubbles, the four acts, the Chat vs Cowork room, progress, taking a prompt to work). Next walks through it; the last button reads "Start playing"; Esc or x closes it at any time.
 - [ ] The guide can be reopened with the green Guide button in the header (also from other tabs; it switches to the game) and with How to play in the bottom bar. It always restarts at screen 1.
 - [ ] Page loads with no errors or warnings in the console.
@@ -84,7 +87,7 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 
 ## Single-file build
 - [ ] `npm run build:single` passes its self-contained check and writes `dist-single/index.html`.
-- [ ] Double-clicking that file (file://, no server) shows the KPN logo and the game; the Library landing opens; a scenario plays to Act 4 and the feedback dialog appears; My book opens and Create share image / Export CSV produce files.
+- [ ] Double-clicking that file (file://, no server) shows the story entry page with the KPN logo (inlined, no network request) and, after Enter, the game; the Library landing opens; a scenario plays to Act 4 and the feedback dialog appears; My book opens and Create share image / Export CSV produce files.
 - [ ] Browser devtools show no requests other than the file itself.
 
 ## Final

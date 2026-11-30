@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
           {
             // The logo <img> would 404 under file://; main.js swaps in the embedded SVG at startup.
             name: 'single-file-logo-placeholder',
-            transformIndexHtml: (html) => html.replace(/(<img class="logo"[^>]*src=")[^"]*"/, '$1data:,"'),
+            transformIndexHtml: (html) => html.replace(/(<img class="logo"[^>]*src=")[^"]*"/g, '$1data:,"'),
           },
         ]
       : [],

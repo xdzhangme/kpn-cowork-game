@@ -6,6 +6,11 @@ export const LANGS = ['en', 'nl'];
 const strings = {
   en: {
     'disclaimer.button': 'Disclaimer',
+    'entry.created': 'Created with Copilot Cowork.',
+    'entry.lead': 'Enter to explore Cowork use cases, getting-started guidance and governance.',
+    'entry.enter': 'Enter',
+    'entry.note': 'Independent training reference. Not endorsed by or affiliated with Microsoft.',
+    'entry.story': 'KPN story: One day. One network.',
     'header.sub': 'Cowork tutorial game',
     'dialog.close': 'Close',
     'npc.name.human': 'Colleague',
@@ -281,6 +286,11 @@ const strings = {
   },
   nl: {
     'disclaimer.button': 'Disclaimer',
+    'entry.created': 'Gemaakt met Copilot Cowork.',
+    'entry.lead': 'Ga verder om Cowork-use cases, startgids en governance te verkennen.',
+    'entry.enter': 'Verder',
+    'entry.note': 'Onafhankelijk trainingsmateriaal. Niet onderschreven door of verbonden aan Microsoft.',
+    'entry.story': 'KPN-verhaal: Eén dag. Eén netwerk.',
     'header.sub': 'Cowork-tutorialspel',
     'dialog.close': 'Sluiten',
     'npc.name.human': 'Collega',
@@ -603,6 +613,9 @@ export function applyI18n(root = document) {
   });
   root.querySelectorAll('[data-i18n-aria]').forEach((el) => {
     el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  });
+  root.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    el.title = t(el.dataset.i18nTitle);
   });
   root.querySelectorAll('.lang button').forEach((b) => {
     const on = b.dataset.lang === current;

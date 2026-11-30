@@ -20,7 +20,7 @@ The author (a Cowork delivery lead) is the content owner and operator.
 
 ## 3. Product Shape
 
-A single-page static site with a header (company badge + name, EN/NL toggle, Disclaimer
+A single-page static site. The first screen is a **story entry page**: the KPN story "One day. One network." (eleven auto-playing chapters, EN/NL, Sources, All services index, authored separately) fills a wide band under a bar with the KPN logo, an EN/NL toggle and Disclaimer, followed by "Created with Copilot Cowork." and a large green **Enter** button. The toggle drives both the story and the app language; Enter stops the story and boots the app. Below that sits the app itself: a header (company badge + name, EN/NL toggle, Disclaimer
 button) and four tabs:
 
 1. **Tutorial Game** (first/default tab): the pixel-office game.
