@@ -17,7 +17,9 @@ npm run preview  # serve the built site locally
 
 ### Single-file offline build
 
-`npm run build:single` writes one self-contained `dist-single/index.html` that opens by double-click from `file://`, with no server: JS, CSS, the pixel fonts and the KPN logo are inlined, and the data the normal build fetches at runtime (the 50 KPN use cases in both languages and `theme.json`) is bundled in. `scripts/check-single.mjs` fails the build if any external reference or `fetch()` remains. Favourites, feedback and progress still persist in the browser's localStorage, scoped to the file location. The file is about 1.7 MB and is not committed; share it as an attachment when a hosted link is not an option.
+`npm run build:single` writes one self-contained `dist-single/index.html` that opens by double-click from `file://`, with no server: JS, CSS, the pixel fonts and the KPN logo are inlined, and the data the normal build fetches at runtime (the 50 KPN use cases in both languages and `theme.json`) is bundled in through the `virtual:bundled-data` module in `vite.config.js`. `scripts/check-single.mjs` fails the build if any external reference or `fetch()` remains. Favourites, feedback and progress still persist in the browser's localStorage, scoped to the file location. The file is about 1.8 MB and is not committed; share it as an attachment when a hosted link is not an option.
+
+The single file is also built to survive hosting sites that show an uploaded HTML file inside a sandboxed iframe (opaque origin): the bundle is emitted as a classic script at the end of `<body>` rather than a deferred `type="module"` script, no dynamic `import()` or URL resolution against the document URL remains (so `blob:` and `srcdoc` hosts work), and all storage goes through `src/storage.js`, which falls back to in-memory state when `localStorage` is blocked. A small inline script at the top of `index.html` (both builds) shows a visible error panel if a script fails, instead of a blank page.
 
 ## Editing content
 

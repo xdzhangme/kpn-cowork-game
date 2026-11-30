@@ -9,6 +9,7 @@ import { openFeedbackDialog, starsNode } from './feedback-dialog.js';
 import { OPEN_USE_CASE } from './rules.js';
 import { polish, shortCopy, text } from './usecases.js';
 import { playerPortrait, sceneCanvas } from './scenario-scene.js';
+import { storage } from './storage.js';
 import intro from './content/intro.json';
 
 export const EXPLAINER_ID = intro.id;
@@ -32,21 +33,11 @@ function button(label, className, onClick) {
 }
 
 function readTried() {
-  try {
-    const v = JSON.parse(localStorage.getItem(TRIED_KEY));
-    return Array.isArray(v) ? v : [];
-  } catch {
-    return [];
-  }
+  const v = storage.getJSON(TRIED_KEY, []);
+  return Array.isArray(v) ? v : [];
 }
 
-function writeTried(ids) {
-  try {
-    localStorage.setItem(TRIED_KEY, JSON.stringify(ids));
-  } catch {
-    // Storage unavailable: the flag lasts for this page view only.
-  }
-}
+const writeTried = (ids) => storage.setJSON(TRIED_KEY, ids);
 
 // ---- file and deliverable helpers ----
 const CAP_ORDER = ['Word', 'PowerPoint', 'Excel', 'Outlook', 'Teams', 'Dashboard', 'HTML'];

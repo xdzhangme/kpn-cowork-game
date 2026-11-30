@@ -26,15 +26,15 @@ import { initGuide } from './guide.js';
 import { createNpcs } from './npcs.js';
 import npcData from './data/npcs.json';
 import storyHtml from './content/kpn-story-experience.html?raw';
+// Bundled so the single-file build can show the logo without fetching from file:// (a few KB).
+import logoSvg from '../public/kpn-logo.svg?raw';
 
 document.title = `${config.companyName} Cowork game`;
 const logo = document.getElementById('logo');
 const introLogo = document.getElementById('intro-logo');
 if (config.logo) {
   if (__SINGLE_FILE__) {
-    // Single-file build: the logo cannot be fetched from file://, so embed it as a data URI.
-    const svg = (await import('../public/kpn-logo.svg?raw')).default;
-    logo.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    logo.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(logoSvg)}`;
   } else if (!logo.getAttribute('src').endsWith(config.logo)) {
     logo.src = `${import.meta.env.BASE_URL}${config.logo}`;
   }

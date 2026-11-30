@@ -6,6 +6,8 @@ import { getLang } from './i18n.js';
 import overrides from './data/scenario-overrides.json';
 import shortEn from './data/scenario-short-en.json';
 import shortNl from './data/scenario-short-nl.json';
+// Null in the hosted build; the KPN JSON files in the single-file build (see vite.config.js).
+import * as bundled from 'virtual:bundled-data';
 
 const SHORT = { en: shortEn, nl: shortNl };
 
@@ -63,13 +65,7 @@ async function fetchJson(path) {
 // Fetches both language files in parallel. A missing NL file falls back to English content.
 // The single-file build (npm run build:single) bundles both files instead of fetching them.
 export async function loadUseCases() {
-  if (__SINGLE_FILE__) {
-    const [en, nl] = await Promise.all([
-      import('../public/data/kpn-use-cases-en.json'),
-      import('../public/data/kpn-use-cases-nl.json'),
-    ]);
-    return adaptUseCases(en.default, nl.default);
-  }
+  if (__SINGLE_FILE__) return adaptUseCases(bundled.en, bundled.nl);
   const en = await fetchJson(LANG_FILES.en);
   let nl = [];
   try {

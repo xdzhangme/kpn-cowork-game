@@ -7,6 +7,7 @@ import { completedIds, onProgressChange, progressCounts, resetProgress } from '.
 import { roomDept } from './rooms.js';
 import { OPEN_USE_CASE } from './rules.js';
 import { setSoundEnabled, soundEnabled } from './sound.js';
+import { storage } from './storage.js';
 import { drawMap, mapSize } from './tilemap.js';
 
 const DEPT_KEY = 'department';
@@ -32,21 +33,11 @@ function button(label, className, onClick) {
 }
 
 function store(key, value) {
-  try {
-    if (value === null) localStorage.removeItem(key);
-    else localStorage.setItem(key, value);
-  } catch {
-    // Storage unavailable: the choice just won't persist.
-  }
+  if (value === null) storage.remove(key);
+  else storage.set(key, value);
 }
 
-function load(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
+const load = (key) => storage.get(key);
 
 function roomLabel(room) {
   const key = `room.${room.id}`;

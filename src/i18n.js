@@ -1,4 +1,5 @@
 import { renderPages } from './pages.js';
+import { storage } from './storage.js';
 
 const STORAGE_KEY = 'lang';
 export const LANGS = ['en', 'nl'];
@@ -564,12 +565,8 @@ const strings = {
 };
 
 function readStored() {
-  try {
-    const v = localStorage.getItem(STORAGE_KEY);
-    return LANGS.includes(v) ? v : null;
-  } catch {
-    return null;
-  }
+  const v = storage.get(STORAGE_KEY);
+  return LANGS.includes(v) ? v : null;
 }
 
 let current = readStored() || 'en';
@@ -586,11 +583,7 @@ export function getLang() {
 export function setLang(lang) {
   if (!LANGS.includes(lang)) return;
   current = lang;
-  try {
-    localStorage.setItem(STORAGE_KEY, lang);
-  } catch {
-    // Storage unavailable: the choice just won't persist.
-  }
+  storage.set(STORAGE_KEY, lang);
   applyI18n();
   listeners.forEach((fn) => fn(lang));
 }

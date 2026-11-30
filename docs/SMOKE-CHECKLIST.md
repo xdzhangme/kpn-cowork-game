@@ -89,6 +89,7 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 - [ ] `npm run build:single` passes its self-contained check and writes `dist-single/index.html`.
 - [ ] Double-clicking that file (file://, no server) shows the story entry page with the KPN logo (inlined, no network request) and, after Enter, the game; the Library landing opens; a scenario plays to Act 4 and the feedback dialog appears; My book opens and Create share image / Export CSV produce files.
 - [ ] Browser devtools show no requests other than the file itself.
+- [ ] The file also runs when a hosting site embeds it in a sandboxed iframe (`sandbox="allow-scripts"`, opaque origin, no localStorage): the entry page, story, Enter and game render; favourites, ratings and My book work for the session (not persisted). If a script fails, a white "KPN Cowork game could not start" panel with the error appears instead of a blank page.
 
 ## Final
 - [ ] Console still has no errors after all steps above.

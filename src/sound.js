@@ -1,20 +1,12 @@
 // Sound preference plus a tiny pixel blip for completed cases (no audio files needed).
+import { storage } from './storage.js';
+
 const KEY = 'sound';
 
-export function soundEnabled() {
-  try {
-    return localStorage.getItem(KEY) !== 'off';
-  } catch {
-    return true;
-  }
-}
+export const soundEnabled = () => storage.get(KEY) !== 'off';
 
 export function setSoundEnabled(on) {
-  try {
-    localStorage.setItem(KEY, on ? 'on' : 'off');
-  } catch {
-    // Storage unavailable: the choice just won't persist.
-  }
+  storage.set(KEY, on ? 'on' : 'off');
 }
 
 let audio = null;

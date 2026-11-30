@@ -1,25 +1,13 @@
 import { t } from './i18n.js';
 import { DEPT_KEY, introRoom, pickableRooms } from './rooms.js';
+import { storage } from './storage.js';
 
 const SKIP = 'none';
 const ARRIVED_KEY = 'department-arrived';
 const INTRO_SEEN_KEY = 'intro-visited';
 
-function read(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function write(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Storage unavailable: the choice lasts for this page view only.
-  }
-}
+const read = (key) => storage.get(key);
+const write = (key, value) => storage.set(key, value);
 
 // First-run department pick and the guide arrow state. Picking is optional (Skip).
 // The arrow first points to the Chat vs Cowork intro room, then to the chosen department.

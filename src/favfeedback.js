@@ -4,6 +4,7 @@
 //   stars 0 + skipped:true records "skip for now" so the dialog does not nag again.
 // Exports (Markdown / JSON / CSV) are built from the KPN records for the current language.
 import { getLang, t } from './i18n.js';
+import { storage } from './storage.js';
 import { shortCopy, text } from './usecases.js';
 
 export const FAV_KEY = 'favourites';
@@ -11,27 +12,8 @@ export const FEEDBACK_KEY = 'feedback';
 export const FAV_CHANGE = 'favourites-change';
 export const FEEDBACK_CHANGE = 'feedback-change';
 
-const memory = { [FAV_KEY]: null, [FEEDBACK_KEY]: null };
-
-function read(key, fallback) {
-  if (memory[key]) return memory[key];
-  try {
-    const v = JSON.parse(localStorage.getItem(key));
-    return v ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function write(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    memory[key] = null;
-  } catch {
-    // Storage unavailable: keep it for this page view only.
-    memory[key] = value;
-  }
-}
+const read = (key, fallback) => storage.getJSON(key, fallback);
+const write = (key, value) => storage.setJSON(key, value);
 
 const emit = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail }));
 

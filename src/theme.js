@@ -1,4 +1,6 @@
 // Maps theme.json token names (docs/VISUAL-SPEC.md section 4) to CSS variables.
+import { theme as bundledTheme } from 'virtual:bundled-data';
+
 const toVar = (key) => '--' + key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 
 export function applyTheme(tokens, el = document.documentElement) {
@@ -13,7 +15,7 @@ export function applyTheme(tokens, el = document.documentElement) {
 export async function loadTheme(overrides = {}) {
   try {
     if (__SINGLE_FILE__) {
-      applyTheme((await import('../public/theme.json')).default);
+      applyTheme(bundledTheme);
     } else {
       const res = await fetch(`${import.meta.env.BASE_URL}theme.json`, { cache: 'no-cache' });
       if (res.ok) applyTheme(await res.json());
