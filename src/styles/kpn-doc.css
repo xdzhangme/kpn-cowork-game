@@ -26,11 +26,13 @@
 .kpn-doc.pane { padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem; max-width: 1280px; margin: 0 auto; }
 
 .kpn-doc .skip,
-#panel-library .skip {
+#panel-library .skip,
+#panel-generator .skip {
   position: absolute; left: -999px; top: .5rem; padding: .5rem .9rem; background: var(--ui-brand); color: var(--ui-on-brand);
   border-radius: 6px; font-weight: 600; z-index: 20;
 }
-#panel-library .skip:focus { left: .75rem; }
+#panel-library .skip:focus,
+#panel-generator .skip:focus { left: .75rem; }
 
 /* Library */
 .kpn-doc .lib-main { min-width: 0; }

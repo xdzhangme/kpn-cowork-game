@@ -1,14 +1,16 @@
-// Generates src/data/office-map.json: the 15-room office (tiles, rooms, props, slots, objects, doors).
+// Generates src/data/office-map.json: the 16-room office (tiles, rooms, props, slots, objects, doors).
 // Run with `npm run build:map`, then `npm run check:map`. The JSON is committed; edit this script to change the layout.
 //
-// Floor plan (tile coordinates, 40 x 61):
+// Floor plan (tile coordinates, 40 x 58):
 //   - a top band with four department rooms (Consumer, Business SME, Network & IT, Tailored Solutions)
 //     opening onto the wide corridor H1;
-//   - a central spine V1 running down from H1 to the reception, with branch corridors H2, H3 and H4 on the
-//     left and H5 on the right; Finance, People & Learning and the big General room sit in the middle band,
-//     Business LCE, Wholesale and the Chat vs Cowork room in the lower-middle band;
-//   - the functional rooms (open workspace, cafeteria, lounge, print room and the reception where the
-//     player spawns) are scattered along the bottom, so new players walk up through the office.
+//   - a spine V1 running down from H1 to H3, crossing H2; the big General room sits in the middle column
+//     between the spine and the right edge, with Finance and Business LCE stacked on its left and
+//     People & Learning and Wholesale stacked on its right;
+//   - the reception (spawn) sits in the centre of the map, directly below the General room, with the
+//     Cowork task generator sharing its right wall and the Chat vs Cowork room across the spine on its
+//     left, so both are on screen when the player spawns; all three open onto H3;
+//   - the functional rooms (open workspace, cafeteria, lounge, print room) line the bottom band below H3.
 // Rooms are interior rectangles {x, y, w, h}; the generator wraps them in a wall band (top wall at y-2,
 // tinted back-wall face at y-1, bottom wall at y+h, side walls at x-1 and x+w). Corridors are only drawn
 // on void cells and every doorway is checked to open onto a corridor tile. Outer walls are added
@@ -16,7 +18,7 @@
 import { writeFileSync } from 'node:fs';
 
 const W = 40;
-const H = 61;
+const H = 58;
 const grid = Array.from({ length: H }, () => Array(W).fill(' '));
 const props = [];
 const slots = [];
@@ -35,11 +37,10 @@ function set(x, y, ch) {
 // Drawn first so rooms can share walls with them; a corridor cell must be void.
 const CORRIDORS = [
   { id: 'H1', x0: 1, y0: 11, x1: 38, y1: 13 },
-  { id: 'V1', x0: 22, y0: 14, x1: 24, y1: 50 },
-  { id: 'H2', x0: 1, y0: 24, x1: 21, y1: 26 },
-  { id: 'H3', x0: 1, y0: 36, x1: 21, y1: 38 },
-  { id: 'H4', x0: 1, y0: 47, x1: 21, y1: 49 },
-  { id: 'H5', x0: 25, y0: 41, x1: 37, y1: 43 },
+  { id: 'V1a', x0: 12, y0: 14, x1: 14, y1: 31 },
+  { id: 'H2', x0: 1, y0: 32, x1: 38, y1: 34 },
+  { id: 'V1b', x0: 12, y0: 35, x1: 14, y1: 44 },
+  { id: 'H3', x0: 1, y0: 45, x1: 38, y1: 47 },
 ];
 for (const c of CORRIDORS) {
   for (let y = c.y0; y <= c.y1; y++) {
@@ -205,6 +206,14 @@ const DECOR = {
     rug: ['rug-4x2', 3, 4, 2],
     extra: [['poster', 8, 1], ['pinboard', 9, 1, 2], ['cabinet', 0, 3], ['armchair', 0, 6], ['plant', 0, 7], ['lamp', -1, 3], ['bin', -1, 6], ['coffee-machine', 7, 2], ['mug', 6, 2]],
   },
+  generator: {
+    // An ideation room: one demo desk in the middle, pinboard, whiteboard and chart on the back wall, an easel
+    // and a small round table to sketch at.
+    layout: 'solo',
+    items: [['pinboard', 0, 1, 2], ['whiteboard', 2, 1, 2], ['chart', 5, 1, 2], ['plant', 0, 2], ['easel', 1, 2], ['shelf', 3, 2, 2], ['globe', 6, 2], ['plant', -1, 2], ['round-table', 7, 5], ['armchair', 0, 6], ['lamp', -1, 7]],
+    rug: ['rug-4x2', 3, 4, 2],
+    extra: [['poster', 7, 1], ['cabinet', 0, 3], ['trophy', 7, 2], ['mug', 5, 2], ['coffee-machine', -1, 3], ['bin', -1, 6], ['cactus', 0, 7]],
+  },
   print: {
     items: [['window', 0, 1], ['poster', 4, 1], ['clock', 7, 1], ['plant', 0, 2], ['printer', 1, 2, 2], ['printer', 4, 2, 2], ['box-shelf', 7, 2, 2], ['boxes', 0, 6], ['boxes', 1, 6], ['cabinet', 3, 6], ['bin', -1, 7]],
     rug: ['rug-3x2', 4, 3, 2],
@@ -306,20 +315,23 @@ const PLAN = [
   dept({ id: 'sme', name: 'Business SME', tint: 'lavender', floor: 'dots', sign: 'sales', decor: 'hr', x: 10, y: 4, w: 9, h: 6, door: { side: 'bottom', at: 6 } }),
   dept({ id: 'noi', name: 'Network, Ops & IT', tint: 'ice', floor: 'tiles8', sign: 'it', decor: 'it', layout: 'ring', x: 20, y: 3, w: 9, h: 7, door: { side: 'bottom', at: 7 }, signX: 24 }),
   dept({ id: 'tso', name: 'Tailored Solutions', tint: 'sky', floor: 'planks', sign: 'legal', decor: 'legal', layout: 'leftpack', x: 30, y: 3, w: 8, h: 7, door: { side: 'bottom', at: 2 } }),
-  // middle band: Finance and People & Learning hang below H1, the General room sits off the spine
-  dept({ id: 'fin', name: 'Finance & Control', tint: 'butter', floor: 'zigzag', sign: 'finance', decor: 'procurement', layout: 'leftpack', x: 1, y: 16, w: 9, h: 7, door: { side: 'top', at: 6 }, signX: 3 }),
-  dept({ id: 'pla', name: 'People & Learning', tint: 'sand', floor: 'bands', sign: 'hr', decor: 'service', layout: 'ring', x: 11, y: 16, w: 10, h: 7, door: { side: 'top', at: 4 } }),
-  { id: 'general', name: 'General', type: 'general', tint: 'grey', floor: 'grid', x: 26, y: 16, w: 11, h: 14, door: { side: 'left', at: 2 } },
-  // lower-middle band: LCE and Wholesale below H2, the Chat vs Cowork room off the spine (first room on the way up from the reception)
-  dept({ id: 'lce', name: 'Business LCE', tint: 'sage', floor: 'hatch', sign: 'ops', decor: 'ops', x: 1, y: 29, w: 10, h: 6, door: { side: 'top', at: 7 }, signX: 5 }),
-  dept({ id: 'who', name: 'Wholesale', tint: 'peach', floor: 'diamond', sign: 'procurement', decor: 'marketing', x: 12, y: 29, w: 9, h: 6, door: { side: 'top', at: 7 }, signX: 16 }),
-  { id: 'intro', name: 'Chat vs Cowork', type: 'intro', tint: 'blush', floor: 'stripes', sign: 'intro', decor: 'intro', x: 26, y: 33, w: 10, h: 6, door: { side: 'left', at: 2 } },
-  // bottom band: the functional rooms, with the reception (spawn) at the foot of the spine
-  { id: 'workspace', name: 'Open workspace', type: 'tip', tint: 'sky', floor: 'dots', x: 1, y: 41, w: 10, h: 5, door: { side: 'top', at: 7 } },
-  { id: 'cafeteria', name: 'Cafeteria', type: 'tip', tint: 'butter', floor: 'checker', x: 13, y: 41, w: 8, h: 5, door: { side: 'top', at: 2 } },
-  { id: 'lounge', name: 'Lounge and pantry', type: 'tip', tint: 'peach', floor: 'planks', x: 26, y: 46, w: 10, h: 7, door: { side: 'top', at: 2 } },
-  { id: 'print', name: 'Print room', type: 'tip', tint: 'grey', floor: 'hatch', x: 1, y: 52, w: 8, h: 6, door: { side: 'top', at: 3 } },
-  { id: 'lobby', name: 'Reception', type: 'tip', tint: 'ice', floor: 'diamond', x: 12, y: 53, w: 12, h: 7, door: { side: 'top', at: 10 }, signX: 20 },
+  // middle band: the General room in the centre column off the spine, Finance / LCE stacked on its left
+  // (doors onto H1 and H2), People & Learning / Wholesale stacked on its right
+  dept({ id: 'fin', name: 'Finance & Control', tint: 'butter', floor: 'zigzag', sign: 'finance', decor: 'procurement', layout: 'leftpack', x: 1, y: 16, w: 10, h: 7, door: { side: 'top', at: 6 }, signX: 3 }),
+  { id: 'general', name: 'General', type: 'general', tint: 'grey', floor: 'grid', x: 16, y: 16, w: 12, h: 14, door: { side: 'left', at: 2 } },
+  dept({ id: 'pla', name: 'People & Learning', tint: 'sand', floor: 'bands', sign: 'hr', decor: 'service', layout: 'ring', x: 29, y: 16, w: 10, h: 7, door: { side: 'top', at: 4 } }),
+  dept({ id: 'lce', name: 'Business LCE', tint: 'sage', floor: 'hatch', sign: 'ops', decor: 'ops', layout: 'benches', x: 1, y: 25, w: 10, h: 6, door: { side: 'bottom', at: 4 }, signX: 5 }),
+  dept({ id: 'who', name: 'Wholesale', tint: 'peach', floor: 'diamond', sign: 'procurement', decor: 'marketing', layout: 'stagger', x: 29, y: 25, w: 9, h: 6, door: { side: 'bottom', at: 4 }, signX: 33 }),
+  // centre band: the reception (spawn) in the middle of the map, the Cowork task generator sharing its right
+  // wall and the Chat vs Cowork room across the spine on its left; all three open onto H3
+  { id: 'intro', name: 'Chat vs Cowork', type: 'intro', tint: 'blush', floor: 'stripes', sign: 'intro', decor: 'intro', x: 1, y: 37, w: 10, h: 7, door: { side: 'bottom', at: 4 } },
+  { id: 'lobby', name: 'Reception', type: 'tip', tint: 'ice', floor: 'diamond', x: 16, y: 37, w: 12, h: 7, door: { side: 'bottom', at: 5 } },
+  { id: 'generator', name: 'Cowork task generator', type: 'generator', tint: 'mint', floor: 'grid', sign: 'generator', decor: 'generator', x: 29, y: 37, w: 10, h: 7, door: { side: 'bottom', at: 4 } },
+  // bottom band: the functional rooms below H3
+  { id: 'workspace', name: 'Open workspace', type: 'tip', tint: 'sky', floor: 'dots', x: 1, y: 50, w: 9, h: 5, door: { side: 'top', at: 6 } },
+  { id: 'cafeteria', name: 'Cafeteria', type: 'tip', tint: 'butter', floor: 'checker', x: 11, y: 50, w: 8, h: 5, door: { side: 'top', at: 2 } },
+  { id: 'lounge', name: 'Lounge and pantry', type: 'tip', tint: 'peach', floor: 'planks', x: 20, y: 50, w: 10, h: 7, door: { side: 'top', at: 2 } },
+  { id: 'print', name: 'Print room', type: 'tip', tint: 'grey', floor: 'hatch', x: 31, y: 50, w: 8, h: 6, door: { side: 'top', at: 3 } },
 ];
 
 PLAN.forEach(carve);
@@ -327,32 +339,31 @@ const aprons = new Map(PLAN.map((def) => [def.id, door(def)]));
 
 // Hand-furnished rooms: reception, lounge and the general meeting room.
 function furnishLobby(def) {
-  const { x, y } = def; // 12 x 7, top door at columns x+10..x+11 (the back wall there is cut open)
+  const { x, y, w } = def; // 12 x 7, bottom door at columns x+5..x+6: a straight walk from the doorway up to the reception desk
   wallDecor('window', x + 1, y - 1);
   wallDecor('poster', x + 3, y - 1);
-  wallDecor('frame', x + 5, y - 1);
-  wallDecor('clock', x + 7, y - 1);
+  wallDecor('clock', x + 5, y - 1);
+  wallDecor('frame', x + 8, y - 1);
   add('vending-red', x, y);
   add('vending-blue', x + 1, y);
   add('cooler', x + 2, y);
-  add('bin', x + 3, y);
-  add('trophy', x + 4, y);
-  add('coat-rack', x + 9, y);
-  add('reception', x + 5, y + 1, 3, 1);
-  add('plant', x + 8, y + 1);
-  add('stairs', x + 10, y + 3, 2, 3);
-  rug('rug-4x3', x + 4, y + 3, 4, 3);
-  add('sofa', x + 4, y + 3, 2, 1);
-  add('coffee-table', x + 5, y + 4);
-  add('armchair', x + 4, y + 5);
-  add('armchair', x + 7, y + 5);
-  add('lamp', x + 8, y + 3);
-  add('lamp', x, y + 2);
-  add('armchair', x, y + 4);
+  add('trophy', x + 8, y);
+  add('bin', x + 9, y);
+  add('coat-rack', x + w - 1, y);
+  add('plant', x + 3, y + 1);
+  add('reception', x + 4, y + 1, 3, 1);
+  add('plant', x + 7, y + 1);
+  rug('rug-4x3', x, y + 3, 4, 3);
+  add('sofa', x, y + 3, 2, 1);
+  add('coffee-table', x + 1, y + 4);
+  add('armchair', x, y + 5);
+  add('armchair', x + 3, y + 5);
+  add('lamp', x + 3, y + 3);
+  add('stairs', x + 9, y + 3, 2, 3);
+  add('lamp', x + w - 1, y + 3);
   add('plant', x, y + 6);
-  add('plant', x + 3, y + 6);
-  add('cactus', x + 9, y + 6);
-  add('bin', x + 11, y + 6);
+  add('bin', x + 8, y + 6);
+  add('cactus', x + w - 1, y + 6);
 }
 function furnishLounge(def) {
   const { x, y, w } = def; // 10 x 7, top door at columns x+2..x+3
@@ -378,7 +389,7 @@ function furnishLounge(def) {
   add('bin', x + w - 1, y + 6);
 }
 function furnishGeneral(def) {
-  const { x, y, w, h } = def; // 11 x 14, left door at rows y+2..y+3
+  const { x, y, w, h } = def; // 12 x 14, left door at rows y+2..y+3
   wallDecor('window', x, y - 1);
   add('whiteboard', x + 3, y - 1, 2, 1, { solid: false });
   wallDecor('poster', x + 5, y - 1);
@@ -419,12 +430,10 @@ function corridorProp(sprite, x, y) {
   add(sprite, x, y);
 }
 [
-  ['plant', 1, 11], ['lamp', 1, 13], ['bin', 12, 13], ['cooler', 21, 11], ['lamp', 30, 13], ['plant', 38, 11], ['bin', 38, 13],
-  ['lamp', 22, 15], ['plant', 24, 22], ['bin', 22, 29], ['cooler', 24, 32], ['plant', 22, 40], ['lamp', 24, 46], ['bin', 24, 49],
-  ['plant', 1, 24], ['lamp', 1, 26], ['bin', 13, 26], ['cooler', 16, 24],
-  ['plant', 1, 36], ['lamp', 1, 38], ['bin', 12, 38], ['cooler', 20, 36],
-  ['plant', 1, 47], ['lamp', 1, 49], ['cooler', 12, 49], ['bin', 18, 47], ['plant', 21, 47],
-  ['cooler', 26, 41], ['bin', 33, 43], ['plant', 37, 41], ['lamp', 37, 43],
+  ['plant', 1, 11], ['lamp', 1, 13], ['bin', 10, 13], ['cooler', 21, 11], ['lamp', 30, 13], ['plant', 38, 11], ['bin', 38, 13],
+  ['lamp', 12, 16], ['plant', 14, 23], ['bin', 12, 29], ['cooler', 14, 38], ['plant', 12, 43],
+  ['plant', 1, 32], ['lamp', 1, 34], ['bin', 10, 34], ['cooler', 20, 32], ['bin', 28, 34], ['plant', 38, 32], ['lamp', 38, 34],
+  ['plant', 1, 45], ['lamp', 1, 47], ['cooler', 10, 45], ['bin', 17, 47], ['plant', 27, 45], ['cooler', 30, 47], ['lamp', 38, 45], ['bin', 38, 47],
 ].forEach(([s, x, y]) => corridorProp(s, x, y));
 
 // ---- outer walls ----
@@ -445,11 +454,13 @@ const tiles = grid.map((r) => r.join(''));
 
 // ---- objects bound to KPN use cases ----
 // Department slots `con-1..5` map to `CON-01..05`, general slots `general-1..10` to `GEN-01..10`,
-// and the single intro desk opens the Chat vs Cowork explainer.
+// the single intro desk opens the Chat vs Cowork explainer and the generator desk the Cowork task generator.
 const INTRO_EXPLAINER_ID = 'intro-chat-vs-cowork';
+const GENERATOR_ID = 'cowork-task-generator';
 function useCaseFor(slot) {
   const [roomId, n] = slot.id.split('-');
   if (roomId === 'intro') return INTRO_EXPLAINER_ID;
+  if (roomId === 'generator') return GENERATOR_ID;
   const code = roomId === 'general' ? 'GEN' : roomId.toUpperCase();
   const deptRoom = rooms.find((r) => r.id === roomId && (r.type === 'department' || r.type === 'general'));
   return deptRoom ? `${code}-${String(n).padStart(2, '0')}` : null;
@@ -458,7 +469,7 @@ const objects = slots
   .map((s) => ({ id: `obj-${useCaseFor(s)}`, x: s.x, y: s.y, useCaseId: useCaseFor(s) }))
   .filter((o) => o.useCaseId);
 
-const spawn = { x: 14, y: 58 }; // in the reception, left of the sofa corner
+const spawn = { x: 22, y: 40 }; // middle of the reception, straight above its doorway
 if (at(spawn.x, spawn.y) !== '.' || props.some((p) => p.solid !== false && p.layer !== 'floor' && spawn.x >= p.x && spawn.x < p.x + p.w && spawn.y >= p.y && spawn.y < p.y + p.h)) {
   throw new Error('Spawn tile is not free floor');
 }

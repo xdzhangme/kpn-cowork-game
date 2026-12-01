@@ -73,6 +73,7 @@
     <nav class="tabs" role="tablist" data-i18n-aria="tabs.label">
       <button type="button" role="tab" id="tab-game" aria-controls="panel-game" data-tab="game" data-i18n="tab.game"></button>
       <button type="button" role="tab" id="tab-library" aria-controls="panel-library" data-tab="library" data-i18n="tab.library"></button>
+      <button type="button" role="tab" id="tab-generator" aria-controls="panel-generator" data-tab="generator" data-i18n="tab.generator"></button>
       <button type="button" role="tab" id="tab-start" aria-controls="panel-start" data-tab="start" data-i18n="tab.start"></button>
       <button type="button" role="tab" id="tab-rai" aria-controls="panel-rai" data-tab="rai" data-i18n="tab.rai"></button>
     </nav>
@@ -88,6 +89,10 @@
       <section role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
         <a class="skip" href="#lib-results" data-i18n="skip.results"></a>
         <div id="library-list" class="pane kpn-doc"></div>
+      </section>
+      <section role="tabpanel" id="panel-generator" aria-labelledby="tab-generator" hidden>
+        <a class="skip" href="#gen-form" data-i18n="skip.generator"></a>
+        <div id="generator-pane" class="kpn-doc gen-page"></div>
       </section>
       <section role="tabpanel" id="panel-start" aria-labelledby="tab-start" hidden>
         <div id="start-pane" class="kpn-doc"></div>

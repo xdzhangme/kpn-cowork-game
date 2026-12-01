@@ -2,9 +2,10 @@
 // share action bar (Create share image / Export CSV / Copy summary / Clear book).
 // Both the pixel game overlay and the kpn-doc library section build on this; `L(key)`
 // supplies the strings and `theme` selects the class vocabulary.
-import { bookEntries, bookCsv, bookSummary, clearBook, downloadBookCsv, downloadText, toggleFavourite, ratingSummary } from './favfeedback.js';
+import { bookEntries, bookCsv, bookSummary, clearBook, downloadBookCsv, toggleFavourite, ratingSummary } from './favfeedback.js';
 import { bookImageBlob } from './share-image.js';
 import { openFeedbackDialog, starsNode } from './feedback-dialog.js';
+import { copyText } from './clipboard.js';
 
 const FILTERS = ['all', 'fav', 'rated'];
 
@@ -31,31 +32,6 @@ export function toast(msg) {
 }
 
 const stampName = (ext) => `cowork-my-book-${new Date().toISOString().slice(0, 10)}.${ext}`;
-
-// Copies text; returns true on success. Falls back to a .txt download when the clipboard
-// is unavailable (e.g. insecure context or file:// in some browsers).
-export async function copyText(text) {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch { /* fall through */ }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand && document.execCommand('copy');
-    ta.remove();
-    if (ok) return true;
-  } catch { /* fall through */ }
-  downloadText(stampName('txt'), text, 'text/plain');
-  return false;
-}
 
 async function copyImage(blob) {
   try {
@@ -147,8 +123,8 @@ export function buildBookView({ useCases, L: rawL, theme = 'px', onPlay, confirm
     }
   }));
   row1.appendChild(mk('', '⬇', 'book.exportCsv', () => { downloadBookCsv(useCases); toast(L('book.csvSaved')); }));
-  row1.appendChild(mk('', '📋', 'book.copySummary', async () => {
-    const ok = await copyText(bookSummary(useCases));
+  row1.appendChild(mk('', '📋', 'book.copySummary', async (e) => {
+    const ok = await copyText(bookSummary(useCases), { anchor: e.currentTarget });
     toast(L(ok ? 'book.copied' : 'book.copyFallback'));
   }));
   row2.appendChild(mk('pill--danger', '', 'book.clear', async () => {
@@ -165,7 +141,7 @@ export function buildBookView({ useCases, L: rawL, theme = 'px', onPlay, confirm
     const li = h('li', 'book-card');
     li.dataset.id = e.id;
     const head = h('div', 'book-card-head');
-    head.appendChild(h('span', 'book-id', e.id));
+    head.appendChild(h('span', 'book-id', e.custom ? L('gen.custom') : e.id));
     head.appendChild(h('span', 'book-dept', e.department));
     if (e.favourite) head.appendChild(h('span', 'book-fav-mark', '♥'));
     li.appendChild(head);
@@ -183,13 +159,15 @@ export function buildBookView({ useCases, L: rawL, theme = 'px', onPlay, confirm
     li.appendChild(meta);
     if (e.comment) li.appendChild(h('blockquote', 'book-comment', e.comment));
     const actions = h('div', 'book-card-actions');
-    const play = h('button', `${btnBase} book-play`, L('book.play'));
+    const play = h('button', `${btnBase} book-play`, L(e.custom ? 'book.reopen' : 'book.play'));
     play.type = 'button';
     play.addEventListener('click', () => onPlay?.(e));
     actions.appendChild(play);
     const rate = h('button', `${btnBase} book-rate`, L(e.stars > 0 ? 'book.rateAgain' : 'book.rate'));
     rate.type = 'button';
-    rate.addEventListener('click', () => openFeedbackDialog(e.uc, { onDone: refresh }));
+    // Custom tasks have no use-case record; a minimal stand-in keeps the feedback dialog working.
+    const ucForRating = e.uc ?? { id: e.id, title: { en: e.title, nl: e.title } };
+    rate.addEventListener('click', () => openFeedbackDialog(ucForRating, { onDone: refresh }));
     actions.appendChild(rate);
     const fav = h('button', `${btnBase} book-unfav`, L(e.favourite ? 'book.unfavourite' : 'book.favourite'));
     fav.type = 'button';

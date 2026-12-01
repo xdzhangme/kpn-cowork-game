@@ -3,6 +3,7 @@
 // `content/doc-strings.json`; the game keeps using `i18n.js`.
 import { config } from './config.js';
 import { getLang } from './i18n.js';
+import { copyText } from './clipboard.js';
 import strings from './content/doc-strings.json';
 
 // Looks a key up in the current language (English fallback) and fills `{var}` placeholders.
@@ -56,11 +57,11 @@ export function withMarks(text) {
 export const svg = (paths, size = 24) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 
-// Copies text to the clipboard and reports the outcome through the button label.
+// Copies text to the clipboard and reports the outcome through the button label. When nothing
+// could write to the clipboard the shared manual-copy panel opens and the label stays idle.
 export async function copyWithFeedback(button, text, okLabel, idleLabel) {
   try {
-    await navigator.clipboard.writeText(text);
-    button.textContent = okLabel;
+    if (await copyText(text, { anchor: button })) button.textContent = okLabel;
   } catch {
     button.textContent = '!';
   }

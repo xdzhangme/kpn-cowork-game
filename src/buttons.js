@@ -2,6 +2,7 @@
 import { getLang, LANGS, onLangChange, pick, setLang, t } from './i18n.js';
 import { buildBookView } from './book-view.js';
 import { onFavouritesChange, onFeedbackChange } from './favfeedback.js';
+import { GENERATOR_ID } from './generator-ui.js';
 import { blocked } from './player.js';
 import { completedIds, onProgressChange, progressCounts, resetProgress } from './progress.js';
 import { roomDept } from './rooms.js';
@@ -12,9 +13,13 @@ import { drawMap, mapSize } from './tilemap.js';
 
 const DEPT_KEY = 'department';
 const TUTORIAL_KEY = 'tutorial-seen';
-const TUTORIAL_STEPS = 6;
+const TUTORIAL_STEPS = 7;
+// Map objects that share the use-case pipeline but are not cases (explainer, generator).
+const STUB_DEPTS = new Set(['intro', 'generator']);
 // Dispatch this on window (e.g. from the header Guide button) to open the How to play guide.
 export const OPEN_GUIDE = 'open-guide';
+// Dispatch this on window with detail.roomId to teleport the player to that room (same as the Map's Go).
+export const JUMP_TO_ROOM = 'jump-to-room';
 // Dispatch this on window (detail.filter optional: all | fav | rated) to open the My book overlay.
 export const OPEN_MY_BOOK = 'open-my-book';
 
@@ -316,7 +321,7 @@ export function initButtons({ container, map, useCases, player, mapView }) {
   // ---- My book (favourites + ratings) ----
   let bookFilter = 'all';
   let bookView = null;
-  const bookCases = useCases.filter((u) => u.meta.department !== 'intro');
+  const bookCases = useCases.filter((u) => !STUB_DEPTS.has(u.meta.department));
   // Pixel-style confirm used by the "Clear book" pill; resolves true when the player confirms.
   function bookConfirm(message) {
     return new Promise((resolve) => {
@@ -340,7 +345,12 @@ export function initButtons({ container, map, useCases, player, mapView }) {
       filter: bookFilter,
       onFilter: (f) => { bookFilter = f; },
       confirm: bookConfirm,
-      onPlay: (e) => window.dispatchEvent(new CustomEvent(OPEN_USE_CASE, { detail: { useCaseId: e.id, source: 'book' } })),
+      onPlay: (e) => {
+        const detail = e.custom
+          ? { useCaseId: GENERATOR_ID, prefill: e.custom.input, source: 'book' }
+          : { useCaseId: e.id, source: 'book' };
+        window.dispatchEvent(new CustomEvent(OPEN_USE_CASE, { detail }));
+      },
     });
     body.append(bookView.node);
   }
@@ -379,6 +389,10 @@ export function initButtons({ container, map, useCases, player, mapView }) {
     open('tutorial');
   };
   window.addEventListener(OPEN_GUIDE, openGuide);
+  window.addEventListener(JUMP_TO_ROOM, (e) => {
+    const room = map.rooms.find((r) => r.id === e.detail?.roomId);
+    if (room) jumpTo(room);
+  });
 
   // ---- Bar ----
   const items = [
@@ -401,7 +415,7 @@ export function initButtons({ container, map, useCases, player, mapView }) {
   const summary = el('span', 'px-bar-summary');
   container.append(summary);
   const updateSummary = () => {
-    const c = progressCounts(useCases.filter((u) => u.meta.department !== 'intro'));
+    const c = progressCounts(useCases.filter((u) => !STUB_DEPTS.has(u.meta.department)));
     summary.textContent = `${c.completed} / ${c.total} ${t('panel.completed')}`;
   };
   onProgressChange(updateSummary);

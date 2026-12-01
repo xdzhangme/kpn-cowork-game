@@ -3,6 +3,7 @@
 // cards with copyable examples, a guide to this library, and the recurring-workflow checklist.
 // The folder/orbit animations of the reference are replaced by plain lists (see docs/PRD.md).
 import { onLangChange } from './i18n.js';
+import { copyText } from './clipboard.js';
 import { el, rich, svg, tr } from './doc-i18n.js';
 
 const CHECK = svg('<path d="M5 12.5l4 4L19 7"/>', 16);
@@ -95,10 +96,9 @@ function buildExtend() {
     const copy = el('button', { type: 'button', class: 'copy-button', 'aria-label': tr('start.ext.copyLabel', { capability: name }), text: tr('start.ext.copy') });
     const statusP = el('p', { class: 'copy-status small', 'aria-live': 'polite' });
     copy.addEventListener('click', async () => {
-      if (!navigator.clipboard) { statusP.textContent = tr('start.ext.copy.unavailable'); return; }
       try {
-        await navigator.clipboard.writeText(pre.textContent);
-        statusP.textContent = tr('start.ext.copy.success');
+        // false = the manual-copy panel opened with the text pre-selected.
+        statusP.textContent = (await copyText(pre.textContent, { anchor: copy })) ? tr('start.ext.copy.success') : tr('start.ext.copy.unavailable');
       } catch (err) {
         statusP.textContent = err?.name === 'NotAllowedError' ? tr('start.ext.copy.denied') : tr('start.ext.copy.failed', { message: err?.message ?? '' });
       }

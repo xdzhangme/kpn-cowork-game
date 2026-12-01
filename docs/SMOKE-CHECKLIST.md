@@ -13,7 +13,7 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 - [ ] The office map renders on the canvas and the player is visible in the lobby at the bottom of the building. Room signs read Consumer, Business SME, Tailored Solutions, Business LCE, Network Ops & IT, Wholesale, People & Learning, Finance & Control, General and Chat vs Cowork.
 
 ## Tabs
-- [ ] Four tabs are present: Tutorial Game, Use Case Library, How to start, Responsible AI.
+- [ ] Five tabs are present: Tutorial Game, Use Case Library, Cowork task generator, How to start, Responsible AI.
 - [ ] Clicking each tab shows only its panel; the selected tab is highlighted.
 - [ ] How to start shows the hero with the mock Cowork run (steps light up, Approve completes it, Replay restarts), the Cowork vs Chat toggle, the five steps, Extend Cowork cards, the library folder (click the yellow folder: six pages fan out; hover or focus a page to preview it in the right card; its link switches tab) and the recurring-workflows ring (five stages auto-advance about every 4.5 s while on screen; hovering pauses, clicking a stage selects it and stops auto-advance; the marker dot and yellow pill move to the active stage). Responsible AI shows four groups (Data, Oversight, Region and cost, Limits), ten tiles, the two "off" tenant chips and the banner; hovering or focusing a tile lifts and tilts it and fades in the green pixel texture. Both panes switch to Dutch with NL.
 - [ ] Disclaimer button opens the dialog; Close dismisses it.
@@ -24,9 +24,22 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 - [ ] Switch back to English.
 
 ## Intro room
-- [ ] The side panel nudges new players to visit the Chat vs Cowork room first.
+- [ ] The side panel starts with two clickable cards (Chat vs Cowork, Cowork task generator) and nudges new players to visit the Chat vs Cowork room first; clicking the nudge or the Chat vs Cowork card jumps the player next to the explainer and opens it. Case titles in the panel are clickable and open that scenario directly.
 - [ ] Press E at the explainer object: the monitor overlay opens with the Chat vs Cowork introduction; Next walks through all screens; the last screen's button says Done and closes the overlay.
 - [ ] After that, the nudge in the side panel disappears.
+
+## Cowork task generator
+- [ ] From the lobby, the generator room is directly to the right; its desk (or the panel card) opens the "Build your own Cowork task" dialog. The NPC in the room gives a Chat-vs-Cowork tip with a Microsoft Learn source.
+- [ ] Generate with a one-word task shows the "describe your task" error; "Clean up my inbox: triage the unread mails, draft replies and archive the noise" matches *Inbox -> actions*; "Reconcile the supplier invoices against the purchase orders" matches *Reconciliation*; "please do stuff" shows the no-match guidance with the FAQ table and a "Copy a prompt to ask Copilot" button.
+- [ ] The result table has Copilot Chat on the left and Copilot Cowork (green) on the right; the Speed row reads "Seconds to minutes ..." / "Minutes to hours ..."; nowhere are credits, prices, Light/Medium/Heavy tiers or hours-saved figures shown.
+- [ ] Changing "How often?" to Scheduled adds a Trigger row and a "Run this [every ...]" constraint to the assignment without pressing Generate again (live update); ticking an output chip changes "What you get" and "Final result".
+- [ ] Copy assignment shows "Copied!" and the clipboard holds the Goal/Inputs/Steps text; Open Copilot opens the Cowork link in a new tab; Sources expands to official Microsoft links only; the disclaimer line is present.
+- [ ] The heart saves the task into My book as "Custom task" (also in Export CSV and the share image); its Play button reopens the generator with the same text.
+- [ ] The "Cowork task generator" tab shows the KPN-style page: green hero band with the "Chat answers. Cowork finishes." sticker, white form card overlapping the hero, pill chips that fill yellow when selected, segmented "How often?" pills, lime "Generate comparison" + outlined "Clear"; the result shows two cards side by side at >= 1024px (Cowork with a "Recommended" pill), the assignment card with Copy / Open Copilot / Save to My book, Sources and the disclaimer. Library > "Build your own Cowork task" tile and a custom task's Play button in My book (Library side) switch to this tab. EN/NL switches labels (NL assignment starts with "Doel:").
+- [ ] In the game the generator dialog is the same width/height class as the Map and My book dialogs (min(900px, 94vw), 86vh, 3px borders, Jersey 10 labels) and scrolls inside itself at 1280x720; no page scroll on the Tutorial Game tab from 1280x720 to 1920x1080.
+
+## Copy fallback
+- [ ] In a sandboxed iframe without clipboard permission (or with `window.__forceCopyFallback = true` in the console), every Copy button opens a panel with the text selected and a "Press Ctrl+C / Cmd+C" hint instead of a false "Copied!".
 
 ## Scenario player
 - [ ] Walk next to a use-case object and press E: a large monitor overlay opens over the map (not a side card). Movement is blocked while it is open.
@@ -38,6 +51,8 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 - [ ] Reaching Act 4 marks the case complete: the room sign counter increases, a reward appears in the room and the bottom bar counter increases (out of 50).
 - [ ] "I tried this at work" checkbox toggles and survives a reload. Copy prompt copies the full labelled prompt and the button reads "Copied!" for a moment; Open Cowork opens the Cowork link (`coworkUrl` in `src/config.js`) in a new tab.
 - [ ] Check at least CON-01, GEN-01 and FIN-01 (hand-polished: named files, several messages, a specific deliverable), one unpolished case (template-generated content, e.g. LCE-02) and NOI-05 (two approval pauses).
+- [ ] Act 1 scenes differ per case: NOI-01 shows server racks and a status panel, GEN-01 a meeting table with colleagues, FIN-03 spreadsheets on the wall with binder stacks, GEN-04 envelopes everywhere, PLA-03 a presentation screen and chairs, CON-01 a service counter with a queue, PLA-02 boxes and a trolley, LCE-04 a lone desk with folders. Reopening the same case shows the identical picture.
+- [ ] Act 4 shows a smaller "after" picture of the same room above the deliverable: no folders / envelopes / tickets, output icons matching the case's apps (Word page, slide, Excel grid, sent mail, Teams card) and a green check in the corner; no red badges remain.
 
 ## Favourites and feedback
 - [ ] The heart in the scenario header toggles a favourite (filled red when on) and stays on across all four acts; the Tasks panel shows "1 favourite case" with "Browse favourites" and "Open My book" buttons.
@@ -69,7 +84,7 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 - [ ] Click a desk with a bubble: the player walks next to it and the scenario opens. Click an NPC: the player walks over and the tip dialog opens. Canvas clicks are ignored while any dialog is open.
 - [ ] Tasks panel shows progress, unlocked rewards and the next recommended case.
 - [ ] Today's tasks lists only "Start here" (the explainer) and "Required" (your department plus the general cases); there is no "Optional exploration" section.
-- [ ] Map button shows the whole office: department rooms across the upper and middle floors along branching corridors, General and Chat vs Cowork on the right of the main corridor, and the workspace, cafeteria, lounge, print room and lobby scattered along the bottom. Every room's short name is drawn inside its rectangle; clicking a room on the map or its button in the list moves the player there (check a top-door room such as Consumer and a left-door room such as General). The department picker shows an arrow to the chosen room's door.
+- [ ] Map button shows the whole office: the lobby in the centre with Chat vs Cowork on its left and the Cowork task generator on its right, department rooms across the upper floors along branching corridors, General on the central spine, and the workspace, cafeteria, lounge and print room along the bottom. Every room's short name is drawn inside its rectangle; clicking a room on the map or its button in the list moves the player there (check a top-door room such as Finance and a left-door room such as General). The department picker shows an arrow to the chosen room's door. The How-to-play guide has a "Jump anywhere with the Map" step.
 - [ ] Reload the page: progress and rewards are kept.
 
 ## Talking NPCs

@@ -5,6 +5,7 @@ import { getLang, onLangChange } from './i18n.js';
 import { isCompleted, onProgressChange } from './progress.js';
 import { favouriteCount, isFavourite, onFavouritesChange, onFeedbackChange, ratedCount } from './favfeedback.js';
 import { buildBookView } from './book-view.js';
+import { OPEN_GENERATOR } from './generator-ui.js';
 import { text } from './usecases.js';
 import { buildCard } from './doc-card.js';
 import { el, tr } from './doc-i18n.js';
@@ -221,7 +222,7 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
       useCases, L: tr, theme: 'doc', filter: bookFilter,
       onFilter: (f) => { bookFilter = f; },
       confirm: bookConfirm,
-      onPlay: (e) => onOpenInGame(e.id),
+      onPlay: (e) => (e.custom ? openGenerator(e.custom.input) : onOpenInGame(e.id)),
     });
     book.replaceChildren(
       el('div', { class: 'co-head' }, el('h2', { id: 'lib-book-title', text: tr('book.title') }), el('p', { text: tr('book.lead') })),
@@ -239,6 +240,10 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
     update();
     main.querySelector('#lib-book-title')?.scrollIntoView({ block: 'start' });
   }
+
+  // Cowork task generator lives on its own page tab; the Library only links to it.
+  const openGenerator = (prefill) =>
+    window.dispatchEvent(new CustomEvent(OPEN_GENERATOR, { detail: { where: 'tab', prefill } }));
   const renderChips = () => {
     const active = GROUPS.flatMap((g) => [...state.sel[g]].map((id) => ({ g, id })));
     chips.replaceChildren();
@@ -340,8 +345,14 @@ export function initLibraryUI(root, { useCases, hasObject = () => false, onOpenI
       el('span', { class: 'co-count', text: tr('book.tileCount', { fav: favN, rated: fbN }) }),
       el('span', { class: 'co-arrow', 'aria-hidden': 'true', text: '→' }));
     bookTile.addEventListener('click', () => openBook('all'));
+    const genTile = el('button', { type: 'button', class: 'co-tile co-gen', id: 'lib-gen-tile', 'aria-label': tr('gen.tileLabel') },
+      el('span', { class: 'co-ico', 'aria-hidden': 'true', text: '🛠' }), el('span', { class: 'co-name', text: tr('gen.title') }),
+      el('span', { class: 'co-count', text: tr('gen.tileCount') }),
+      el('span', { class: 'co-arrow', 'aria-hidden': 'true', text: '→' }));
+    genTile.addEventListener('click', () => openGenerator());
     landing.replaceChildren(
       el('div', { class: 'co-head' }, el('h2', { id: 'co-title', text: tr('lib.landingTitle') }), el('p', { text: tr('lib.landingLead') })),
+      group(tr('gen.groupTitle'), [genTile], 'co-grp-gen'),
       group(tr('lib.businessAreas'), depts.map((id, i) => tile(id, TILE_FILLS[i % TILE_FILLS.length])), 'co-themes'),
       ...(ids.includes('general') ? [group(tr('lib.general'), [tile('general')], 'co-grp-general')] : []),
       group(tr('book.title'), favN ? [favTile, bookTile] : [bookTile], 'co-grp-fav'),

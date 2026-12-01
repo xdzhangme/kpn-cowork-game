@@ -23,6 +23,9 @@
     { "id": "sales-short-1", "room": "intro", "kind": "human", "behavior": "wander", "look": { "skin": "#ecc19a", "hair": "curly", "hairColor": "#b8442c", "top": "red", "bottom": "accentDark", "height": "short" } },
     { "id": "sales-jellyleaf", "room": "intro", "kind": "creature", "model": "jellyleaf", "color": "tintBlush", "accent": "tintSage", "behavior": "wander" },
 
+    { "id": "generator-facilitator-1", "room": "generator", "kind": "human", "behavior": "idle", "tip": "tip-44", "look": { "skin": "#bf8153", "hair": "bun", "hairColor": "#3a2c28", "top": "tintMint", "bottom": "accentDark", "glasses": "clear", "build": "slim" } },
+    { "id": "generator-sketch-bot", "room": "generator", "kind": "robot", "model": "screen", "color": "tintMint", "accent": "accent", "behavior": "wander" },
+
     { "id": "legal-white-cane-1", "room": "tso", "kind": "human", "behavior": "idle", "look": { "skin": "#744526", "hair": "short", "hairColor": "#3a2c28", "top": "accent", "bottom": "accentDark", "cane": "white", "glasses": "dark" } },
     { "id": "legal-beard-1", "room": "tso", "kind": "human", "behavior": "wander", "look": { "skin": "#d9a574", "hair": "short", "hairColor": "#3a2c28", "beard": true, "top": "tintSky", "bottom": "accentDark", "build": "broad" } },
 

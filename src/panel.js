@@ -2,6 +2,14 @@ import { onLangChange, pick, t } from './i18n.js';
 import { completedIds, onProgressChange, progressCounts } from './progress.js';
 import { favouriteCount, onFavouritesChange, onFeedbackChange, ratedCount } from './favfeedback.js';
 import { OPEN_MY_BOOK } from './buttons.js';
+import { EXPLAINER_ID } from './scenario.js';
+import { GENERATOR_ID } from './generator-ui.js';
+
+// Rooms that are not use cases but deserve a card at the top of the panel; caveman copy on purpose.
+const ROOM_CARDS = [
+  { id: EXPLAINER_ID, room: 'intro', icon: '💬' },
+  { id: GENERATOR_ID, room: 'generator', icon: '🛠' },
+];
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -18,6 +26,20 @@ function bookButton(label, filter) {
   return b;
 }
 
+function roomCard(card, onOpen) {
+  const b = el('button', 'gp-room-card');
+  b.type = 'button';
+  b.dataset.room = card.room;
+  b.append(
+    el('span', 'gp-room-icon', card.icon),
+    el('strong', 'gp-room-title', t(`panel.card.${card.room}.title`)),
+    el('span', 'gp-room-text', t(`panel.card.${card.room}.text`)),
+    el('span', 'gp-room-go', `${t('panel.card.go')} →`),
+  );
+  b.addEventListener('click', () => onOpen(card.id));
+  return b;
+}
+
 // "plant-fern" -> "Plant fern"
 function rewardName(id) {
   const s = id.replace(/-/g, ' ');
@@ -28,9 +50,10 @@ function rewardName(id) {
  * Right-side game panel: progress, unlocked rewards, next recommended case and how to play.
  * Use cases themselves open in the scenario overlay (scenario.js), not here.
  * options.introSeen(): hides the "visit the intro room" nudge once the player has been there.
+ * options.onOpen(useCaseId): teleport next to that object and open it (room cards, nudge, next case).
  */
-export function initCardPanel(container, useCases, { introSeen = () => true } = {}) {
-  const cases = useCases.filter((u) => u.meta.department !== 'intro');
+export function initCardPanel(container, useCases, { introSeen = () => true, onOpen = () => {} } = {}) {
+  const cases = useCases.filter((u) => u.meta.department !== 'intro' && u.meta.department !== 'generator');
 
   function render() {
     const done = new Set(completedIds());
@@ -42,7 +65,16 @@ export function initCardPanel(container, useCases, { introSeen = () => true } = 
     head.append(el('h3', 'uc-title', t('panel.idle.title')));
     const body = el('div', 'uc-body');
     body.append(el('p', 'gp-hint', t('panel.hint')));
-    if (!introSeen()) body.append(el('p', 'gp-nudge', t('panel.intro.hint')));
+    if (!introSeen()) {
+      const nudge = el('button', 'gp-nudge', t('panel.intro.hint'));
+      nudge.type = 'button';
+      nudge.addEventListener('click', () => onOpen(EXPLAINER_ID));
+      body.append(nudge);
+    }
+    body.append(el('h4', 'uc-label', t('panel.rooms')));
+    const cards = el('div', 'gp-room-cards');
+    ROOM_CARDS.forEach((c) => cards.append(roomCard(c, onOpen)));
+    body.append(cards);
     body.append(
       el('h4', 'uc-label', t('panel.progress')),
       el('p', 'gp-progress', `${counts.completed} / ${counts.total} ${t('panel.completed')}`),
@@ -57,7 +89,16 @@ export function initCardPanel(container, useCases, { introSeen = () => true } = 
       body.append(el('p', 'placeholder', t('panel.rewards.none')));
     }
     body.append(el('h4', 'uc-label', t('panel.next')));
-    body.append(next ? el('p', 'gp-next', `${next.id} · ${pick(next.title)}`) : el('p', 'placeholder', t('panel.next.none')));
+    if (next) {
+      const link = el('button', 'gp-next gp-next--link', `${next.id} · ${pick(next.title)}`);
+      link.type = 'button';
+      link.title = t('panel.next.open');
+      link.dataset.useCase = next.id;
+      link.addEventListener('click', () => onOpen(next.id));
+      body.append(link);
+    } else {
+      body.append(el('p', 'placeholder', t('panel.next.none')));
+    }
     const favN = favouriteCount();
     body.append(el('h4', 'uc-label', t('fav.title')),
       el('p', 'gp-progress', `${favN} ${t(favN === 1 ? 'fav.countOne' : 'fav.count')}`),

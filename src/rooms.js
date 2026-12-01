@@ -3,10 +3,12 @@ import { tileAt } from './tilemap.js';
 
 export const DEPT_KEY = 'department';
 
-// Rooms that carry use cases: department rooms, the general room and the Chat vs Cowork intro room.
-const caseRoom = (r) => r.type === 'department' || r.type === 'general' || r.type === 'intro';
+// Rooms that carry use cases: department rooms, the general room, the Chat vs Cowork intro room and the
+// Cowork task generator room (one object each for the last two; roomProgress reports total 0 for them
+// until main.js registers their stub use cases, and the sign plate is skipped while total is 0).
+const caseRoom = (r) => r.type === 'department' || r.type === 'general' || r.type === 'intro' || r.type === 'generator';
 
-// Room ids double as use case department ids (con, sme, ... , general, intro).
+// Room ids double as use case department ids (con, sme, ... , general, intro, generator).
 export const roomDept = (room) => (room.type === 'department' ? room.dept : room.id);
 
 export function roomAtPixel(map, x, y) {
@@ -85,3 +87,4 @@ export function pickableRooms(map) {
 }
 
 export const introRoom = (map) => map.rooms.find((r) => r.type === 'intro') ?? null;
+export const generatorRoom = (map) => map.rooms.find((r) => r.type === 'generator') ?? null;

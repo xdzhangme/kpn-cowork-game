@@ -186,12 +186,45 @@ export const downloadFavouritesMd = (useCases) => downloadText(`cowork-favourite
 export const downloadFavouritesJson = (useCases) => downloadText(`cowork-favourites-${stamp()}.json`, favouritesJson(useCases), 'application/json');
 export const downloadFeedbackCsv = (useCases) => downloadText(`cowork-feedback-${stamp()}.csv`, feedbackCsv(useCases), 'text/csv');
 
+// ---- custom tasks from the Cowork task generator ----
+// { [id]: { id: 'custom-<ts>', title, department, archetype, input, date, lang } }; saving one also favourites it.
+export const CUSTOM_KEY = 'customTasks';
+const customs = () => {
+  const v = read(CUSTOM_KEY, {});
+  return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+};
+export const customTasks = () => Object.values(customs());
+export const getCustomTask = (id) => customs()[id] ?? null;
+export const isCustomId = (id) => typeof id === 'string' && id.startsWith('custom-');
+
+export function saveCustomTask({ title, department = '', archetype = '', input = {} }) {
+  const all = customs();
+  const id = `custom-${Date.now().toString(36)}`;
+  all[id] = { id, title: String(title ?? '').trim().slice(0, 140), department, archetype, input, date: new Date().toISOString(), lang: getLang() };
+  write(CUSTOM_KEY, all);
+  if (!favs().includes(id)) toggleFavourite(id);
+  return all[id];
+}
+
+export function removeCustomTask(id) {
+  const all = customs();
+  if (!all[id]) return;
+  delete all[id];
+  write(CUSTOM_KEY, all);
+  if (favs().includes(id)) toggleFavourite(id);
+}
+// Unfavouriting a custom task forgets it entirely (it has no other home).
+window.addEventListener(FAV_CHANGE, (e) => {
+  if (e.detail?.useCaseId && isCustomId(e.detail.useCaseId) && !e.detail.favourite) removeCustomTask(e.detail.useCaseId);
+});
+
 // ---- "My book": favourites and ratings as one browsable list ----
 
-// Removes every favourite and rating (after the caller confirmed).
+// Removes every favourite, rating and custom task (after the caller confirmed).
 export function clearBook() {
   write(FAV_KEY, []);
   write(FEEDBACK_KEY, {});
+  write(CUSTOM_KEY, {});
   emit(FAV_CHANGE, { useCaseId: null, favourite: false, cleared: true });
   emit(FEEDBACK_CHANGE, { useCaseId: null, feedback: null, cleared: true });
 }
@@ -201,6 +234,7 @@ export const bookCount = () => new Set([...favs(), ...feedbackList().map((f) => 
 /**
  * One entry per case that is favourited or rated:
  * { id, uc, title, department, roles, tools, favourite, stars, comment, date, lang }.
+ * Custom tasks saved from the generator appear with uc: null and custom: { archetype, input }.
  * Favourites come first in the order they were added, then other rated cases, newest first.
  */
 export function bookEntries(useCases, filter = 'all') {
@@ -210,9 +244,16 @@ export function bookEntries(useCases, filter = 'all') {
   feedbackList().slice().reverse().forEach((f) => { if (!ids.includes(f.id)) ids.push(f.id); });
   const entries = ids.map((id) => {
     const uc = map.get(id);
-    if (!uc) return null;
-    const d = text(uc);
     const f = ratings[id]?.stars > 0 ? ratings[id] : null;
+    if (!uc) {
+      const c = getCustomTask(id);
+      if (!c) return null;
+      return {
+        id, uc: null, custom: c, title: c.title, department: c.department || t('gen.custom'), roles: [], tools: [],
+        favourite: true, stars: f?.stars ?? 0, comment: f?.comment ?? '', date: f?.date ?? c.date, lang: f?.lang ?? c.lang,
+      };
+    }
+    const d = text(uc);
     return {
       id, uc, title: d.title, department: deptName(uc), roles: d.roles ?? [], tools: uc.capabilities ?? [],
       favourite: favs().includes(id), stars: f?.stars ?? 0, comment: f?.comment ?? '', date: f?.date ?? '', lang: f?.lang ?? '',

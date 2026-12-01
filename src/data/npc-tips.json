@@ -386,6 +386,15 @@
       "source": "https://adoption.microsoft.com/en-us/champions-community/",
       "sourceTitle": "Microsoft Champions Community",
       "sourceSite": "Microsoft Adoption"
+    },
+    {
+      "id": "tip-44",
+      "topic": "generator",
+      "en": "Not sure whether a task is a Chat job or a Cowork job? Copilot Chat is fast, focused, single-task support; Cowork does end-to-end work across multiple apps and pauses for your approval. Try the task generator at this desk.",
+      "nl": "Twijfel je of een taak voor Chat of voor Cowork is? Copilot Chat is snelle, gerichte hulp voor een enkele taak; Cowork doet werk van begin tot eind in meerdere apps en pauzeert voor jouw akkoord. Probeer de taakgenerator aan dit bureau.",
+      "source": "https://learn.microsoft.com/en-us/copilot/cowork/cowork-faq",
+      "sourceTitle": "Microsoft 365 Copilot Cowork FAQ",
+      "sourceSite": "Microsoft Learn"
     }
   ]
 }

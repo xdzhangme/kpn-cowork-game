@@ -8,8 +8,9 @@ import { feedbackPending, getFeedback, heartButton } from './favfeedback.js';
 import { openFeedbackDialog, starsNode } from './feedback-dialog.js';
 import { OPEN_USE_CASE } from './rules.js';
 import { polish, shortCopy, text } from './usecases.js';
-import { playerPortrait, sceneCanvas } from './scenario-scene.js';
+import { afterSceneCanvas, playerPortrait, sceneCanvas } from './scenario-scene.js';
 import { storage } from './storage.js';
+import { copyText } from './clipboard.js';
 import intro from './content/intro.json';
 
 export const EXPLAINER_ID = intro.id;
@@ -245,9 +246,11 @@ export function initScenarioPlayer({ useCases, coworkUrl = config.coworkUrl, tar
     const row = el('div', 'sc-takeaway-row');
     const copy = button(t('sc.copy'), 'sc-copy', async () => {
       try {
-        await navigator.clipboard.writeText(fullPrompt(uc));
-        copy.textContent = t('sc.copied');
-        copy.classList.add('is-copied');
+        // false = the manual-copy panel is open; the button keeps its idle label then.
+        if (await copyText(fullPrompt(uc), { anchor: copy })) {
+          copy.textContent = t('sc.copied');
+          copy.classList.add('is-copied');
+        }
       } catch {
         copy.textContent = t('sc.copyFailed');
       }
@@ -467,10 +470,11 @@ export function initScenarioPlayer({ useCases, coworkUrl = config.coworkUrl, tar
     view.append(el('p', 'sc-lead', t('sc.outcome.lead')));
     const grid = el('div', 'sc-outcome-grid');
     const left = el('div', 'sc-outcome-main');
+    const short = shortCopy(uc);
+    left.append(afterSceneCanvas(uc, { files: (d.safety?.sources ?? []).map((s) => ({ name: s.name })), short }));
     left.append(el('h3', 'sc-h', t('sc.outcome.deliverable')), deliverable(uc, getLang()));
     if (d.run?.good?.ask) left.append(bubble(t('sc.cowork'), d.run.good.ask, 'cowork'));
     const right = el('div', 'sc-outcome-side');
-    const short = shortCopy(uc);
     const checks = short.done?.length ? short.done : sentences(unbracket(d.prompt?.doneWhen)).slice(0, 3);
     if (checks.length) {
       right.append(el('h3', 'sc-h', t('sc.outcome.checks')));

@@ -13,6 +13,8 @@ import { OPEN_USE_CASE, TALK_NPC } from './rules.js';
 import { createMapView, SCALE } from './tilemap.js';
 import { loadUseCases } from './usecases.js';
 import { EXPLAINER_ID, initScenarioPlayer } from './scenario.js';
+import { GENERATOR_ID, initGeneratorDialog } from './generator-ui.js';
+import { initGeneratorPane } from './generator-pane.js';
 import { drawInteractables, drawPromptAt, loadObjects, nearestInteractable } from './interactables.js';
 import { initRules } from './rules.js';
 import { initNpcTalk } from './npc-talk.js';
@@ -60,6 +62,16 @@ const EXPLAINER_STUB = {
   meta: { department: 'intro', code: 'INTRO' },
   title: { en: 'Chat vs Cowork: start here', nl: 'Chat vs Cowork: begin hier' },
   hook: { en: 'A three-minute tour of why Cowork beats pasting into Chat.', nl: 'Een rondleiding van drie minuten over waarom Cowork wint van plakken in Chat.' },
+};
+
+// The generator room's desk: describe your own task, get Chat vs Cowork and an assignment.
+const GENERATOR_STUB = {
+  id: GENERATOR_ID,
+  icon: 'generator',
+  capabilities: [],
+  meta: { department: 'generator', code: 'GEN' },
+  title: { en: 'Cowork task generator', nl: 'Cowork-taakgenerator' },
+  hook: { en: 'Describe a task. Get Chat vs Cowork side by side, plus a ready-to-paste Cowork assignment.', nl: 'Beschrijf een taak. Krijg Chat vs Cowork naast elkaar, plus een kant-en-klare Cowork-opdracht.' },
 };
 
 // A free tile next to the object (below first), as feet position; null if none is free.
@@ -142,7 +154,7 @@ function initIntro() {
 
 async function boot() {
 const kpnCases = await loadUseCases();
-const useCases = [EXPLAINER_STUB, ...kpnCases];
+const useCases = [EXPLAINER_STUB, GENERATOR_STUB, ...kpnCases];
 const player = createPlayer(officeMap, () => !gamePanel.hidden);
 const objects = loadObjects(officeMap, useCases);
 
@@ -172,13 +184,15 @@ initLibraryUI(document.getElementById('library-list'), {
   onOpenInGame: openInGame,
 });
 initStartPane(document.getElementById('start-pane'));
+initGeneratorPane(document.getElementById('generator-pane'), { showTab });
 initGovernancePane(document.getElementById('rai-pane'));
 applyI18n();
 let active = null;
 initRules(window, () => active, () => !gamePanel.hidden);
 const guide = initGuide(officeMap, document.body);
-initCardPanel(document.getElementById('card'), useCases, { introSeen: guide.introSeen });
+initCardPanel(document.getElementById('card'), useCases, { introSeen: guide.introSeen, onOpen: openInGame });
 initScenarioPlayer({ useCases: kpnCases });
+initGeneratorDialog();
 
 // Each bound object has a reward item two tiles to its right: grey silhouette until the case is finished.
 const rewardProps = objects
