@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import { escapeInlineScripts } from './scripts/inline-script-escape.mjs';
 
 // Relative base so the build works under any GitHub Pages project path.
 // `vite build --mode single` (npm run build:single) produces one self-contained
@@ -47,6 +48,14 @@ export default defineConfig(({ mode }) => {
             // document.write) may never run a deferred `type="module"` script, which left the page
             // blank. The bundle is built as a classic IIFE (no top-level await, no imports) and moved to
             // the end of <body>, where it runs during parsing like any plain inline script.
+            //
+            // Some hosts (VibeHub) then post-process the upload with plain string insertion: a <base>
+            // after <head>, their own <script> before the FIRST </head> and <style>/<script> before the
+            // FIRST </body>. The bundle embeds whole HTML documents as JS strings (the story page, SVG
+            // markup), so without escaping those insertions land inside our script and its injected
+            // </script> truncates the bundle ("Unexpected end of input"). Every structural tag inside
+            // inline script text is therefore written as \x3C…, which JS strings, template literals and
+            // regex literals all decode back to "<". scripts/check-single.mjs guards the invariant.
             name: 'single-file-classic-script',
             enforce: 'post',
             generateBundle: {
@@ -56,7 +65,8 @@ export default defineConfig(({ mode }) => {
                 const re = /<script type="module"(?: crossorigin)?>([\s\S]*?)<\/script>\s*/;
                 const m = page && String(page.source).match(re);
                 if (!m) throw new Error('single build: inlined module script not found');
-                page.source = String(page.source).replace(re, '').replace('</body>', () => `<script>${m[1]}</script>\n</body>`);
+                const moved = String(page.source).replace(re, '').replace('</body>', () => `<script>${m[1]}</script>\n</body>`);
+                page.source = escapeInlineScripts(moved);
               },
             },
           },

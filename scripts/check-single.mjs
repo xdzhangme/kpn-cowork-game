@@ -1,6 +1,7 @@
 // Guards the single-file build (npm run build:single): dist-single/index.html must open from
 // file:// without a server, so it may not reference any external file or call fetch().
 import { readFileSync, statSync } from 'node:fs';
+import { findStructuralTagProblems } from './inline-script-escape.mjs';
 
 const file = new URL('../dist-single/index.html', import.meta.url);
 const html = readFileSync(file, 'utf8');
@@ -21,10 +22,15 @@ for (const m of html.matchAll(/url\((["']?)([^)"']+)\1\)/g)) {
 for (const m of html.matchAll(/\bfetch\(/g)) problems.push(`fetch() call at offset ${m.index}`);
 if (/<script[^>]+src=/.test(html)) problems.push('script with src attribute');
 if (!/kpn-use-cases|"CON-01"/.test(html)) problems.push('use-case data not embedded');
+// Structural tags must appear exactly once and never inside inline script text, otherwise hosts
+// that insert their own markup before the first </head> / </body> break the bundle (VibeHub).
+problems.push(...findStructuralTagProblems(html));
 
 const size = statSync(file).size;
 if (problems.length) {
   console.error(`dist-single/index.html is not self-contained:\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`OK: dist-single/index.html is self-contained (${(size / 1024 / 1024).toFixed(2)} MB)`);
+const tagCounts = [['<head', /<head\b/g], ['</head>', /<\/head>/g], ['<body', /<body\b/g], ['</body>', /<\/body>/g], ['</html>', /<\/html>/g]]
+  .map(([label, re]) => `${label} x${(html.match(re) || []).length}`).join(', ');
+console.log(`OK: dist-single/index.html is self-contained (${(size / 1024 / 1024).toFixed(2)} MB); structural tags ${tagCounts}; no structural tags inside inline scripts`);

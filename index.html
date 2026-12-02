@@ -19,7 +19,10 @@
             box.style.cssText =
               'position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;padding:14px 18px;background:#fff;color:#131313;' +
               'border:4px solid #131313;box-shadow:6px 6px 0 #00c300;font:15px/1.4 Consolas,monospace;white-space:pre-wrap;max-height:40vh;overflow:auto';
-            box.textContent = 'KPN Cowork game could not start.\n' + msg + '\nTry opening the file directly in a browser (double-click), or reload.';
+            var hint = /Unexpected end of input|Unexpected token '<'/.test(msg)
+              ? '\nThe hosting site may have modified the file. / De hostingsite heeft het bestand mogelijk aangepast.'
+              : '';
+            box.textContent = 'KPN Cowork game could not start.\n' + msg + hint + '\nTry opening the file directly in a browser (double-click), or reload.';
             (document.body || document.documentElement).appendChild(box);
           }
           if (document.body) render();

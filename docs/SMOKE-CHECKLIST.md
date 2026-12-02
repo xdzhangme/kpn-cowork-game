@@ -105,6 +105,7 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 - [ ] Double-clicking that file (file://, no server) shows the story entry page with the KPN logo (inlined, no network request) and, after Enter, the game; the Library landing opens; a scenario plays to Act 4 and the feedback dialog appears; My book opens and Create share image / Export CSV produce files.
 - [ ] Browser devtools show no requests other than the file itself.
 - [ ] The file also runs when a hosting site embeds it in a sandboxed iframe (`sandbox="allow-scripts"`, opaque origin, no localStorage): the entry page, story, Enter and game render; favourites, ratings and My book work for the session (not persisted). If a script fails, a white "KPN Cowork game could not start" panel with the error appears instead of a blank page.
+- [ ] The file also survives a host that rewrites it by string insertion (VibeHub: `<base href>` after `<head>`, a script before the first `</head>`, a toolbar `<style>`/`<script>` before the first `</body>`): `npm run build:single` prints "structural tags <head x1, </head> x1, <body x1, </body> x1, </html> x1; no structural tags inside inline scripts", and the uploaded page shows the entry page with the KPN logo rather than "Unexpected end of input".
 
 ## Final
 - [ ] Console still has no errors after all steps above.
