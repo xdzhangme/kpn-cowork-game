@@ -1,6 +1,7 @@
 // Original pixel art, authored as indexed character grids (see palette.js for the index letters).
 // '.' is transparent, 't' is the room floor tint and 'u' its grid line. Nothing here is copied or
 // traced from any reference artwork.
+import { SCENE_PROPS } from './scene-props.js';
 
 function draw(w, h, fn) {
   const g = Array.from({ length: h }, () => Array(w).fill('.'));
@@ -200,6 +201,31 @@ const SIGN_ICONS = {
     r(1, 9, 6, 1, 'W');
     r(2, 0, 1, 3, 'W');
     r(5, 0, 1, 3, 'W');
+  },
+  // Two speech bubbles: a small outline "chat" bubble and a filled "Cowork" bubble with a check mark.
+  intro: (r) => {
+    r(0, 0, 6, 4, 'W');
+    r(1, 1, 4, 2, 'a');
+    r(1, 4, 1, 1, 'W');
+    r(3, 4, 7, 5, 'W');
+    r(5, 9, 1, 1, 'W');
+    r(5, 7, 1, 1, 'a');
+    r(6, 6, 1, 1, 'a');
+    r(7, 5, 1, 1, 'a');
+    r(4, 6, 1, 1, 'a');
+  },
+  // A gear with a sparkle: the Cowork task generator.
+  generator: (r) => {
+    r(2, 1, 6, 8, 'W');
+    r(1, 2, 8, 6, 'W');
+    r(4, 0, 2, 1, 'W');
+    r(4, 9, 2, 1, 'W');
+    r(0, 4, 1, 2, 'W');
+    r(9, 4, 1, 2, 'W');
+    r(3, 3, 4, 4, 'a');
+    r(4, 4, 2, 2, 'A');
+    r(9, 0, 1, 1, 'm');
+    r(8, 1, 1, 1, 'm');
   },
 };
 
@@ -1037,6 +1063,7 @@ export const SPRITES = {
   floor: tileFloor(),
   ...Object.fromEntries(Object.entries(FLOOR_PATTERNS).map(([k, fn]) => [`floor-${k}`, fn()])),
   ...Object.fromEntries(Object.keys(SIGN_ICONS).map((k) => [`sign-${k}`, signPlaque(k)])),
+  ...SCENE_PROPS,
   server: server(),
   chart: wallChart(),
   monitors: wallMonitors(),

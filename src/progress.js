@@ -1,28 +1,16 @@
 // Self-reported progress: completed use case ids persisted in localStorage.
 // Completing a case also unlocks its reward (one reward per use case).
+import { storage } from './storage.js';
+
 export const PROGRESS_KEY = 'progress';
 export const PROGRESS_CHANGE = 'progress-change';
 
-function read() {
-  try {
-    const v = JSON.parse(localStorage.getItem(PROGRESS_KEY));
-    return Array.isArray(v) ? v.filter((id) => typeof id === 'string') : [];
-  } catch {
-    return [];
-  }
+function ids() {
+  const v = storage.getJSON(PROGRESS_KEY, []);
+  return Array.isArray(v) ? v.filter((id) => typeof id === 'string') : [];
 }
 
-function write(ids) {
-  try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(ids));
-  } catch {
-    // Storage unavailable (private mode / quota): progress lasts for this page view only.
-    memory = ids;
-  }
-}
-
-let memory = null;
-const ids = () => memory ?? read();
+const write = (list) => storage.setJSON(PROGRESS_KEY, list);
 
 function emit(detail) {
   window.dispatchEvent(new CustomEvent(PROGRESS_CHANGE, { detail }));
@@ -42,12 +30,7 @@ export function completeUseCase(id) {
 
 // Clears all progress (the UI for this is wired in the buttons issue).
 export function resetProgress() {
-  memory = null;
-  try {
-    localStorage.removeItem(PROGRESS_KEY);
-  } catch {
-    memory = [];
-  }
+  storage.remove(PROGRESS_KEY);
   emit({ type: 'reset' });
 }
 

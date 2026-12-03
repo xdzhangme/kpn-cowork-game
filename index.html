@@ -3,25 +3,80 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236f86a8'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23f2f5f8'/%3E%3C/svg%3E" />
-    <title>Pixel Office</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2300C300'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ffffff'/%3E%3C/svg%3E" />
+    <title>KPN Cowork game</title>
+    <script>
+      // Installed before anything else: a script failure must show a message, never a blank page.
+      (function () {
+        var shown = false;
+        function show(msg) {
+          if (shown || !msg) return;
+          shown = true;
+          function render() {
+            var box = document.createElement('div');
+            box.className = 'boot-error';
+            box.setAttribute('role', 'alert');
+            box.style.cssText =
+              'position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;padding:14px 18px;background:#fff;color:#131313;' +
+              'border:4px solid #131313;box-shadow:6px 6px 0 #00c300;font:15px/1.4 Consolas,monospace;white-space:pre-wrap;max-height:40vh;overflow:auto';
+            var hint = /Unexpected end of input|Unexpected token '<'/.test(msg)
+              ? '\nThe hosting site may have modified the file. / De hostingsite heeft het bestand mogelijk aangepast.'
+              : '';
+            box.textContent = 'KPN Cowork game could not start.\n' + msg + hint + '\nTry opening the file directly in a browser (double-click), or reload.';
+            (document.body || document.documentElement).appendChild(box);
+          }
+          if (document.body) render();
+          else document.addEventListener('DOMContentLoaded', render);
+        }
+        window.addEventListener('error', function (e) {
+          show(e.message || (e.error && e.error.message) || 'Script error');
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason;
+          show((r && (r.stack || r.message)) || String(r));
+        });
+      })();
+    </script>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body>
+  <body class="intro-active">
+    <div id="intro" class="intro">
+      <header class="intro-bar">
+        <!--KPN_LOGO_SVG class="logo" id="intro-logo"-->
+        <span class="sp"></span>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="nl">NL</button>
+        </div>
+        <button type="button" class="dis" id="intro-disclaimer-btn" data-i18n="disclaimer.button"></button>
+      </header>
+      <div class="intro-stage"><iframe id="story-frame" data-i18n-title="entry.story"></iframe></div>
+      <section class="intro-enter">
+        <p class="intro-created" data-i18n="entry.created"></p>
+        <p class="intro-lead" data-i18n="entry.lead"></p>
+        <button type="button" class="intro-enter-btn" id="enter-btn" data-i18n="entry.enter"></button>
+        <p class="intro-note" data-i18n="entry.note"></p>
+      </section>
+    </div>
+
     <header class="hd">
+      <!--KPN_LOGO_SVG class="logo" id="logo"-->
       <span class="badge" id="badge"></span>
       <b id="company"></b>
+      <span class="hd-sub" data-i18n="header.sub"></span>
       <span class="sp"></span>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="nl">NL</button>
       </div>
+      <button type="button" class="dis dis--guide" id="guide-btn" data-i18n="header.guide"></button>
       <button type="button" class="dis" id="disclaimer-btn" data-i18n="disclaimer.button"></button>
     </header>
 
     <nav class="tabs" role="tablist" data-i18n-aria="tabs.label">
       <button type="button" role="tab" id="tab-game" aria-controls="panel-game" data-tab="game" data-i18n="tab.game"></button>
       <button type="button" role="tab" id="tab-library" aria-controls="panel-library" data-tab="library" data-i18n="tab.library"></button>
+      <button type="button" role="tab" id="tab-generator" aria-controls="panel-generator" data-tab="generator" data-i18n="tab.generator"></button>
       <button type="button" role="tab" id="tab-start" aria-controls="panel-start" data-tab="start" data-i18n="tab.start"></button>
       <button type="button" role="tab" id="tab-rai" aria-controls="panel-rai" data-tab="rai" data-i18n="tab.rai"></button>
     </nav>
@@ -35,13 +90,18 @@
         <nav class="px-bottom-bar" id="bottom-bar" aria-label="Game actions"></nav>
       </section>
       <section role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
-        <div id="library-list"></div>
+        <a class="skip" href="#lib-results" data-i18n="skip.results"></a>
+        <div id="library-list" class="pane kpn-doc"></div>
+      </section>
+      <section role="tabpanel" id="panel-generator" aria-labelledby="tab-generator" hidden>
+        <a class="skip" href="#gen-form" data-i18n="skip.generator"></a>
+        <div id="generator-pane" class="kpn-doc gen-page"></div>
       </section>
       <section role="tabpanel" id="panel-start" aria-labelledby="tab-start" hidden>
-        <div data-content="start"></div>
+        <div id="start-pane" class="kpn-doc"></div>
       </section>
       <section role="tabpanel" id="panel-rai" aria-labelledby="tab-rai" hidden>
-        <div data-content="rai"></div>
+        <div id="rai-pane" class="kpn-doc"></div>
       </section>
     </main>
 

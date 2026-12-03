@@ -1,0 +1,631 @@
+{
+  "sources": {
+    "faq": { "title": "Microsoft 365 Copilot Cowork FAQ", "url": "https://learn.microsoft.com/en-us/copilot/cowork/cowork-faq", "publisher": "Microsoft" },
+    "overview": { "title": "Microsoft 365 Copilot Cowork overview (Microsoft Learn)", "url": "https://learn.microsoft.com/en-us/copilot/cowork/", "publisher": "Microsoft" },
+    "use": { "title": "Use Cowork (Microsoft Learn)", "url": "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork", "publisher": "Microsoft" },
+    "getstarted": { "title": "Get started with Cowork (Microsoft Learn)", "url": "https://learn.microsoft.com/en-us/copilot/cowork/get-started", "publisher": "Microsoft" },
+    "bestpractices": { "title": "Cowork best practices (Microsoft Learn)", "url": "https://learn.microsoft.com/en-us/copilot/cowork/best-practices", "publisher": "Microsoft" },
+    "plugins": { "title": "Available Cowork plugins (Microsoft Learn)", "url": "https://learn.microsoft.com/en-us/copilot/cowork/cowork-available-plugins", "publisher": "Microsoft" },
+    "product": { "title": "Microsoft 365 Copilot Cowork product page", "url": "https://www.microsoft.com/en-us/copilot/features/cowork", "publisher": "Microsoft" },
+    "blog0309": { "title": "Copilot Cowork: a new way of getting work done (Microsoft blog, 9 March 2026)", "url": "https://www.microsoft.com/en-us/copilot/blog/2026/03/09/copilot-cowork-a-new-way-of-getting-work-done/", "publisher": "Microsoft" },
+    "blog0616": { "title": "Copilot Cowork is now generally available (Microsoft blog, 16 June 2026)", "url": "https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/", "publisher": "Microsoft" },
+    "adoption": { "title": "Cowork for AI users (Microsoft Adoption)", "url": "https://adoption.microsoft.com/en-us/copilot/cowork/ai-user/", "publisher": "Microsoft" },
+    "gallery": { "title": "Copilot Prompt Gallery (Microsoft Adoption)", "url": "https://adoption.microsoft.com/en-us/copilot/prompt-gallery/", "publisher": "Microsoft" },
+    "tpGeneral": { "title": "Cowork Task Pack for All Functions (Microsoft Adoption, PPTX)", "url": "https://adoption.microsoft.com/files/cowork/Cowork_Task_Pack_for_All_Functions.pptx", "publisher": "Microsoft" },
+    "tpSales": { "title": "Cowork Task Pack for Sales (Microsoft Adoption, PPTX)", "url": "https://adoption.microsoft.com/files/cowork/Cowork_Task_Pack_for_Sales.pptx", "publisher": "Microsoft" },
+    "tpMarketing": { "title": "Cowork Task Pack for Marketing (Microsoft Adoption, PPTX)", "url": "https://adoption.microsoft.com/files/cowork/Cowork_Task_Pack_for_Marketing.pptx", "publisher": "Microsoft" }
+  },
+  "archetypes": [
+    {
+      "id": "brief",
+      "name": { "en": "Brief", "nl": "Briefing" },
+      "oneLiner": { "en": "One document that summarises your inputs: a weekly brief, customer signal brief or catch-up note.", "nl": "Eén document dat je bronnen samenvat: een weekbriefing, klantsignaalbriefing of bijpraatnotitie." },
+      "keywords": {
+        "en": ["brief", "summar", "memo", "catch me up", "catch up", "catch-up", "overview of", "one-pager", "one pager", "signal", "customer signal", "synthesis", "synthesise", "synthesize", "key points", "takeaways", "what happened", "bring me up to speed", "the gist", "tl;dr", "short note", "write-up", "writeup", "summary of"],
+        "nl": ["briefing", "samenvat", "notitie", "memo", "overzicht van", "signaal", "klantsignaal", "bijpraat", "bijgepraat", "kernpunten", "hoofdpunten", "in het kort", "korte notitie", "wat er speelt", "praat me bij"]
+      },
+      "inputHints": ["emails", "teams", "docs", "files"],
+      "outputHints": ["word"],
+      "chat": {
+        "en": "Copilot Chat can summarise what you paste or point it to, one conversation at a time. You gather the inputs from mail, Teams and files yourself, ask for each summary separately and merge the pieces into one document by hand.",
+        "nl": "Copilot Chat kan samenvatten wat je plakt of aanwijst, één gesprek per keer. Je verzamelt de bronnen uit mail, Teams en bestanden zelf, vraagt per bron om een samenvatting en voegt de stukken met de hand samen tot één document."
+      },
+      "cowork": {
+        "en": "Cowork pulls the relevant signals from your mail, chats, meetings and files, synthesises them into one brief and saves it as a document. It pauses for your approval before the brief is finalised or shared.",
+        "nl": "Cowork haalt de relevante signalen uit je mail, chats, vergaderingen en bestanden, bundelt ze tot één briefing en slaat die op als document. Het pauzeert voor jouw akkoord voordat de briefing definitief wordt of gedeeld wordt."
+      },
+      "typicalOutputs": {
+        "en": ["a Word brief with key points, decisions, open questions and owners"],
+        "nl": ["een Word-briefing met kernpunten, besluiten, open vragen en eigenaren"]
+      },
+      "examples": [
+        { "quote": "Every Friday, a Word customer signal brief", "source": "tpMarketing" },
+        { "quote": "A curated weekly brief that surfaces meaningful trends across the publications you follow", "source": "tpGeneral" },
+        { "quote": "Cowork pulls account history, recent emails, chats, docs, and open opportunities into a brief.", "source": "product" }
+      ],
+      "steps": {
+        "en": [
+          "Read the inputs on [topic]: [list sources]",
+          "Extract key points, decisions, open questions and who owns what",
+          "Draft a brief of about one page in my tone",
+          "Pause for my approval of the draft",
+          "Save the final brief as a Word document in [folder]"
+        ],
+        "nl": [
+          "Lees de bronnen over [onderwerp]: [noem je bronnen]",
+          "Haal kernpunten, besluiten, open vragen en eigenaren eruit",
+          "Schrijf een briefing van ongeveer één pagina in mijn toon",
+          "Pauzeer voor mijn akkoord op het concept",
+          "Sla de definitieve briefing op als Word-document in [map]"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Before the brief is finalised, show me the structure and the sources used"],
+        "nl": ["Laat me de structuur en de gebruikte bronnen zien voordat de briefing definitief wordt"]
+      }
+    },
+    {
+      "id": "pack",
+      "name": { "en": "Pack", "nl": "Pakket" },
+      "oneLiner": { "en": "A set of linked deliverables: document, analysis and deck, or content tailored per audience.", "nl": "Een set samenhangende producten: document, analyse en presentatie, of content op maat per doelgroep." },
+      "keywords": {
+        "en": ["pack", "package", "deck", "slides", "slide deck", "presentation", "powerpoint", "exec summary", "executive summary", "client-ready", "client ready", "value proposition", "pitch", "newsletter", "tailored", "tailor", "audience", "audiences", "comms", "communication", "announcement", "extract sections", "relevant sections", "repurpose", "turn this into", "turn into", "talk track", "kit", "toolkit", "launch package", "storyline", "narrative", "readout", "leadership update deck", "board paper"],
+        "nl": ["presentatie", "powerpoint", "slides", "deck", "pakket", "nieuwsbrief", "doelgroep", "doelgroepen", "communicatie", "aankondiging", "managementsamenvatting", "pitch", "waardepropositie", "op maat", "relevante delen", "relevante onderdelen", "omzetten naar", "zet om", "zet dit om", "hergebruik", "verhaallijn", "boodschap"]
+      },
+      "inputHints": ["docs", "excel", "files"],
+      "outputHints": ["ppt", "word", "email"],
+      "chat": {
+        "en": "Copilot Chat can draft the summary, suggest a slide outline or rewrite a section for a different audience, one request at a time. You paste the source material in, copy each result into Word or PowerPoint and keep the pieces consistent yourself.",
+        "nl": "Copilot Chat kan de samenvatting schrijven, een slide-indeling voorstellen of een stuk herschrijven voor een andere doelgroep, één verzoek per keer. Je plakt het bronmateriaal zelf in, kopieert elk resultaat naar Word of PowerPoint en houdt de onderdelen zelf consistent."
+      },
+      "cowork": {
+        "en": "Cowork reads the source material, works out the storyline, drafts the document and the supporting analysis and builds the deck from the same facts, in your template. It pauses for your approval of the storyline before building and again before anything is shared.",
+        "nl": "Cowork leest het bronmateriaal, bepaalt de verhaallijn, schrijft het document en de onderbouwende analyse en bouwt de presentatie op dezelfde feiten, in jouw sjabloon. Het pauzeert voor jouw akkoord op de verhaallijn voordat het bouwt en opnieuw voordat iets gedeeld wordt."
+      },
+      "typicalOutputs": {
+        "en": ["a Word document", "a supporting analysis", "a PowerPoint deck in our template"],
+        "nl": ["een Word-document", "een onderbouwende analyse", "een PowerPoint-presentatie in ons sjabloon"]
+      },
+      "examples": [
+        { "quote": "a briefing document, supporting analysis, and a client-ready deck", "source": "blog0309" },
+        { "quote": "An Excel competitive comparison, a Word value prop document, and a customer-ready PowerPoint pitch deck", "source": "tpSales" },
+        { "quote": "A new, focused doc containing just the sections relevant to your team, saved in Box", "source": "tpGeneral" }
+      ],
+      "steps": {
+        "en": [
+          "Read the source material in [folder]",
+          "Decide the storyline and which sections matter for [audience]",
+          "Draft the document and the supporting analysis",
+          "Pause for my approval of the storyline before building the deck",
+          "Build the deck in our template and save everything to [folder]"
+        ],
+        "nl": [
+          "Lees het bronmateriaal in [map]",
+          "Bepaal de verhaallijn en welke onderdelen relevant zijn voor [doelgroep]",
+          "Schrijf het document en de onderbouwende analyse",
+          "Pauzeer voor mijn akkoord op de verhaallijn voordat je de presentatie bouwt",
+          "Bouw de presentatie in ons sjabloon en sla alles op in [map]"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Approve the storyline and the audience framing before the deck is built", "Approve the final pack before anything is shared"],
+        "nl": ["Keur de verhaallijn en de doelgroepinsteek goed voordat de presentatie wordt gebouwd", "Keur het eindpakket goed voordat iets gedeeld wordt"]
+      }
+    },
+    {
+      "id": "review",
+      "name": { "en": "Review / readiness", "nl": "Controle / gereedheid" },
+      "oneLiner": { "en": "Check files against rules or a standard: audit, readiness check, policy conflicts, risk flags.", "nl": "Toets bestanden aan regels of een norm: audit, gereedheidscheck, beleidsconflicten, risicosignalen." },
+      "keywords": {
+        "en": ["review", "readiness", "ready to sign", "check", "checklist", "audit", "compliance", "compliant", "policy", "policies", "rules", "standard", "violation", "qa", "quality check", "verify", "validate", "contract", "contracts", "obligations", "redlines", "risk", "risks", "at-risk", "at risk", "flag", "conflicts", "conflict", "deviation", "gaps", "consistent", "consistency", "inconsistenc", "against our", "against the", "sign-off", "sign off", "approval-ready", "execution readiness", "clauses", "due date", "deadlines", "non-compliance", "meets the"],
+        "nl": ["controleer", "controle", "controleren", "toets", "toetsen", "nakijken", "kijk na", "audit", "compliance", "beleid", "richtlijn", "richtlijnen", "regels", "norm", "risico", "gereed", "gereedheid", "contract", "contracten", "verplichtingen", "kwaliteitscontrole", "conflicten", "consistent", "consistentie", "inconsistent", "voldoet", "voldoen aan", "checken", "check", "clausules", "deadlines", "tekenklaar"]
+      },
+      "inputHints": ["docs", "files", "excel"],
+      "outputHints": ["excel", "word"],
+      "chat": {
+        "en": "Copilot Chat can check one document against a rule you describe and point out issues, one file per conversation. You open each file yourself, repeat the question per file and keep your own list of findings and fixes.",
+        "nl": "Copilot Chat kan één document toetsen aan een regel die je beschrijft en problemen aanwijzen, één bestand per gesprek. Je opent elk bestand zelf, herhaalt de vraag per bestand en houdt je eigen lijst met bevindingen en oplossingen bij."
+      },
+      "cowork": {
+        "en": "Cowork reads the standard, goes through every file in the folder, records each finding with severity and a suggested fix and produces a sortable report. It pauses for your approval of the findings before anything is changed or anyone is notified.",
+        "nl": "Cowork leest de norm, loopt elk bestand in de map door, legt elke bevinding vast met ernst en een voorgestelde oplossing en maakt een sorteerbaar rapport. Het pauzeert voor jouw akkoord op de bevindingen voordat iets wordt gewijzigd of iemand wordt geïnformeerd."
+      },
+      "typicalOutputs": {
+        "en": ["a sortable findings report (Excel) with severity, recommended fix and owner", "a short readiness summary"],
+        "nl": ["een sorteerbaar bevindingenrapport (Excel) met ernst, aanbevolen oplossing en eigenaar", "een korte gereedheidssamenvatting"]
+      },
+      "examples": [
+        { "quote": "A sortable audit report showing every violation, its severity, and a recommended fix", "source": "tpGeneral" },
+        { "quote": "A sortable Excel audit report flagging every inconsistency by severity, recommended fix, and the right owner", "source": "tpMarketing" },
+        { "quote": "ranked list of at-risk opportunities with the exact follow-up that had gone cold on each", "source": "blog0616" }
+      ],
+      "steps": {
+        "en": [
+          "Read the rules or standard: [policy, checklist or template]",
+          "Read every file in [folder] that must be checked",
+          "Check each file against the rules and record every finding with severity and a suggested fix",
+          "Pause for my approval of the findings before anything is changed",
+          "Save a sortable findings report to [folder]"
+        ],
+        "nl": [
+          "Lees de regels of norm: [beleid, checklist of sjabloon]",
+          "Lees elk bestand in [map] dat gecontroleerd moet worden",
+          "Toets elk bestand aan de regels en leg elke bevinding vast met ernst en een voorgestelde oplossing",
+          "Pauzeer voor mijn akkoord op de bevindingen voordat iets wordt gewijzigd",
+          "Sla een sorteerbaar bevindingenrapport op in [map]"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Before any file is edited or anyone is notified, show me the findings list"],
+        "nl": ["Laat me de bevindingenlijst zien voordat een bestand wordt bewerkt of iemand wordt geïnformeerd"]
+      }
+    },
+    {
+      "id": "reconcile",
+      "name": { "en": "Reconcile / compare", "nl": "Afstemmen / vergelijken" },
+      "oneLiner": { "en": "Two sources or versions side by side: differences, variances, key terms, consolidation.", "nl": "Twee bronnen of versies naast elkaar: verschillen, afwijkingen, kernvoorwaarden, consolidatie." },
+      "keywords": {
+        "en": ["reconcil", "compare", "comparison", "match", "mismatch", "differences", "difference", "differ", "delta", "discrepanc", "variance", "variances", "versions", "two versions", "side by side", "side-by-side", "consolidat", "cross-check", "crosscheck", "key terms", "ledger", "invoice", "invoices", "duplicates", "overlap", "gap analysis", "tie out", "tie-out", "what changed between", "line up", "line by line", "against the ledger", "export"],
+        "nl": ["vergelijk", "vergelijken", "vergelijking", "afstemmen", "afstemming", "aansluiten", "aansluiting", "verschillen", "verschil", "afwijking", "afwijkingen", "versies", "twee versies", "naast elkaar", "consolideren", "consolidatie", "grootboek", "factuur", "facturen", "dubbelen", "dubbele", "overlap", "kernvoorwaarden", "wat is er veranderd", "sluit aan op", "export"]
+      },
+      "inputHints": ["excel", "docs", "files"],
+      "outputHints": ["excel", "word"],
+      "chat": {
+        "en": "Copilot Chat can compare two pieces of text or two tables you paste in and describe the differences, one pair at a time. You export the data yourself, split it into pieces that fit a conversation and build the comparison table by hand.",
+        "nl": "Copilot Chat kan twee stukken tekst of twee tabellen die je plakt vergelijken en de verschillen beschrijven, één paar per keer. Je exporteert de data zelf, knipt die in stukken die in een gesprek passen en bouwt de vergelijkingstabel met de hand."
+      },
+      "cowork": {
+        "en": "Cowork opens both sources, matches the records or clauses on the key you give it, lists every difference with its impact and classifies them. It pauses for your approval of the classification before any correction is proposed and saves the comparison as a workbook.",
+        "nl": "Cowork opent beide bronnen, matcht de regels of clausules op de sleutel die jij opgeeft, somt elk verschil met impact op en classificeert ze. Het pauzeert voor jouw akkoord op de classificatie voordat een correctie wordt voorgesteld en slaat de vergelijking op als werkmap."
+      },
+      "typicalOutputs": {
+        "en": ["an Excel workbook with one tab per category of difference", "a short note explaining the main variances"],
+        "nl": ["een Excel-werkmap met één tabblad per categorie verschil", "een korte toelichting op de belangrijkste afwijkingen"]
+      },
+      "examples": [
+        { "quote": "compared nearly four thousand files across two product versions", "source": "blog0616" },
+        { "quote": "reconcile accounts, investigate discrepancies", "source": "plugins" },
+        { "quote": "compare-key-terms", "source": "plugins" }
+      ],
+      "steps": {
+        "en": [
+          "Open source A: [file or export] and source B: [file or export]",
+          "Match the records or clauses on [key] and list every difference with its impact",
+          "Classify the differences: explained, needs a decision, error",
+          "Pause for my approval of the classification",
+          "Save the comparison as an Excel workbook with one tab per category in [folder]"
+        ],
+        "nl": [
+          "Open bron A: [bestand of export] en bron B: [bestand of export]",
+          "Match de regels of clausules op [sleutel] en som elk verschil met impact op",
+          "Classificeer de verschillen: verklaard, besluit nodig, fout",
+          "Pauzeer voor mijn akkoord op de classificatie",
+          "Sla de vergelijking op als Excel-werkmap met één tabblad per categorie in [map]"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Before any correction is proposed, show me the list of differences"],
+        "nl": ["Laat me de lijst met verschillen zien voordat een correctie wordt voorgesteld"]
+      }
+    },
+    {
+      "id": "research",
+      "name": { "en": "Research → decision", "nl": "Onderzoek → besluit" },
+      "oneLiner": { "en": "Deep research across sources, ending in an options memo with a recommendation.", "nl": "Diepgaand onderzoek over bronnen heen, uitmondend in een optiememo met aanbeveling." },
+      "keywords": {
+        "en": ["research", "deep research", "market scan", "market", "scan the", "landscape", "competitor", "competitors", "competitive", "options", "option", "alternatives", "recommend", "recommendation", "decision", "decide", "business case", "feasibility", "due diligence", "evaluate", "evaluation", "assess", "assessment", "benchmark", "investigate", "investigation", "vendor", "vendors", "pros and cons", "trade-offs", "tradeoffs", "company research", "what are the options", "should we", "shortlist", "which one", "best option", "explore", "look into", "find out", "scan"],
+        "nl": ["onderzoek", "onderzoeken", "marktverkenning", "verkenning", "verken", "markt", "concurrent", "concurrenten", "opties", "optie", "alternatieven", "aanbeveling", "aanbevelen", "beveel aan", "adviseer", "advies", "besluit", "beslissing", "businesscase", "haalbaarheid", "beoordeel", "beoordeling", "leveranciers", "leverancier", "voor- en nadelen", "afwegen", "afweging", "uitzoeken", "zoek uit", "welke optie", "beste optie", "scan"]
+      },
+      "inputHints": ["web", "docs", "teams"],
+      "outputHints": ["word", "excel", "email"],
+      "chat": {
+        "en": "Copilot Chat can answer research questions and compare options you describe, within one conversation. You run each search yourself, keep the sources and criteria in your own notes and write the options memo by hand.",
+        "nl": "Copilot Chat kan onderzoeksvragen beantwoorden en opties vergelijken die je beschrijft, binnen één gesprek. Je voert elke zoekslag zelf uit, houdt bronnen en criteria in je eigen notities bij en schrijft de optiememo met de hand."
+      },
+      "cowork": {
+        "en": "Cowork defines the question with you, researches public and internal sources with a citation list, scores the options against your criteria and writes an options memo with a recommendation. It pauses for your approval of the criteria and the shortlist first.",
+        "nl": "Cowork scherpt de vraag met je aan, onderzoekt openbare en interne bronnen met een bronnenlijst, scoort de opties op jouw criteria en schrijft een optiememo met aanbeveling. Het pauzeert eerst voor jouw akkoord op de criteria en de shortlist."
+      },
+      "typicalOutputs": {
+        "en": ["a research memo with options, criteria and a recommendation", "an Excel comparison of the options", "an executive summary formatted for email"],
+        "nl": ["een onderzoeksmemo met opties, criteria en aanbeveling", "een Excel-vergelijking van de opties", "een managementsamenvatting in e-mailvorm"]
+      },
+      "examples": [
+        { "quote": "an executive summary formatted for email, a structured research memo with clear assumptions and supporting analysis, and an Excel workbook with labeled tabs.", "source": "blog0309" },
+        { "quote": "Build a concise research package on Company and its competitive position.", "source": "gallery" },
+        { "quote": "A structured research artifact grounded in every source document, with a clickable citation map", "source": "tpGeneral" }
+      ],
+      "steps": {
+        "en": [
+          "Define the question and the decision criteria for [topic]",
+          "Research [public web sources and internal files]; keep a citation list",
+          "Compare the options against the criteria",
+          "Pause for my approval of the criteria and the shortlist",
+          "Write an options memo with a recommendation and save it to [folder]"
+        ],
+        "nl": [
+          "Bepaal de vraag en de beslissingscriteria voor [onderwerp]",
+          "Onderzoek [openbare webbronnen en interne bestanden]; houd een bronnenlijst bij",
+          "Vergelijk de opties op de criteria",
+          "Pauzeer voor mijn akkoord op de criteria en de shortlist",
+          "Schrijf een optiememo met aanbeveling en sla die op in [map]"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Approve the decision criteria and the shortlist before the recommendation is written"],
+        "nl": ["Keur de beslissingscriteria en de shortlist goed voordat de aanbeveling wordt geschreven"]
+      }
+    },
+    {
+      "id": "inbox",
+      "name": { "en": "Inbox → actions", "nl": "Inbox → acties" },
+      "oneLiner": { "en": "Triage mail and Teams, acknowledge routine messages, draft replies for review, chase follow-ups.", "nl": "Triage van mail en Teams, routineberichten bevestigen, antwoorden opstellen ter beoordeling, opvolging aanjagen." },
+      "keywords": {
+        "en": ["inbox", "email", "emails", "e-mail", "e-mails", "mail", "mailbox", "outlook", "triage", "unread", "messages", "reply", "replies", "respond", "responses", "answer emails", "follow-up", "follow up", "follow-ups", "follow ups", "chase", "acknowledge", "acknowledgement", "acknowledgment", "complaints", "complaint", "customer emails", "sort emails", "sort into folders", "unsubscribe", "clean up my inbox", "catch up on messages", "gone cold", "overdue replies", "draft replies", "draft a reply", "respond to", "who is waiting on me", "waiting for a reply", "requests"],
+        "nl": ["inbox", "mailbox", "mail", "e-mail", "e-mails", "mails", "mailtjes", "outlook", "berichten", "beantwoord", "beantwoorden", "antwoord", "antwoorden", "reageren", "reageer", "reactie", "reacties", "opvolgen", "opvolging", "herinnering", "klacht", "klachten", "bevestiging", "bevestigen", "triage", "ongelezen", "sorteer mijn mail", "mail opruimen", "inbox opruimen", "achterstallig", "conceptantwoorden", "wie wacht op mij", "verzoeken"]
+      },
+      "inputHints": ["emails", "teams"],
+      "outputHints": ["email", "teams"],
+      "chat": {
+        "en": "Copilot Chat can summarise a thread or draft one reply when you paste it in, one message at a time. You decide what to open, copy each draft back into Outlook or Teams and move or archive the messages yourself.",
+        "nl": "Copilot Chat kan een draadje samenvatten of één antwoord opstellen als je het plakt, één bericht per keer. Je bepaalt zelf wat je opent, kopieert elk concept terug naar Outlook of Teams en verplaatst of archiveert de berichten zelf."
+      },
+      "cowork": {
+        "en": "Cowork goes through your inbox or channel, groups what needs a reply, a decision or nothing, drafts the replies in thread and lines up the sorting actions. It pauses for your approval before anything is sent, moved or deleted.",
+        "nl": "Cowork loopt je inbox of kanaal door, groepeert wat een antwoord, een besluit of niets nodig heeft, stelt de antwoorden in de draad op en zet de sorteeracties klaar. Het pauzeert voor jouw akkoord voordat iets wordt verstuurd, verplaatst of verwijderd."
+      },
+      "typicalOutputs": {
+        "en": ["drafted replies in thread for my review", "sorted folders and a short list of what still needs me"],
+        "nl": ["conceptantwoorden in de draad ter beoordeling", "gesorteerde mappen en een korte lijst van wat mij nog nodig heeft"]
+      },
+      "examples": [
+        { "quote": "Manage your inbox by sorting emails into folders, deleting emails, and responding inline.", "source": "overview" },
+        { "quote": "Routine acknowledgments handled automatically, higher-stakes replies drafted for review", "source": "tpGeneral" },
+        { "quote": "Whenever my manager emails me about the Contoso renewal, summarize it and draft a reply for my review.", "source": "use" }
+      ],
+      "steps": {
+        "en": [
+          "Go through [my inbox / the Teams channel] for the last [7 days]",
+          "Group the messages: needs a reply, needs a decision, informational, noise",
+          "Draft a reply in thread for everything that needs one, in my tone",
+          "Pause for my approval of the drafted replies and the folder changes",
+          "Give me a short list of what was handled and what still needs me"
+        ],
+        "nl": [
+          "Loop [mijn inbox / het Teams-kanaal] van de afgelopen [7 dagen] door",
+          "Groepeer de berichten: antwoord nodig, besluit nodig, ter info, ruis",
+          "Stel in mijn toon een antwoord in de draad op voor alles wat er een nodig heeft",
+          "Pauzeer voor mijn akkoord op de conceptantwoorden en de mapwijzigingen",
+          "Geef me een korte lijst van wat is afgehandeld en wat mij nog nodig heeft"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Before anything is sent, moved or deleted, show me the proposed actions"],
+        "nl": ["Laat me de voorgestelde acties zien voordat iets wordt verstuurd, verplaatst of verwijderd"]
+      }
+    },
+    {
+      "id": "meeting",
+      "name": { "en": "Meeting pack", "nl": "Vergaderpakket" },
+      "oneLiner": { "en": "Prep brief and agenda before a meeting, recap with decisions and actions after it, and the meeting itself on the calendar.", "nl": "Voorbereidingsbriefing en agenda vóór een overleg, terugkoppeling met besluiten en acties erna, en het overleg zelf in de agenda." },
+      "keywords": {
+        "en": ["meeting", "meetings", "prep me", "prep for", "prep", "prepare for", "prepare me", "preparation", "agenda", "recap", "minutes", "meeting notes", "transcript", "action items", "open actions", "decisions and actions", "debrief", "1:1", "one-on-one", "check-in", "check in", "schedule a meeting", "schedule", "reschedule", "calendar", "invite", "invitation", "workshop", "steering committee", "steerco", "mt", "management team", "board meeting", "retreat", "offsite", "plan an event", "attendees", "participants", "talking points", "last time", "next week's", "thursday", "tomorrow's", "stand-up", "standup", "review meeting", "qbr", "1-on-1"],
+        "nl": ["overleg", "vergadering", "vergaderen", "meeting", "bespreking", "agenda", "notulen", "verslag", "terugkoppeling", "actiepunten", "acties", "besluiten", "besluitenlijst", "voorbereiden", "voorbereiding", "bereid me voor", "bereid mij voor", "inplannen", "plan in", "afspraak", "uitnodiging", "kalender", "workshop", "mt", "1-op-1", "bila", "transcript", "gespreksverslag", "evenement", "bijeenkomst", "sessie", "deelnemers", "gespreksnotities", "vorige keer", "donderdag", "morgen"]
+      },
+      "inputHints": ["meetings", "emails", "teams"],
+      "outputHints": ["meeting", "word", "email"],
+      "chat": {
+        "en": "Copilot Chat can draft an agenda or summarise a transcript you paste in, within one conversation. You look up the previous notes and related mail yourself, create the invite in Outlook and send the recap to the attendees by hand.",
+        "nl": "Copilot Chat kan een agenda opstellen of een transcript samenvatten dat je plakt, binnen één gesprek. Je zoekt de vorige notities en bijbehorende mail zelf op, maakt de uitnodiging in Outlook en stuurt de terugkoppeling zelf naar de deelnemers."
+      },
+      "cowork": {
+        "en": "Cowork finds the meeting in your calendar, reads the invite, previous recap and related mail and chats, drafts the prep brief and agenda, and after the meeting turns the transcript into a recap with decisions, owners and deadlines. It pauses for your approval before any invite or recap is sent.",
+        "nl": "Cowork vindt het overleg in je agenda, leest de uitnodiging, de vorige terugkoppeling en bijbehorende mail en chats, stelt de voorbereidingsbriefing en agenda op en maakt na afloop van het transcript een terugkoppeling met besluiten, eigenaren en deadlines. Het pauzeert voor jouw akkoord voordat een uitnodiging of terugkoppeling wordt verstuurd."
+      },
+      "typicalOutputs": {
+        "en": ["a prep brief with purpose, attendees, open actions and points to decide", "an agenda or recap sent to the attendees after my approval", "a meeting on my calendar (after my approval)"],
+        "nl": ["een voorbereidingsbriefing met doel, deelnemers, open acties en beslispunten", "een agenda of terugkoppeling naar de deelnemers na mijn akkoord", "een afspraak in mijn agenda (na mijn akkoord)"]
+      },
+      "examples": [
+        { "quote": "A single meeting-prep brief pulling account history, open opportunities, recent activity, and calendar context.", "source": "tpSales" },
+        { "quote": "I just finished my meeting on topic. Pull the transcript, summarize the discussion into key points, decisions, and action", "source": "gallery" },
+        { "quote": "Prepare a briefing pack and draft agenda for the June 12 team retreat.", "source": "adoption" }
+      ],
+      "steps": {
+        "en": [
+          "Find the meeting [name/date] in my calendar and read the invite, the previous recap and related mail and chats",
+          "Draft a prep brief: purpose, attendees, open actions, points to decide",
+          "Draft the agenda (and, after the meeting, a recap with decisions, owners and deadlines from the transcript)",
+          "Pause for my approval before any invite or recap is sent",
+          "Send the approved agenda or recap to the attendees and save a copy in [folder]"
+        ],
+        "nl": [
+          "Zoek het overleg [naam/datum] in mijn agenda en lees de uitnodiging, de vorige terugkoppeling en bijbehorende mail en chats",
+          "Stel een voorbereidingsbriefing op: doel, deelnemers, open acties, beslispunten",
+          "Stel de agenda op (en na het overleg een terugkoppeling met besluiten, eigenaren en deadlines uit het transcript)",
+          "Pauzeer voor mijn akkoord voordat een uitnodiging of terugkoppeling wordt verstuurd",
+          "Verstuur de goedgekeurde agenda of terugkoppeling naar de deelnemers en sla een kopie op in [map]"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Approve the agenda before it is sent", "Approve the recap before it goes to the attendees"],
+        "nl": ["Keur de agenda goed voordat die wordt verstuurd", "Keur de terugkoppeling goed voordat die naar de deelnemers gaat"]
+      }
+    },
+    {
+      "id": "digest",
+      "name": { "en": "Status digest", "nl": "Statusupdate" },
+      "oneLiner": { "en": "A recurring update for stakeholders: weekly status report, close-status digest, daily briefing.", "nl": "Een terugkerende update voor stakeholders: wekelijks statusrapport, afsluitingsdigest, dagelijkse briefing." },
+      "keywords": {
+        "en": ["status", "status update", "status report", "digest", "weekly", "daily", "monthly", "every week", "every day", "every morning", "every monday", "every friday", "each week", "each morning", "recurring", "regular update", "cadence", "update for", "update to", "stakeholder update", "progress update", "progress report", "progress", "report", "reporting", "steering group", "leadership update", "exec update", "management update", "close status", "month-end", "kpi update", "daily briefing", "morning briefing", "send an update", "send a status", "update the steering", "keep informed", "keep them informed", "roll-up", "rollup", "project update", "sitrep"],
+        "nl": ["status", "statusupdate", "statusrapport", "voortgang", "voortgangsrapportage", "rapportage", "rapport", "wekelijks", "wekelijkse", "weekupdate", "weekrapport", "dagelijks", "dagelijkse", "maandelijks", "maandelijkse", "elke week", "elke dag", "elke ochtend", "elke maandag", "elke vrijdag", "iedere week", "iedere vrijdag", "iedere maandag", "terugkerend", "periodiek", "stuurgroep", "stakeholders", "stakeholderupdate", "managementupdate", "maandafsluiting", "stand van zaken", "update", "voortgangsbericht", "op de hoogte houden", "dagelijkse briefing"]
+      },
+      "inputHints": ["teams", "emails", "excel", "docs"],
+      "outputHints": ["email", "teams", "word"],
+      "chat": {
+        "en": "Copilot Chat can draft the update once you tell it what happened this week, within one conversation. You collect the progress from Teams, mail and trackers yourself, paste it in, copy the draft into Outlook or Teams and remember to repeat it every cycle.",
+        "nl": "Copilot Chat kan de update opstellen zodra jij vertelt wat er deze week is gebeurd, binnen één gesprek. Je verzamelt de voortgang uit Teams, mail en trackers zelf, plakt die in, kopieert het concept naar Outlook of Teams en moet er elke cyclus zelf aan denken."
+      },
+      "cowork": {
+        "en": "Cowork collects the progress since the last update from your channels, mail and trackers, writes the update in the agreed format and can run on a schedule so the digest arrives on cadence. It pauses for your approval before the update is sent.",
+        "nl": "Cowork verzamelt de voortgang sinds de vorige update uit je kanalen, mail en trackers, schrijft de update in het afgesproken format en kan op een schema draaien zodat de digest op vaste momenten komt. Het pauzeert voor jouw akkoord voordat de update wordt verstuurd."
+      },
+      "typicalOutputs": {
+        "en": ["a status update (email, Teams post or Word) in the agreed format: done, in progress, blocked, decisions needed, next steps"],
+        "nl": ["een statusupdate (e-mail, Teams-bericht of Word) in het afgesproken format: gedaan, lopend, geblokkeerd, besluiten nodig, volgende stappen"]
+      },
+      "examples": [
+        { "quote": "Send me a daily briefing every morning at 9 AM", "source": "use" },
+        { "quote": "Create a weekly status report every Friday", "source": "use" },
+        { "quote": "A recurring stakeholder update – drafted from real board data and delivered on cadence", "source": "tpGeneral" }
+      ],
+      "steps": {
+        "en": [
+          "Collect progress on [topic] from [Teams channels, mail, Planner or the Excel tracker] since the last update",
+          "Summarise it as: done, in progress, blocked, decisions needed, next steps",
+          "Draft the update in the agreed format for [audience]",
+          "Pause for my approval of the draft",
+          "Send the approved update to [recipients] and file a copy in [folder]"
+        ],
+        "nl": [
+          "Verzamel de voortgang op [onderwerp] uit [Teams-kanalen, mail, Planner of de Excel-tracker] sinds de vorige update",
+          "Vat samen als: gedaan, lopend, geblokkeerd, besluiten nodig, volgende stappen",
+          "Stel de update op in het afgesproken format voor [doelgroep]",
+          "Pauzeer voor mijn akkoord op het concept",
+          "Verstuur de goedgekeurde update naar [ontvangers] en archiveer een kopie in [map]"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Approve each update before it is sent"],
+        "nl": ["Keur elke update goed voordat die wordt verstuurd"]
+      }
+    },
+    {
+      "id": "dashboard",
+      "name": { "en": "Dashboard / app", "nl": "Dashboard / app" },
+      "oneLiner": { "en": "An interactive dashboard or small app: command center, tracker, scrum board, health view.", "nl": "Een interactief dashboard of kleine app: command center, tracker, scrumbord, gezondheidsoverzicht." },
+      "keywords": {
+        "en": ["dashboard", "dashboards", "app", "apps", "application", "tracker", "tracking tool", "command center", "command centre", "control tower", "cockpit", "interactive", "html", "web page", "webpage", "microsite", "scrum", "kanban", "board", "health of", "project health", "live view", "visualise", "visualize", "visual overview", "kpi", "kpis", "metrics", "chart", "charts", "build me", "build a", "build an", "one place to see", "at a glance", "single view", "overview page", "tool to"],
+        "nl": ["dashboard", "app", "applicatie", "tool", "tracker", "overzichtsscherm", "cockpit", "interactief", "interactieve", "webpagina", "html", "scrum", "kanban", "bord", "gezondheid van", "kpi", "kpi's", "grafiek", "grafieken", "visualiseer", "visualisatie", "bouw een", "maak een app", "live overzicht", "in één oogopslag", "één plek", "commandocentrum"]
+      },
+      "inputHints": ["excel", "teams", "files"],
+      "outputHints": ["app"],
+      "chat": {
+        "en": "Copilot Chat can suggest which metrics to show or write a snippet of code, within one conversation. You gather the data, build the page or workbook yourself and keep it up to date by hand.",
+        "nl": "Copilot Chat kan voorstellen welke cijfers je toont of een stukje code schrijven, binnen één gesprek. Je verzamelt de data zelf, bouwt de pagina of werkmap zelf en houdt die met de hand bij."
+      },
+      "cowork": {
+        "en": "Cowork reads the data sources, proposes the views that matter, then builds an interactive HTML dashboard or app on top of them. It pauses for your approval of the views and sources before building and before the result is shared.",
+        "nl": "Cowork leest de databronnen, stelt de relevante overzichten voor en bouwt daar een interactief HTML-dashboard of een app op. Het pauzeert voor jouw akkoord op de overzichten en bronnen voordat het bouwt en voordat het resultaat wordt gedeeld."
+      },
+      "typicalOutputs": {
+        "en": ["an interactive HTML dashboard or app with the agreed views", "a note on how to refresh the data"],
+        "nl": ["een interactief HTML-dashboard of app met de afgesproken overzichten", "een notitie over hoe je de data ververst"]
+      },
+      "examples": [
+        { "quote": "Build an interactive dashboard showing the current health of Project or Initiative.", "source": "gallery" },
+        { "quote": "A personal, interactive HTML command center that surfaces what needs your attention this week", "source": "tpGeneral" },
+        { "quote": "Build an app to run my daily scrum with my team.", "source": "use" }
+      ],
+      "steps": {
+        "en": [
+          "Read the data sources for [topic]: [Excel tracker, Planner, Teams channel]",
+          "Propose the views: what needs attention, status per workstream, open risks, owners",
+          "Pause for my approval of the views and the data sources",
+          "Build an interactive HTML dashboard (or app) with those views",
+          "Share the link with me and note how to refresh the data"
+        ],
+        "nl": [
+          "Lees de databronnen voor [onderwerp]: [Excel-tracker, Planner, Teams-kanaal]",
+          "Stel de overzichten voor: wat aandacht vraagt, status per werkstroom, open risico's, eigenaren",
+          "Pauzeer voor mijn akkoord op de overzichten en de databronnen",
+          "Bouw een interactief HTML-dashboard (of app) met die overzichten",
+          "Deel de link met mij en noteer hoe de data ververst wordt"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Approve the views and the data sources before the dashboard is built", "Approve before it is shared with anyone else"],
+        "nl": ["Keur de overzichten en de databronnen goed voordat het dashboard wordt gebouwd", "Keur goed voordat het met anderen wordt gedeeld"]
+      }
+    },
+    {
+      "id": "workspace",
+      "name": { "en": "Workspace setup", "nl": "Werkruimte inrichten" },
+      "oneLiner": { "en": "Folder structure, handover document, deliverables folder shared with the team, organising files.", "nl": "Mappenstructuur, overdrachtsdocument, opleveringsmap gedeeld met het team, bestanden ordenen." },
+      "keywords": {
+        "en": ["workspace", "folder", "folders", "folder structure", "file structure", "set up", "setup", "set-up", "organise", "organize", "organising", "organizing", "tidy", "clean up", "cleanup", "archive", "archiving", "handover", "hand over", "hand-over", "handoff", "hand-off", "successor", "out of office", "out-of-office", "onboarding", "onboard", "new hire", "new colleague", "project files", "deliverables", "sharepoint", "onedrive", "structure", "move files", "rename", "library", "project board", "wrap up", "wrap-up", "close out", "close-out", "share with the team", "shared folder", "teams site", "team site", "channel structure", "naming convention", "declutter"],
+        "nl": ["werkruimte", "map", "mappen", "mappenstructuur", "structuur", "inrichten", "opzetten", "opzet", "zet op", "richt in", "ordenen", "ordening", "organiseren", "opruimen", "opschonen", "archiveren", "archief", "overdracht", "overdragen", "overdrachtsdocument", "opvolger", "afwezigheid", "onboarding", "inwerken", "nieuwe collega", "projectbestanden", "bestanden", "opleveringen", "sharepoint", "onedrive", "bibliotheek", "verplaatsen", "hernoemen", "afronden", "afsluiten", "projectmap", "teamsite", "deel met het team", "gedeelde map"]
+      },
+      "inputHints": ["files", "docs"],
+      "outputHints": ["word"],
+      "chat": {
+        "en": "Copilot Chat can propose a folder structure or draft a handover document from notes you paste in, within one conversation. You create the folders, move the files, write the document and share it with the team yourself.",
+        "nl": "Copilot Chat kan een mappenstructuur voorstellen of een overdrachtsdocument opstellen uit notities die je plakt, binnen één gesprek. Je maakt de mappen, verplaatst de bestanden, schrijft het document en deelt het zelf met het team."
+      },
+      "cowork": {
+        "en": "Cowork lists the files, mails and chats that belong to the project, proposes a structure and an archive list, then creates the folders in SharePoint or OneDrive, moves the files, writes the handover document and shares the folder. It pauses for your approval before files are moved and before anything is shared.",
+        "nl": "Cowork inventariseert de bestanden, mails en chats die bij het project horen, stelt een structuur en een archiveerlijst voor, maakt dan de mappen in SharePoint of OneDrive, verplaatst de bestanden, schrijft het overdrachtsdocument en deelt de map. Het pauzeert voor jouw akkoord voordat bestanden worden verplaatst en voordat iets wordt gedeeld."
+      },
+      "typicalOutputs": {
+        "en": ["a folder in SharePoint or OneDrive with the project's deliverables and references, shared with the team", "a handover document with projects, owners, deadlines and supporting files"],
+        "nl": ["een map in SharePoint of OneDrive met de opleveringen en referenties van het project, gedeeld met het team", "een overdrachtsdocument met projecten, eigenaren, deadlines en onderliggende bestanden"]
+      },
+      "examples": [
+        { "quote": "A single OneDrive folder with the project's deliverables and references, shared with the team", "source": "tpGeneral" },
+        { "quote": "A handover document built from your real work – projects, owners, deadlines, and supporting files", "source": "tpGeneral" },
+        { "quote": "An organization plan and visual overview of your files – with cleanup decisions queued up for your approval.", "source": "tpGeneral" }
+      ],
+      "steps": {
+        "en": [
+          "List the files, mails and chats related to [project] in [locations]",
+          "Propose a folder structure and which items belong where (and what to archive)",
+          "Pause for my approval of the structure and the archive list",
+          "Create the folders in [SharePoint or OneDrive], move the files and write a handover or README document with owners and deadlines",
+          "Share the folder with [team] after my approval"
+        ],
+        "nl": [
+          "Inventariseer de bestanden, mails en chats over [project] in [locaties]",
+          "Stel een mappenstructuur voor en welke items waar horen (en wat gearchiveerd kan worden)",
+          "Pauzeer voor mijn akkoord op de structuur en de archiveerlijst",
+          "Maak de mappen aan in [SharePoint of OneDrive], verplaats de bestanden en schrijf een overdrachts- of README-document met eigenaren en deadlines",
+          "Deel de map met [team] na mijn akkoord"
+        ]
+      },
+      "checkpoints": {
+        "en": ["Approve the structure before files are moved", "Approve before the folder is shared"],
+        "nl": ["Keur de structuur goed voordat bestanden worden verplaatst", "Keur goed voordat de map wordt gedeeld"]
+      }
+    }
+  ],
+  "general": {
+    "faqRows": [
+      { "key": "whatIs", "label": { "en": "What it is", "nl": "Wat het is" }, "chat": "Always-on AI for drafting, summarizing, answering questions", "cowork": "Agentic AI that completes multistep work across Microsoft 365", "chatNl": "Altijd beschikbare AI voor opstellen, samenvatten en vragen beantwoorden", "coworkNl": "Agentische AI die meerstaps werk uitvoert in Microsoft 365" },
+      { "key": "bestFor", "label": { "en": "Best for", "nl": "Het beste voor" }, "chat": "Fast, focused, single task support", "cowork": "End-to-end work across multiple apps", "chatNl": "Snelle, gerichte ondersteuning bij één taak", "coworkNl": "Werk van begin tot eind over meerdere apps" },
+      { "key": "speed", "label": { "en": "Speed", "nl": "Snelheid" }, "chat": "Seconds to minutes", "cowork": "Minutes to hours (autonomous execution)", "chatNl": "Seconden tot minuten", "coworkNl": "Minuten tot uren (autonome uitvoering)" },
+      { "key": "complexity", "label": { "en": "Task complexity", "nl": "Taakcomplexiteit" }, "chat": "Single step, single conversation", "cowork": "Multistep workflows across tasks and sources", "chatNl": "Eén stap, één gesprek", "coworkNl": "Meerstaps workflows over taken en bronnen heen" },
+      { "key": "useWhen", "label": { "en": "Use when...", "nl": "Gebruik wanneer..." }, "chat": "You need a quick draft, answer, or insight", "cowork": "You need Copilot to take action across apps, files, or systems", "chatNl": "Je snel een concept, antwoord of inzicht nodig hebt", "coworkNl": "Je wilt dat Copilot actie onderneemt in apps, bestanden of systemen" },
+      { "key": "scenarios", "label": { "en": "Top scenarios", "nl": "Topscenario's" }, "chat": "Quick daily catch-up, project status, Q&A, or drafting content", "cowork": "Inbox and calendar cleanup, project launches, or meeting preparation.", "chatNl": "Snel dagelijks bijpraten, projectstatus, Q&A of content opstellen", "coworkNl": "Inbox en agenda opschonen, projectlanceringen of vergadervoorbereiding." }
+    ],
+    "faqSentences": [
+      { "quote": "Copilot Chat helps you think through your work, supports fast, single-step inputs, and generates output for you to act on. Cowork helps you get work done by completing complex, coordinated actions across your apps, files, and data.", "source": "faq" },
+      { "quote": "Cowork completes multistep work across Microsoft 365 by taking action on your behalf, while Copilot Chat helps you generate content and insights within a single conversation.", "source": "faq" }
+    ],
+    "approvalLine": { "quote": "You approve each action before it happens.", "source": "overview" },
+    "speedCard": {
+      "chat": { "en": "Seconds to minutes (per step; you repeat across apps)", "nl": "Seconden tot minuten (per stap; jij herhaalt het per app)" },
+      "cowork": { "en": "Minutes to hours (runs autonomously; you approve checkpoints)", "nl": "Minuten tot uren (draait autonoom; jij keurt checkpoints goed)" }
+    },
+    "labels": {
+      "how": { "en": "How you would do it", "nl": "Hoe je het aanpakt" },
+      "output": { "en": "What you get", "nl": "Wat je krijgt" },
+      "trigger": { "en": "Trigger", "nl": "Trigger" },
+      "chat": { "en": "Copilot Chat", "nl": "Copilot Chat" },
+      "cowork": { "en": "Copilot Cowork", "nl": "Copilot Cowork" }
+    },
+    "outputChat": { "en": "Text in the chat window; you copy it into [app] yourself", "nl": "Tekst in het chatvenster; je kopieert het zelf naar [app]" },
+    "triggerChat": { "en": "You run it again yourself each time.", "nl": "Je start het zelf elke keer opnieuw." },
+    "noMatch": {
+      "en": "No clear task pattern recognised yet. Add a few more words about what should happen, pick a task type, or paste the assessment prompt below into Copilot.",
+      "nl": "Nog geen duidelijk taakpatroon herkend. Voeg een paar woorden toe over wat er moet gebeuren, kies een taaktype, of plak de beoordelingsprompt hieronder in Copilot."
+    },
+    "nullChat": {
+      "en": "Copilot Chat can help with each step of this task, one conversation at a time: you paste or point to the inputs, ask for a draft, answer or insight, and move the result into the right app yourself.",
+      "nl": "Copilot Chat kan bij elke stap van deze taak helpen, één gesprek per keer: jij plakt of wijst de bronnen aan, vraagt om een concept, antwoord of inzicht en zet het resultaat zelf in de juiste app."
+    },
+    "nullCowork": {
+      "en": "Cowork takes the task as a whole: it plans the steps, works across your apps, files and data, pauses for your approval at checkpoints and delivers the finished result.",
+      "nl": "Cowork pakt de taak als geheel op: het plant de stappen, werkt over je apps, bestanden en data heen, pauzeert voor jouw akkoord bij checkpoints en levert het eindresultaat op."
+    },
+    "nullSteps": {
+      "en": [
+        "Read the inputs on [topic]: [list sources]",
+        "Work out what needs to be produced and in which order",
+        "Pause for my approval of the plan before producing anything",
+        "Produce the result and save it to [folder]"
+      ],
+      "nl": [
+        "Lees de bronnen over [onderwerp]: [noem je bronnen]",
+        "Bepaal wat er opgeleverd moet worden en in welke volgorde",
+        "Pauzeer voor mijn akkoord op het plan voordat je iets maakt",
+        "Maak het resultaat en sla het op in [map]"
+      ]
+    },
+    "nullTypicalOutputs": { "en": ["the finished deliverable saved in [folder]"], "nl": ["het eindresultaat opgeslagen in [map]"] },
+    "nullCheckpoints": { "en": ["Approve the plan before anything is produced, sent or changed"], "nl": ["Keur het plan goed voordat er iets wordt gemaakt, verstuurd of gewijzigd"] },
+    "inputsPlaceholder": { "en": "[list your sources]", "nl": "[noem je bronnen]" },
+    "none": { "en": "[none]", "nl": "[geen]" },
+    "assignmentLabels": {
+      "goal": { "en": "Goal", "nl": "Doel" },
+      "inputs": { "en": "Inputs", "nl": "Bronnen" },
+      "steps": { "en": "Steps", "nl": "Stappen" },
+      "checkpoints": { "en": "Checkpoints & approvals", "nl": "Checkpoints & akkoord" },
+      "result": { "en": "Final result", "nl": "Eindresultaat" },
+      "constraints": { "en": "Constraints", "nl": "Spelregels" }
+    },
+    "intro": {
+      "both": { "en": "I work in {department} as {role}.", "nl": "Ik werk bij {department} als {role}." },
+      "department": { "en": "I work in {department}.", "nl": "Ik werk bij {department}." },
+      "role": { "en": "I work as {role}.", "nl": "Ik werk als {role}." },
+      "about": { "en": "about {topic}", "nl": "over {topic}" }
+    },
+    "assessPrompt": {
+      "en": "I want to get this done: \"{task}\"\n\nAssess whether this task fits Copilot Chat (fast, single-step drafting, summarising or answering within one conversation) or Copilot Cowork (agentic, multistep work across Microsoft 365 apps, files and data, with my approval at checkpoints). Explain your reasoning in a few sentences.\n\nThen break the task down into:\n1. The steps, in order.\n2. The inputs and sources needed for each step.\n3. The outputs, their format and where they should be saved.\n4. The points where you should pause for my approval before acting.\n\nMark assumptions and open questions.",
+      "nl": "Dit wil ik voor elkaar krijgen: \"{task}\"\n\nBeoordeel of deze taak past bij Copilot Chat (snel, één stap: opstellen, samenvatten of beantwoorden binnen één gesprek) of bij Copilot Cowork (agentisch, meerstaps werk over Microsoft 365-apps, bestanden en data heen, met mijn akkoord bij checkpoints). Leg je redenering in een paar zinnen uit.\n\nSplits de taak daarna op in:\n1. De stappen, in volgorde.\n2. De bronnen en input die elke stap nodig heeft.\n3. De resultaten, hun vorm en waar ze opgeslagen moeten worden.\n4. De momenten waarop je moet pauzeren voor mijn akkoord voordat je handelt.\n\nMarkeer aannames en open vragen."
+    }
+  },
+  "triggers": {
+    "ondemand": {
+      "label": { "en": "One-off (on demand)", "nl": "Eenmalig (op verzoek)" },
+      "line": null,
+      "source": "overview",
+      "assignmentSentence": { "en": "", "nl": "" }
+    },
+    "scheduled": {
+      "label": { "en": "Scheduled (every workday / week / month)", "nl": "Gepland (elke werkdag / week / maand)" },
+      "line": { "en": "Run prompts on a schedule, so recurring tasks happen automatically.", "nl": "Run prompts on a schedule, so recurring tasks happen automatically." },
+      "source": "overview",
+      "assignmentSentence": { "en": "Run this [every weekday at 9:00 / every Friday / monthly] and deliver it to me automatically.", "nl": "Voer dit [elke werkdag om 9:00 / elke vrijdag / maandelijks] uit en lever het automatisch bij mij aan." }
+    },
+    "event": {
+      "label": { "en": "When an email or Teams message arrives", "nl": "Wanneer een e-mail of Teams-bericht binnenkomt" },
+      "line": { "en": "Set up event-driven tasks that run when something happens, such as when you receive an email or a Teams message.", "nl": "Set up event-driven tasks that run when something happens, such as when you receive an email or a Teams message." },
+      "source": "overview",
+      "assignmentSentence": { "en": "Start this whenever [a matching email or Teams message] arrives.", "nl": "Start dit telkens wanneer [een passende e-mail of passend Teams-bericht] binnenkomt." }
+    }
+  },
+  "rules": {
+    "approval": { "label": { "en": "My approval before sending or scheduling", "nl": "Eerst mijn akkoord voor versturen of plannen" }, "sentence": { "en": "Do not send, post or schedule anything without my approval.", "nl": "Verstuur, plaats of plan niets zonder mijn akkoord." } },
+    "assumptions": { "label": { "en": "Mark assumptions", "nl": "Markeer aannames" }, "sentence": { "en": "Mark assumptions and uncertainties.", "nl": "Markeer aannames en onzekerheden." } },
+    "sources": { "label": { "en": "Cite sources", "nl": "Vermeld de bronnen" }, "sentence": { "en": "Cite the sources you used.", "nl": "Vermeld de bronnen die je hebt gebruikt." } },
+    "short": { "label": { "en": "Keep it short", "nl": "Houd het kort" }, "sentence": { "en": "Keep it short.", "nl": "Houd het kort." } }
+  },
+  "inputs": {
+    "emails": { "label": { "en": "My email", "nl": "Mijn mail" }, "phrase": { "en": "my email", "nl": "mijn mail" } },
+    "teams": { "label": { "en": "Teams chats and channels", "nl": "Teams-chats en -kanalen" }, "phrase": { "en": "the relevant Teams chats and channels", "nl": "de relevante Teams-chats en -kanalen" } },
+    "meetings": { "label": { "en": "Calendar and meetings", "nl": "Agenda en vergaderingen" }, "phrase": { "en": "my calendar and meeting transcripts", "nl": "mijn agenda en vergadertranscripties" } },
+    "docs": { "label": { "en": "Word / PDF documents", "nl": "Word-/PDF-documenten" }, "phrase": { "en": "the Word/PDF documents in [folder]", "nl": "de Word-/PDF-documenten in [map]" } },
+    "excel": { "label": { "en": "Excel data", "nl": "Excel-data" }, "phrase": { "en": "the Excel data in [workbook]", "nl": "de Excel-data in [werkmap]" } },
+    "files": { "label": { "en": "SharePoint / OneDrive files", "nl": "SharePoint-/OneDrive-bestanden" }, "phrase": { "en": "the files in [SharePoint or OneDrive folder]", "nl": "de bestanden in [SharePoint- of OneDrive-map]" } },
+    "web": { "label": { "en": "Public web sources", "nl": "Openbare bronnen" }, "phrase": { "en": "public web sources", "nl": "openbare webbronnen" } }
+  },
+  "outputs": {
+    "word": { "label": { "en": "Word document", "nl": "Word-document" }, "app": "Word", "phrase": { "en": "a Word document", "nl": "een Word-document" } },
+    "excel": { "label": { "en": "Excel workbook", "nl": "Excel-overzicht" }, "app": "Excel", "phrase": { "en": "an Excel workbook", "nl": "een Excel-werkmap" } },
+    "ppt": { "label": { "en": "PowerPoint deck", "nl": "PowerPoint" }, "app": "PowerPoint", "phrase": { "en": "a PowerPoint deck", "nl": "een PowerPoint-presentatie" } },
+    "email": { "label": { "en": "Email draft", "nl": "E-mailconcept" }, "app": "Outlook", "phrase": { "en": "an email draft for my review", "nl": "een e-mailconcept ter beoordeling" } },
+    "teams": { "label": { "en": "Teams post", "nl": "Teams-bericht" }, "app": "Teams", "phrase": { "en": "a Teams post for my approval", "nl": "een Teams-bericht voor mijn akkoord" } },
+    "meeting": { "label": { "en": "Meeting on my calendar", "nl": "Afspraak in mijn agenda" }, "app": "Outlook calendar", "phrase": { "en": "a meeting on my calendar (after my approval)", "nl": "een afspraak in mijn agenda (na mijn akkoord)" } },
+    "app": { "label": { "en": "Interactive dashboard / app", "nl": "Interactief dashboard / app" }, "app": "the browser", "phrase": { "en": "an interactive dashboard/app", "nl": "een interactief dashboard/app" } }
+  },
+  "departments": [
+    { "id": "con", "label": { "en": "Consumer", "nl": "Consumer" } },
+    { "id": "sme", "label": { "en": "Business - SME", "nl": "Zakelijk - MKB" } },
+    { "id": "tso", "label": { "en": "Business - Tailored Solutions", "nl": "Zakelijk - Tailored Solutions" } },
+    { "id": "lce", "label": { "en": "Business - LCE", "nl": "Zakelijk - LCE" } },
+    { "id": "noi", "label": { "en": "Network Operations & IT", "nl": "Network Operations & IT" } },
+    { "id": "who", "label": { "en": "Wholesale", "nl": "Wholesale" } },
+    { "id": "pla", "label": { "en": "People Learning & Adoption", "nl": "People Learning & Adoption" } },
+    { "id": "fin", "label": { "en": "Finance Tax & Business Control", "nl": "Finance Tax & Business Control" } },
+    { "id": "general", "label": { "en": "General / other", "nl": "Algemeen / overig" } }
+  ]
+}

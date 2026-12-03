@@ -1,29 +1,21 @@
 import { t } from './i18n.js';
-import { DEPT_KEY, pickableRooms } from './rooms.js';
+import { DEPT_KEY, introRoom, pickableRooms } from './rooms.js';
+import { storage } from './storage.js';
 
 const SKIP = 'none';
 const ARRIVED_KEY = 'department-arrived';
+const INTRO_SEEN_KEY = 'intro-visited';
 
-function read(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function write(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Storage unavailable: the choice lasts for this page view only.
-  }
-}
+const read = (key) => storage.get(key);
+const write = (key, value) => storage.set(key, value);
 
 // First-run department pick and the guide arrow state. Picking is optional (Skip).
+// The arrow first points to the Chat vs Cowork intro room, then to the chosen department.
 export function initGuide(map, host) {
   let chosen = read(DEPT_KEY);
   let arrived = read(ARRIVED_KEY) === '1';
+  const intro = introRoom(map);
+  let introSeen = !intro || read(INTRO_SEEN_KEY) === '1';
 
   function openPicker() {
     const dialog = document.createElement('dialog');
@@ -44,7 +36,8 @@ export function initGuide(map, host) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'dis';
-      b.textContent = r.name;
+      const key = `room.${r.id}`;
+      b.textContent = t(key) === key ? r.name : t(key);
       b.addEventListener('click', () => choose(r.id));
       list.append(b);
     });
@@ -61,11 +54,23 @@ export function initGuide(map, host) {
   if (chosen === null) openPicker();
 
   return {
-    // Room id to guide the player to, or null once they arrived or skipped.
-    target: () => (chosen && chosen !== SKIP && !arrived ? chosen : null),
-    arrive() {
-      arrived = true;
-      write(ARRIVED_KEY, '1');
+    // Room id to guide the player to: the intro room first, then the chosen department, then null.
+    target: () => {
+      if (!introSeen) return intro.id;
+      return chosen && chosen !== SKIP && !arrived ? chosen : null;
+    },
+    introSeen: () => introSeen,
+    // Called when the player enters a room; clears the matching guide target.
+    arrive(roomId) {
+      if (intro && roomId === intro.id && !introSeen) {
+        introSeen = true;
+        write(INTRO_SEEN_KEY, '1');
+        return;
+      }
+      if (roomId === chosen && !arrived) {
+        arrived = true;
+        write(ARRIVED_KEY, '1');
+      }
     },
   };
 }
