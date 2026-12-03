@@ -1,12 +1,15 @@
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { escapeInlineScripts } from './scripts/inline-script-escape.mjs';
+import { kpnLogoPlugin } from './scripts/kpn-logo-inline.mjs';
+import { config } from './src/config.js';
 
 // Relative base so the build works under any GitHub Pages project path.
 // `vite build --mode single` (npm run build:single) produces one self-contained
-// dist-single/index.html that opens from file:// without a server: JS, CSS, fonts
-// and the logo are inlined, and the data that the normal build fetches at runtime
+// dist-single/index.html that opens from file:// without a server: JS, CSS and fonts
+// are inlined, and the data that the normal build fetches at runtime
 // (KPN use cases, theme.json) is bundled behind the __SINGLE_FILE__ flag.
+// The KPN logo is inlined as <svg> markup in every mode (scripts/kpn-logo-inline.mjs).
 
 // `virtual:bundled-data` statically bundles the runtime-fetched files in the single build only.
 // Static imports (rather than dynamic import()) keep Vite's preload helper out of the bundle; that
@@ -32,17 +35,13 @@ export default defineConfig(({ mode }) => {
     base: './',
     define: { __SINGLE_FILE__: JSON.stringify(single) },
     plugins: [
+      kpnLogoPlugin({ file: new URL(`./public/${config.logo || 'kpn-logo.svg'}`, import.meta.url), label: config.companyName }),
       bundledData(single),
       ...(single
       ? [
           // removeViteModuleLoader must stay off: its regex would strip the start of our IIFE bundle.
           // No preload polyfill is emitted anyway (modulePreload: false).
           viteSingleFile({ removeViteModuleLoader: false }),
-          {
-            // The logo <img> would 404 under file://; main.js swaps in the embedded SVG at startup.
-            name: 'single-file-logo-placeholder',
-            transformIndexHtml: (html) => html.replace(/(<img class="logo"[^>]*src=")[^"]*"/g, '$1data:,"'),
-          },
           {
             // Hosting sites that show an uploaded file inside a sandboxed iframe (or inject it with
             // document.write) may never run a deferred `type="module"` script, which left the page

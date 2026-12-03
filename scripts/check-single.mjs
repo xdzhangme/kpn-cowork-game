@@ -22,6 +22,17 @@ for (const m of html.matchAll(/url\((["']?)([^)"']+)\1\)/g)) {
 for (const m of html.matchAll(/\bfetch\(/g)) problems.push(`fetch() call at offset ${m.index}`);
 if (/<script[^>]+src=/.test(html)) problems.push('script with src attribute');
 if (!/kpn-use-cases|"CON-01"/.test(html)) problems.push('use-case data not embedded');
+// The KPN logo is inline <svg> markup (scripts/kpn-logo-inline.mjs): no remote host, no <img>
+// whose src is not inline, no leftover placeholder. Inline markup also survives a strict CSP
+// (img-src without data:) and <base href> rewriting by hosting sites.
+if (html.includes('static.kpn.com')) problems.push('reference to static.kpn.com (logo must be inline)');
+if (html.includes('KPN_LOGO_SVG')) problems.push('logo placeholder not substituted');
+for (const m of html.matchAll(/<img\b[^>]*>/g)) {
+  const src = m[0].match(/\bsrc=["']([^"']*)["']/)?.[1] ?? '';
+  if (!/^data:/.test(src)) problems.push(`<img> without inline src: ${m[0].slice(0, 80)}`);
+}
+const logoSvgs = (html.match(/<svg[^>]*aria-label="KPN"[^>]*>/g) || []).length;
+if (logoSvgs < 2) problems.push(`expected inline logo <svg> in intro and header, found ${logoSvgs}`);
 // Structural tags must appear exactly once and never inside inline script text, otherwise hosts
 // that insert their own markup before the first </head> / </body> break the bundle (VibeHub).
 problems.push(...findStructuralTagProblems(html));

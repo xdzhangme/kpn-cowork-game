@@ -117,9 +117,7 @@ a{color:var(--green-d)}
 /* ================= HUD ================= */
 .hud{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px var(--pad);flex-wrap:wrap}
 .logo{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:6px 14px;text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.2)}
-.logo img{height:36px;width:auto;display:block}
-.logo-msg{display:none;font-size:.74rem;color:var(--muted);max-width:220px;line-height:1.2}
-.logo.failed .logo-msg{display:inline}
+.logo svg{height:36px;width:auto;display:block}
 .utils{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hb{border:1px solid rgba(255,255,255,.55);background:rgba(8,18,14,.6);color:#fff;border-radius:10px;padding:8px 13px;font-weight:600;font-size:.86rem;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hb:hover{background:rgba(8,18,14,.88)}
@@ -167,9 +165,7 @@ a{color:var(--green-d)}
 #finLines{position:absolute;inset:0;width:100%;height:100%}
 .fl{stroke:#00C300;stroke-width:2;opacity:.65;fill:none}
 #finCore{position:absolute;display:grid;place-items:center;width:190px;height:96px;margin:-48px 0 0 -95px;border-radius:24px;background:#fff;box-shadow:0 0 0 10px rgba(0,195,0,.22),0 0 60px 20px rgba(0,195,0,.35);animation:corep 3.2s ease-in-out infinite}
-#finCore img{height:48px;width:auto;display:block}
-#finCore .logo-msg{display:none;padding:6px}
-#finCore.failed .logo-msg{display:block}
+#finCore svg{height:48px;width:auto;display:block}
 @keyframes corep{50%{box-shadow:0 0 0 18px rgba(0,195,0,.1),0 0 90px 30px rgba(0,195,0,.4)}}
 .bubs{position:absolute;inset:0;pointer-events:none}
 .bub{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid #00C300;background:rgba(6,16,31,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;text-align:center;cursor:pointer;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 28px rgba(0,195,0,.35);opacity:0;transform:scale(.4);transition:opacity calc(.4s*var(--k,1)) ease,transform calc(.5s*var(--k,1)) cubic-bezier(.2,.9,.3,1.3),background .2s}
@@ -270,7 +266,7 @@ dialog::backdrop{background:rgba(10,26,16,.6)}
   #tip{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto}
   .hud{padding-top:10px;padding-bottom:6px;gap:8px}
   .logo{padding:4px 10px}
-  .logo img{height:26px}
+  .logo svg{height:26px}
   .utils{gap:5px}
   .hb{padding:6px 8px;font-size:.72rem}
   .langg button{padding:6px 9px;font-size:.74rem}
@@ -316,15 +312,14 @@ dialog::backdrop{background:rgba(10,26,16,.6)}
   <div id="nodes"></div>
   <div id="fin" aria-label="Finale">
     <svg id="finLines" aria-hidden="true"></svg>
-    <div id="finCore"><img src="https://static.kpn.com/ssi/svg/kpn-logo.svg" alt="KPN" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('failed')"><span class="logo-msg" data-t="logoErr">The KPN logo could not be loaded (internet required).</span></div>
+    <div id="finCore"><!--KPN_LOGO_SVG--></div>
     <div class="bubs" id="bubs"></div>
     <div class="fbtns"><button type="button" class="btn" id="replayBtn" data-t="replay">Replay the day</button><button type="button" class="btn" id="finIdx" data-t="explore">Explore all services</button></div>
   </div>
 
   <header class="hud">
     <a class="logo" href="https://www.kpn.com/" target="_blank" rel="noopener" data-t-aria="logoAria">
-      <img src="https://static.kpn.com/ssi/svg/kpn-logo.svg" alt="KPN" width="95" height="36" referrerpolicy="no-referrer" onerror="this.closest('.logo').classList.add('failed')">
-      <span class="logo-msg" data-t="logoErr">The KPN logo could not be loaded (internet required).</span>
+      <!--KPN_LOGO_SVG width="95" height="36"-->
     </a>
     <div class="utils">
       <div class="langg" role="group" data-t-aria="langAria"><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="nl" aria-pressed="false" lang="nl">NL</button></div>
@@ -351,7 +346,7 @@ dialog::backdrop{background:rgba(10,26,16,.6)}
 
   <footer id="foot">
     <p><b data-t="disc">This experience is generated entirely with Microsoft Copilot Cowork based on publicly available resources and for demonstration purposes only.</b></p>
-    <p data-t="online">Online version - internet required for external assets</p>
+    <p data-t="online">Works offline - external links open on request</p>
   </footer>
 </div>
 
@@ -704,7 +699,7 @@ SC[10]=function(){
 /* ============================================================ UI copy */
 var T={
  en:{
-  logoAria:"KPN website (opens in a new tab)", logoErr:"The KPN logo could not be loaded (internet required).",
+  logoAria:"KPN website (opens in a new tab)",
   langAria:"Language", sources:"Sources", close:"Close", prev:"Previous chapter", next:"Next chapter", play:"Play", pause:"Pause", replayA:"Replay from the start",
   spd:"Playback speed", chapters:"Chapters", allSvc:"All services", cntLbl:"services discovered", chap:"Chapter",
   replay:"Replay the day", explore:"Explore all services", svcWord:"services",
@@ -713,11 +708,11 @@ var T={
   bandC:"Consumer · home and on the go", bandB:"Business · freelancers, SMEs and enterprise", tagNet:"KPN network",
   hint:"Select any stop to see what it is.",
   disc:"This experience is generated entirely with Microsoft Copilot Cowork based on publicly available resources and for demonstration purposes only.",
-  online:"Online version - internet required for external assets",
+  online:"Works offline - external links open on request",
   viewOn:"View on ", consulted:"Consulted 15 November 2026"
  },
  nl:{
-  logoAria:"KPN-website (opent in een nieuw tabblad)", logoErr:"Het KPN-logo kon niet worden geladen (internet vereist).",
+  logoAria:"KPN-website (opent in een nieuw tabblad)",
   langAria:"Taal", sources:"Bronnen", close:"Sluiten", prev:"Vorig hoofdstuk", next:"Volgend hoofdstuk", play:"Afspelen", pause:"Pauzeren", replayA:"Opnieuw afspelen vanaf het begin",
   spd:"Afspeelsnelheid", chapters:"Hoofdstukken", allSvc:"Alle diensten", cntLbl:"diensten ontdekt", chap:"Hoofdstuk",
   replay:"Speel de dag opnieuw", explore:"Bekijk alle diensten", svcWord:"diensten",
@@ -726,7 +721,7 @@ var T={
   bandC:"Consument · thuis en onderweg", bandB:"Zakelijk · zzp, mkb en grootzakelijk", tagNet:"KPN-netwerk",
   hint:"Kies een halte om te zien wat het is.",
   disc:"Deze ervaring is volledig gegenereerd met Microsoft Copilot Cowork op basis van openbaar beschikbare bronnen en uitsluitend voor demonstratiedoeleinden.",
-  online:"Online versie - internet vereist voor externe bestanden",
+  online:"Werkt offline - externe links openen op verzoek",
   viewOn:"Bekijk op ", consulted:"Geraadpleegd op 15 november 2026"
  }
 };
@@ -1138,7 +1133,7 @@ function sourcesHtml(){
   h+='<li>'+L(nl?'https://www.simyo.nl/netwerk':'https://www.simyo.nl/en/netwerk','simyo.nl')+' – '+(nl?'Connect-netwerktest 2026 (umlaut), 988 van 1000 punten; Simyo gebruikt het KPN-netwerk':'2026 Connect network test (umlaut), 988 out of 1,000 points; Simyo runs on the KPN network')+'</li>';
   h+='</ul>';
   h+='<h3>'+(nl?'Logo en merkelementen':'Logo and brand elements')+'</h3><ul>';
-  h+='<li>'+(nl?'Logo: het officiële bestand van ':'Logo: the official file from ')+L('https://static.kpn.com/ssi/svg/kpn-logo.svg','static.kpn.com')+(nl?', zoals beschreven op ':', as documented on ')+L('https://commons.wikimedia.org/wiki/File:KPN-logo-2023.svg','Wikimedia Commons')+(nl?'. Het wordt online geladen, dus internet is nodig. KPN blijft eigenaar van het merk.':'. It is loaded online, so internet is required. KPN remains the owner of the trademark.')+'</li>';
+  h+='<li>'+(nl?'Logo: het officiële KPN-logobestand, zoals beschreven op ':'Logo: the official KPN logo file, as documented on ')+L('https://commons.wikimedia.org/wiki/File:KPN-logo-2023.svg','Wikimedia Commons')+(nl?'. Het is in deze pagina ingesloten en wordt dus ook offline getoond. KPN blijft eigenaar van het merk.':'. It is embedded in this page, so it also shows offline. KPN remains the owner of the trademark.')+'</li>';
   h+='<li>'+(nl?'Kleuren: groen en donkere tinten zijn benaderd op basis van openbare merkdirectories (bijv. ':'Colours: green and dark tones are approximated from public brand directories (e.g. ')+L('https://brandfetch.com/kpn.com','brandfetch.com')+(nl?'). Officiële KPN-huisstijlrichtlijnen zijn niet gevonden; volledige naleving is niet vastgesteld.':'). Official KPN brand guidelines were not found; full compliance is not established.')+'</li>';
   h+='<li>'+(nl?'Lettertype: systeemfonts; het merklettertype van KPN is niet geverifieerd.':'Typeface: system fonts; KPN\'s brand typeface was not verified.')+'</li>';
   h+='</ul>';
@@ -1149,7 +1144,7 @@ function sourcesHtml(){
   h+='<li>'+(nl?'Er is geen officiële productfotografie of 3D-model gebruikt: er zijn in deze sessie geen geverifieerde officiële beeld-URL\'s gevonden.':'No official product photography or 3D model is used: no verified official image URLs were found in this session.')+'</li>';
   h+='<li>'+(nl?'Niet opgenomen: bedrijfsinformatie over KPN (Over KPN, nieuws, investor relations, werken bij), omdat dit geen diensten zijn.':'Not included: corporate information about KPN (About KPN, news, investor relations, careers), as these are not services.')+'</li>';
   h+='</ul>';
-  h+='<h3>'+(nl?'Externe afhankelijkheden':'External dependencies')+'</h3><ul><li>'+T[lang].online+': static.kpn.com (logo).</li></ul>';
+  h+='<h3>'+(nl?'Externe afhankelijkheden':'External dependencies')+'</h3><ul><li>'+(nl?'Geen: het logo en alle afbeeldingen zijn in de pagina ingesloten. ':'None: the logo and all graphics are embedded in the page. ')+T[lang].online+'.</li></ul>';
   return h;
 }
 
@@ -1223,9 +1218,6 @@ requestAnimationFrame(function(ts){last=ts;tick(ts)});
 /* Embedding hook (KPN Cowork game): language sync with the host page and host-driven pause. */
 if(window.parent!==window){
   var il=document.documentElement.getAttribute('data-init-lang');
-  /* The host inlines the logo, so the embedded copy has no external assets. */
-  T.en.online='Offline version - external links open on request';
-  T.nl.online='Offline versie - externe links openen op verzoek';
   if(il&&il!==lang)setLang(il);else applyText();
   window.addEventListener('message',function(e){
     var d=e.data||{};

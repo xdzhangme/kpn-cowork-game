@@ -28,28 +28,20 @@ import { initGuide } from './guide.js';
 import { createNpcs } from './npcs.js';
 import npcData from './data/npcs.json';
 import storyHtml from './content/kpn-story-experience.html?raw';
-// Bundled so the single-file build can show the logo without fetching from file:// (a few KB).
-import logoSvg from '../public/kpn-logo.svg?raw';
 
 document.title = `${config.companyName} Cowork game`;
+// The logo is inline <svg> markup substituted at build time (scripts/kpn-logo-inline.mjs), so it
+// renders in every mode without a network, <img> or data: URI. `config.logo = null` hides it.
 const logo = document.getElementById('logo');
 const introLogo = document.getElementById('intro-logo');
 if (config.logo) {
-  if (__SINGLE_FILE__) {
-    logo.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(logoSvg)}`;
-  } else if (!logo.getAttribute('src').endsWith(config.logo)) {
-    logo.src = `${import.meta.env.BASE_URL}${config.logo}`;
-  }
-  logo.alt = config.companyName;
-  if (introLogo) {
-    introLogo.src = logo.src;
-    introLogo.alt = config.companyName;
-  }
+  logo.setAttribute('aria-label', config.companyName);
+  introLogo?.setAttribute('aria-label', config.companyName);
   document.getElementById('badge').hidden = true;
   document.getElementById('company').hidden = true;
 } else {
-  logo.hidden = true;
-  if (introLogo) introLogo.hidden = true;
+  logo.style.display = 'none';
+  if (introLogo) introLogo.style.display = 'none';
   document.getElementById('badge').textContent = config.badge;
   document.getElementById('company').textContent = config.companyName;
 }
@@ -126,15 +118,11 @@ const gamePanel = document.getElementById('panel-game');
 // its fixed-position stage, @property animations and keyboard handling stay intact. The outer
 // EN/NL toggle drives both layers; the story's own toggle reports back via postMessage.
 // The app (game loop, key bindings, first-visit dialogs) only boots once the player presses Enter.
-const STORY_LOGO = 'https://static.kpn.com/ssi/svg/kpn-logo.svg';
 function initIntro() {
   const intro = document.getElementById('intro');
   const frame = document.getElementById('story-frame');
   if (!intro || !frame) return false;
-  const localLogo = config.logo ? logo.src : '';
-  const doc = storyHtml
-    .replace('<html lang="en">', `<html lang="en" data-init-lang="${getLang()}">`)
-    .split(STORY_LOGO).join(localLogo || STORY_LOGO);
+  const doc = storyHtml.replace('<html lang="en">', `<html lang="en" data-init-lang="${getLang()}">`);
   frame.srcdoc = doc;
   onLangChange((lang) => frame.contentWindow?.postMessage({ type: 'kpn-lang', lang }, '*'));
   window.addEventListener('message', (e) => {

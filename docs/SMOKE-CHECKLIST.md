@@ -106,6 +106,7 @@ Run against the deployed GitHub Pages site (or `npm run preview`) in a desktop b
 - [ ] Browser devtools show no requests other than the file itself.
 - [ ] The file also runs when a hosting site embeds it in a sandboxed iframe (`sandbox="allow-scripts"`, opaque origin, no localStorage): the entry page, story, Enter and game render; favourites, ratings and My book work for the session (not persisted). If a script fails, a white "KPN Cowork game could not start" panel with the error appears instead of a blank page.
 - [ ] The file also survives a host that rewrites it by string insertion (VibeHub: `<base href>` after `<head>`, a script before the first `</head>`, a toolbar `<style>`/`<script>` before the first `</body>`): `npm run build:single` prints "structural tags <head x1, </head> x1, <body x1, </body> x1, </html> x1; no structural tags inside inline scripts", and the uploaded page shows the entry page with the KPN logo rather than "Unexpected end of input".
+- [ ] The KPN logo is real inline `<svg>` markup everywhere (entry bar, story top-left, story chapter 11 centre, game header, all page tabs): devtools show no `<img>` element, no `data:` image and no request to `static.kpn.com`; it still renders offline, under `<base href>` rewriting and under a `Content-Security-Policy: img-src 'self'` header. The story footer reads "Works offline - external links open on request" and its Sources note says the logo file is embedded in the page.
 
 ## Final
 - [ ] Console still has no errors after all steps above.
